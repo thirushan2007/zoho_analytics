@@ -1,0 +1,337 @@
+/* ============================================================
+   side-pane.css — Side pane (Figma 6998:52849 / 7000:72552)
+   ------------------------------------------------------------
+   Props: Show Heading · Show Search bar · Text · Sub Nav
+
+   Sub Nav variants:
+     Tree     — 7000:72552 heading + search + collapsible sections
+     Grouped  — 7000:72576 flat items + Menu Options · Line
+     Category — 7000:72600 heading + flat items + one Line
+
+   Secondary text — Default / Hover / Select (6998:52857)
+
+   Tokens (Desktop/L):
+     Width 228 · Stroke 2 · BG_Canvas · pad M / gap M
+     Hover  → Color.Hover (--za-fill-hover)
+     Select → Accent Color + Text On AccentColor
+   ============================================================ */
+
+.za-side-pane {
+  --za-side-pane-w: 228px;
+  --za-side-pane-item-fg: var(--za-text-note); /* Notification/Text secondary #494949 */
+  --za-side-pane-item-hover-bg: var(--za-fill-hover); /* Blue 20 / White 20 */
+  --za-side-pane-item-selected-bg: var(--za-brand-primary);
+  --za-side-pane-item-selected-fg: var(--za-text-on-accent);
+
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: var(--za-side-pane-w);
+  min-width: var(--za-side-pane-w);
+  height: auto;
+  min-height: 0;
+  border: 1px solid var(--za-border-2); /* Stroke 2 · Neutral Tint 80 */
+  background: var(--za-bg-canvas);
+  font-family: var(--za-font-sans);
+  color: var(--za-text-primary);
+}
+
+.za-side-pane--fill {
+  height: 100%;
+  min-height: 0;
+}
+
+.za-side-pane__inner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m); /* Gap M · 8px */
+  flex: 1 1 auto;
+  min-height: auto;
+  padding: var(--za-pad-m) 0; /* Padding M · 16px 0 */
+  overflow: visible;
+}
+
+.za-side-pane--fill .za-side-pane__inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ── Heading (Show Heading) ───────────────────────────────── */
+.za-side-pane__heading {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-xxs) var(--za-pad-m); /* 4px 16px */
+  box-sizing: border-box;
+}
+
+.za-side-pane__title {
+  margin: 0;
+  width: 100%;
+  font-size: var(--za-text-lg); /* 16px Semibold */
+  font-weight: var(--za-weight-semibold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Search (Show Search bar · Menu Options · Search) ─────── */
+.za-side-pane__search {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 100%;
+  padding: var(--za-pad-xs); /* 8px */
+}
+
+.za-side-pane__search .za-input-field,
+.za-side-pane__search .popup-menu__option--search {
+  width: 100%;
+}
+
+.za-side-pane__search .popup-menu__option--search {
+  padding: 0;
+  min-height: 0;
+}
+
+/* ── Sub Nav slot ─────────────────────────────────────────── */
+.za-side-pane__nav {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: auto;
+  padding: 0 var(--za-pad-m); /* 0 16px */
+  overflow: visible;
+}
+
+.za-side-pane--fill .za-side-pane__nav {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* Tree — 7000:72552 · 12px between section blocks */
+.za-side-pane__nav--tree {
+  gap: var(--za-pad-s);
+}
+
+/* Grouped / Category — 7000:72576 / 7000:72600 · stacked items */
+.za-side-pane__nav--flat {
+  gap: 0;
+}
+
+/* Menu Options · Line divider */
+.za-side-pane__divider {
+  width: 100%;
+}
+
+.za-side-pane__divider .popup-menu__option--line {
+  width: 100%;
+  padding: var(--za-pad-xs); /* 8px · Figma line row 16px */
+}
+
+.za-side-pane__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-xxs); /* 4px · heading ↔ items */
+  min-width: 0;
+}
+
+/* heading default / Menu Options · Heading */
+.za-side-pane__section-toggle {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Figma Menu Options itemSpacing */
+  width: 100%;
+  min-height: var(--za-space-36);
+  padding: var(--za-pad-xs) 5px var(--za-pad-xs) var(--za-pad-xs);
+  border: none;
+  border-radius: var(--za-radius-m);
+  background: transparent;
+  color: var(--za-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.za-side-pane__section-toggle:hover,
+.za-side-pane__section-toggle:focus-visible,
+.za-side-pane__section-toggle.is-hover {
+  background: var(--za-side-pane-item-hover-bg);
+  outline: none;
+}
+
+.za-side-pane__section-toggle[aria-disabled='true'] {
+  cursor: default;
+}
+
+.za-side-pane__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 4px;
+  color: var(--za-text-primary);
+  transition: transform 0.15s ease;
+}
+
+.za-side-pane__section.is-collapsed .za-side-pane__chevron {
+  transform: rotate(-90deg);
+}
+
+.za-side-pane__section-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-space-20);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Expanded section heading — bold (Menu Options · Heading) */
+.za-side-pane__section.is-expanded > .za-side-pane__section-toggle .za-side-pane__section-label {
+  font-weight: var(--za-weight-bold);
+}
+
+.za-side-pane__items {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: var(--za-pad-xs); /* 8px indent under heading */
+}
+
+.za-side-pane__section.is-collapsed .za-side-pane__items {
+  display: none;
+}
+
+/* ── Secondary text · Default / Hover / Select ────────────── */
+.za-side-pane__item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--za-space-36);
+  padding: var(--za-pad-xs); /* 8px */
+  border: none;
+  border-radius: var(--za-radius-m); /* Radius M · 8px */
+  background: transparent;
+  color: var(--za-side-pane-item-fg);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md); /* 14 Body Regular */
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-space-20);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Hover */
+.za-side-pane__item:hover,
+.za-side-pane__item:focus-visible,
+.za-side-pane__item.is-hover {
+  background: var(--za-side-pane-item-hover-bg);
+  outline: none;
+}
+
+/* Select — solid Accent Color + Text On AccentColor */
+.za-side-pane__item.is-selected,
+.za-side-pane__item.is-selected:hover,
+.za-side-pane__item.is-selected:focus-visible,
+.za-side-pane__item.is-selected.is-hover {
+  background: var(--za-side-pane-item-selected-bg);
+  color: var(--za-side-pane-item-selected-fg);
+}
+
+.za-side-pane__item-label {
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.za-side-pane__item--stacked {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--za-gap-xs);
+  min-height: auto;
+}
+
+.za-side-pane__item-desc {
+  min-width: 0;
+  max-width: 100%;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.za-side-pane__item.is-selected .za-side-pane__item-desc {
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* Showcase */
+.za-input-showcase__cell--side-pane {
+  min-width: 0;
+}
+
+.za-input-showcase__row--side-pane {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--za-pad-m);
+}
+
+.za-input-showcase__row--side-pane .za-input-showcase__row-label {
+  flex: 0 0 72px;
+  padding-top: var(--za-pad-xs);
+}
+
+.za-input-showcase__cell--side-pane .za-input-showcase__col-label,
+.za-input-showcase__cell--side-pane-states .za-input-showcase__col-label {
+  margin-bottom: var(--za-gap-m);
+}
+
+.za-input-showcase__cell--side-pane .za-side-pane {
+  height: auto;
+  min-height: 0;
+  max-height: none;
+}
+
+.za-input-showcase__cell--side-pane-states {
+  --za-side-pane-item-fg: var(--za-text-note);
+  --za-side-pane-item-hover-bg: var(--za-fill-hover);
+  --za-side-pane-item-selected-bg: var(--za-brand-primary);
+  --za-side-pane-item-selected-fg: var(--za-text-on-accent);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  min-width: 204px;
+}
+
+.za-input-showcase__cell--side-pane-states .za-side-pane__item {
+  width: 204px;
+}
+
+.za-input-showcase__state-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+}
+
+.za-input-showcase__state-label {
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-medium);
+  color: var(--za-text-secondary);
+}

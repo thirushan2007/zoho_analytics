@@ -1,0 +1,164 @@
+/* ============================================================
+   tooltip.css — Tooltip (Figma component set 2442:3288)
+   ------------------------------------------------------------
+   Variants:
+     Arrow    — top / bottom / left / right
+     Position — start / center / end
+                (maps Figma: - left|top → start, - center|center →
+                 center, - right|bottom → end)
+
+   Markup:
+
+     <div class="za-tooltip za-tooltip--top za-tooltip--start" role="tooltip">
+       Tooltip
+     </div>
+   ============================================================ */
+
+.za-tooltip {
+  --za-tooltip-arrow-size: 5px;
+  --za-tooltip-arrow-half: 5.25px;   /* half of Figma center base 10.5 */
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--za-pad-xs) var(--za-pad-s);     /* 8px 12px */
+  border-radius: var(--za-radius-m);             /* 8px — matches product tip */
+  background: var(--za-tooltip-bg);              /* #252A32 */
+  box-shadow: var(--za-shadow-s);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-font-14);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-color-white);
+  white-space: nowrap;
+}
+
+/* Shared arrow caret (CSS triangle) */
+.za-tooltip::before {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  pointer-events: none;
+}
+
+/* ── TOP — caret points up ───────────────────────────────── */
+.za-tooltip--top::before {
+  top: calc(-1 * var(--za-tooltip-arrow-size));
+  border-width: 0 var(--za-tooltip-arrow-half) var(--za-tooltip-arrow-size) var(--za-tooltip-arrow-half);
+  border-color: transparent transparent var(--za-tooltip-bg) transparent;
+}
+
+.za-tooltip--top.za-tooltip--start::before  { left: 11px; }
+.za-tooltip--top.za-tooltip--center::before { left: 50%; transform: translateX(-50%); }
+.za-tooltip--top.za-tooltip--end::before    { right: 11px; }
+
+/* ── BOTTOM — caret points down ──────────────────────────── */
+.za-tooltip--bottom::before {
+  bottom: calc(-1 * var(--za-tooltip-arrow-size));
+  border-width: var(--za-tooltip-arrow-size) var(--za-tooltip-arrow-half) 0 var(--za-tooltip-arrow-half);
+  border-color: var(--za-tooltip-bg) transparent transparent transparent;
+}
+
+.za-tooltip--bottom.za-tooltip--start::before  { left: 11px; }
+.za-tooltip--bottom.za-tooltip--center::before { left: 50%; transform: translateX(-50%); }
+.za-tooltip--bottom.za-tooltip--end::before    { right: 11px; }
+
+/* ── LEFT — caret points left ────────────────────────────── */
+.za-tooltip--left::before {
+  left: calc(-1 * var(--za-tooltip-arrow-size));
+  border-width: var(--za-tooltip-arrow-half) var(--za-tooltip-arrow-size) var(--za-tooltip-arrow-half) 0;
+  border-color: transparent var(--za-tooltip-bg) transparent transparent;
+}
+
+.za-tooltip--left.za-tooltip--start::before  { top: 11px; }
+.za-tooltip--left.za-tooltip--center::before { top: 50%; transform: translateY(-50%); }
+.za-tooltip--left.za-tooltip--end::before    { bottom: 11px; }
+
+/* ── RIGHT — caret points right ──────────────────────────── */
+.za-tooltip--right::before {
+  right: calc(-1 * var(--za-tooltip-arrow-size));
+  border-width: var(--za-tooltip-arrow-half) 0 var(--za-tooltip-arrow-half) var(--za-tooltip-arrow-size);
+  border-color: transparent transparent transparent var(--za-tooltip-bg);
+}
+
+.za-tooltip--right.za-tooltip--start::before  { top: 11px; }
+.za-tooltip--right.za-tooltip--center::before { top: 50%; transform: translateY(-50%); }
+.za-tooltip--right.za-tooltip--end::before    { bottom: 11px; }
+
+/* Floating tip used by truncate-tooltip.js (fixed to viewport) */
+.za-tooltip.is-floating {
+  position: fixed;
+  z-index: 10000;
+  max-width: min(320px, calc(100vw - var(--za-pad-m)));
+  white-space: normal;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+
+.za-tooltip.is-floating.is-visible {
+  opacity: 1;
+}
+
+/* Pixel caret offset — keep arrow aimed at anchor (e.g. sort icon) after edge clamp */
+.za-tooltip.is-floating.za-tooltip--top::before,
+.za-tooltip.is-floating.za-tooltip--bottom::before {
+  left: var(--za-tooltip-arrow-x, 50%);
+  right: auto;
+  transform: translateX(-50%);
+}
+
+/* Multi-line key/value body (e.g. Organization Summary) — chrome stays .za-tooltip */
+.za-tooltip__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-space-8); /* live org-info li pad-top ≈ 10px; 8px token */
+  width: 100%;
+  text-align: left;
+}
+
+.za-tooltip__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--za-pad-m); /* 16px between label and value */
+  width: 100%;
+}
+
+.za-tooltip__label {
+  flex: 0 1 auto;
+  color: var(--za-color-white);
+}
+
+.za-tooltip__value {
+  flex: 0 0 auto;
+  color: var(--za-color-white);
+  text-align: right;
+}
+
+/* Utility: single-line truncate (pair with truncate-tooltip.js) */
+.za-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--tooltip {
+  grid-template-columns: 96px repeat(3, minmax(100px, 1fr));
+  align-items: center;
+}
+
+.za-input-showcase__cell--tooltip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+}

@@ -1,0 +1,74 @@
+/* ============================================================
+   combo-chart.css — Combo (bar / line / point / bubble / area)
+   Figma component set 8530:39916 (Design System — Zoho Analytics)
+   ============================================================ */
+
+.za-combo-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 670px;
+  max-width: 100%;
+  height: 301px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--za-font-sans);
+}
+
+.za-combo-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.za-combo-chart__bar {
+  fill: var(--za-combo-chart-bar-fill);
+}
+
+.za-combo-chart__line {
+  fill: none;
+  stroke: var(--za-combo-chart-line-stroke);
+  stroke-width: var(--za-combo-chart-line-stroke-width);
+}
+
+.za-combo-chart__area {
+  fill: url(#za-combo-area-gradient);
+}
+
+.za-combo-chart__point {
+  fill: var(--za-combo-chart-point-fill);
+  stroke: var(--za-combo-chart-line-stroke);
+  stroke-width: var(--za-combo-chart-point-stroke-width);
+}
+
+.za-combo-chart__bubble {
+  fill: var(--za-combo-chart-bubble-fill);
+  fill-opacity: var(--za-combo-chart-bubble-fill-opacity);
+  stroke: var(--za-combo-chart-bubble-stroke);
+  stroke-width: var(--za-combo-chart-bubble-stroke-width);
+}
+
+.za-combo-chart__bubble-text {
+  fill: var(--za-combo-chart-bubble-label);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-snug);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--combo-chart {
+  grid-template-columns: minmax(200px, 240px) minmax(670px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--combo-chart {
+  padding: 10px 0 14px;
+}

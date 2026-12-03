@@ -1,0 +1,49 @@
+/* ============================================================
+   treemap-chart.css — Tree Map (Figma 8530:39820)
+   ============================================================ */
+
+.za-treemap-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 670px;
+  max-width: 100%;
+  height: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--za-font-sans);
+}
+
+.za-treemap-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.za-treemap-chart__cell {
+  rx: var(--za-treemap-chart-radius);
+  ry: var(--za-treemap-chart-radius);
+}
+
+.za-treemap-chart__cell--purple {
+  fill: var(--za-treemap-chart-purple);
+}
+
+.za-treemap-chart__cell--orange {
+  fill: var(--za-treemap-chart-orange);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--treemap-chart {
+  grid-template-columns: 104px minmax(670px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--treemap-chart {
+  padding: 10px 0 14px;
+}

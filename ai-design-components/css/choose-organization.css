@@ -1,0 +1,390 @@
+/* ============================================================
+   choose-organization.css — Choose Organization dropdown
+   Live IDC measurements (analytics.zoho.in #ZDBSignoutLinksMenu.showOrg)
+   with sticky Manage Organizations footer (proto delta).
+   ============================================================ */
+
+.choose-org {
+  /* Live row box ~52px + margin 6px top/bottom; show ~8 before scroll */
+  --choose-org-row-h: var(--za-space-52);
+  --choose-org-row-margin-y: 6px;
+  --choose-org-divider-h: var(--za-space-1);
+  --choose-org-visible-rows: 8;
+  /* Live IDC literals — no close-enough DS token for these surfaces */
+  --choose-org-border: #ccd4eb;
+  --choose-org-divider: #eeeeee;
+  --choose-org-owned: var(--za-choose-org-owned);
+  --choose-org-role-bg: #18b496;
+  --choose-org-shadow: 10px 10px 10px rgba(0, 0, 0, 0.1);
+  /* Live non-selected row hover ~rgb(202, 217, 246) */
+  --choose-org-row-hover: #cad9f6;
+  /* Live action icon gray (~#595959) */
+  --choose-org-icon: #595959;
+
+  position: fixed;
+  z-index: 1100;
+  box-sizing: border-box;
+  width: 415px;
+  display: flex;
+  flex-direction: column;
+  /* Frosted white panel (live blur 35px) */
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid var(--choose-org-border);
+  border-radius: var(--za-radius-m);
+  box-shadow: var(--choose-org-shadow);
+  -webkit-backdrop-filter: blur(35px);
+  backdrop-filter: blur(35px);
+  /* Live inspector: Family Lato (same stack as home list) */
+  font-family: var(--za-font-lato);
+  overflow: hidden;
+}
+
+.choose-org[hidden] {
+  display: none !important;
+}
+
+/* ── Header (.org-container) — live padding 15px 10px ── */
+.choose-org__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  flex-shrink: 0;
+  box-sizing: border-box;
+  padding: 15px 10px;
+  border-bottom: 1px solid var(--choose-org-divider);
+}
+
+.choose-org__title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  white-space: nowrap;
+}
+
+/* Expanded search: title stays; field grows beside it; search btn hides */
+.choose-org__header.is-searching .choose-org__title {
+  flex: 0 1 auto;
+}
+
+.choose-org__search-wrap {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: 220px;
+}
+
+.choose-org__header.is-searching .choose-org__search-wrap {
+  display: block;
+}
+
+.choose-org__search-wrap .za-input-field {
+  width: 100%;
+}
+
+.choose-org__search-wrap .za-input-field__control {
+  min-height: 28px;
+  height: 28px;
+}
+
+.choose-org__search-wrap .ZATextInput {
+  font-size: var(--za-text-sm);
+  height: 28px;
+}
+
+.choose-org__header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  flex-shrink: 0;
+}
+
+.choose-org__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--choose-org-icon);
+  cursor: pointer;
+}
+
+.choose-org__icon-btn[hidden] {
+  display: none !important;
+}
+
+/* Live: search/sort icons turn brand blue on hover / pressed */
+.choose-org__icon-btn:hover,
+.choose-org__icon-btn[aria-pressed='true'],
+.choose-org__icon-btn[aria-expanded='true'] {
+  background: transparent;
+  color: var(--za-brand-primary);
+}
+
+/* Sort menu must sit above the org panel (panel z-index 1100) */
+.choose-org__sort-menu {
+  z-index: 1200;
+  width: auto;
+  min-width: 140px;
+  padding: 0;
+}
+
+.choose-org__sort-menu .popup-menu__options {
+  padding: var(--za-gap-m);
+  gap: var(--za-gap-s);
+}
+
+.choose-org__sort-menu .popup-menu__option {
+  padding: var(--za-pad-xs) var(--za-pad-s);
+}
+
+/* ── Scrollable org list only ── */
+.choose-org__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  /* 8 × (row + vertical margins) + 7 dividers between them */
+  max-height: calc(
+    (
+      var(--choose-org-visible-rows)
+      * (var(--choose-org-row-h) + (2 * var(--choose-org-row-margin-y)))
+    )
+    + ((var(--choose-org-visible-rows) - 1) * var(--choose-org-divider-h))
+  );
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.choose-org__item {
+  display: block;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.choose-org__divider {
+  flex-shrink: 0;
+  height: var(--choose-org-divider-h);
+  margin: 0 var(--za-space-12);
+  padding: 0;
+  list-style: none;
+  background: var(--choose-org-divider);
+  border: none;
+}
+
+/* Row — live li.org-list padding/margin 6px */
+.choose-org__row {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--za-gap-l);
+  box-sizing: border-box;
+  /* Fill list width minus live 6px side margins */
+  width: calc(100% - (2 * var(--choose-org-row-margin-y)));
+  min-height: var(--choose-org-row-h);
+  margin: var(--choose-org-row-margin-y);
+  padding: 6px;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.choose-org__row:hover {
+  background: var(--choose-org-row-hover);
+}
+
+.choose-org__row--selected,
+.choose-org__row--selected:hover {
+  background: var(--za-brand-primary);
+  color: var(--za-text-on-accent);
+}
+
+.choose-org__row-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-xs);
+  min-width: 0;
+  flex: 1;
+}
+
+.choose-org__row-top {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-l);
+  min-width: 0;
+}
+
+.choose-org__name {
+  /* Live inspector: Lato 400 / 14px / lh 16px / #000000 */
+  font-family: var(--za-font-lato);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 16px;
+  color: var(--za-choose-org-name);
+}
+
+.choose-org__owned {
+  /* Live inspector: Lato 400 / 13px / lh 16px / #848484 */
+  font-family: var(--za-font-lato);
+  font-size: var(--za-text-13);
+  font-weight: var(--za-weight-regular);
+  line-height: 16px;
+  color: var(--choose-org-owned);
+}
+
+/* Row hover: background only — keep primary/secondary text colors (DS) */
+.choose-org__row:hover:not(.choose-org__row--selected) .choose-org__name,
+.choose-org__row:focus-within:not(.choose-org__row--selected) .choose-org__name {
+  color: var(--za-choose-org-name);
+}
+
+.choose-org__row:hover:not(.choose-org__row--selected) .choose-org__owned,
+.choose-org__row:focus-within:not(.choose-org__row--selected) .choose-org__owned {
+  color: var(--choose-org-owned);
+}
+
+.choose-org__row--selected .choose-org__name,
+.choose-org__row--selected .choose-org__owned {
+  color: var(--za-text-on-accent);
+}
+
+/* Account Admin pill — live #18B496, 10px, pad 2×5, radius 5 */
+.choose-org__role {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: var(--choose-org-role-bg);
+  color: var(--za-text-on-accent);
+  font-size: 10px;
+  font-weight: var(--za-weight-medium);
+  line-height: 14px;
+  white-space: nowrap;
+}
+
+/* Action icons — live gap 15px; hidden until hover (selected keeps idle set) */
+.choose-org__icons {
+  display: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--choose-org-icon);
+}
+
+.choose-org__icons--selected {
+  display: inline-flex;
+}
+
+.choose-org__row:hover .choose-org__icons {
+  display: inline-flex;
+}
+
+/* PM hide: set SHOW_ROW_ACTIONS = true in choose-organization.js to restore */
+.choose-org--hide-row-actions .choose-org__icons,
+.choose-org--hide-row-actions .choose-org__icons--selected,
+.choose-org--hide-row-actions .choose-org__row:hover .choose-org__icons {
+  display: none !important;
+}
+
+.choose-org__row--selected .choose-org__icons {
+  color: var(--za-text-on-accent);
+}
+
+.choose-org__icons-divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 14px;
+  background: var(--choose-org-divider);
+}
+
+.choose-org__row--selected .choose-org__icons-divider {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.choose-org__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-xs);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.choose-org__action:hover {
+  color: var(--za-text-primary);
+}
+
+.choose-org__row--selected .choose-org__action:hover {
+  color: var(--za-text-on-accent);
+}
+
+/* On selected rows, some actions/dividers appear only on hover (live). */
+.choose-org__action.choose-org__action--hover-only,
+.choose-org__icons-divider--hover-only {
+  display: none;
+}
+
+.choose-org__row:hover .choose-org__action.choose-org__action--hover-only {
+  display: inline-flex;
+}
+
+.choose-org__row:hover .choose-org__icons-divider--hover-only {
+  display: block;
+}
+
+/* ZR-defaultFolder — filled star in circle; inherits white on selected */
+.choose-org__icon--default {
+  display: block;
+  fill: currentColor;
+}
+
+/* ── Sticky footer (outside scroll) ── */
+.choose-org__footer {
+  flex-shrink: 0;
+  border-top: 1px solid var(--choose-org-divider);
+  padding: 6px;
+  background: transparent;
+}
+
+.choose-org__manage {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px;
+  border-radius: var(--za-radius-s);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.choose-org__manage:hover,
+.choose-org__manage:focus-visible {
+  background: var(--choose-org-row-hover);
+  text-decoration: underline;
+}

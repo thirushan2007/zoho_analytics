@@ -1,0 +1,547 @@
+/* ============================================================
+   model-editor.css — Ontology data model definer layout
+   Header bar, tab row, toolbar, and the columns grid.
+   Layout chrome only — color/type/space via --za-* tokens.
+   ============================================================ */
+
+/* Full-bleed screen: the header bar runs edge-to-edge inside the
+   content area, so the shell drops its page padding here and the
+   page body sits on white — only the bar keeps the subtle fill. */
+.main-content:has(.ont-me) {
+  padding: 0;
+  background: var(--za-bg-canvas);
+}
+
+.main-content:has(.ont-me) .page-shell {
+  height: 100%;
+}
+
+.ont-me {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--za-bg-canvas);
+}
+
+/* ── Header bar: model name + close ───────────────────────── */
+.ont-me__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-m);
+  flex-shrink: 0;
+  padding: var(--za-pad-s) var(--za-pad-l);
+  border-bottom: 1px solid var(--za-border);
+  background: var(--za-bg-subtle);
+}
+
+/* Everything below the bar keeps the normal page gutter */
+.ont-me__tabrow,
+.ont-me__panel {
+  margin-inline: var(--za-pad-l);
+}
+
+/* Title: name + rename affordance (revealed on hover / focus) */
+.ont-me__title {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.ont-me__name {
+  overflow: hidden;
+  max-width: 360px;
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-bold);
+  line-height: 24px;
+  color: var(--za-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ont-me__name-input {
+  width: 240px;
+}
+
+.ont-me__rename {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, background 0.15s ease;
+}
+
+.ont-me__title:hover .ont-me__rename,
+.ont-me__rename:focus-visible {
+  opacity: 1;
+}
+
+.ont-me__rename:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ont-me__rename:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.ont-me__close {
+  flex-shrink: 0;
+}
+
+/* ── Footer: fixed action bar (Cancel · Save & Close · Save) ──
+   Left-aligned cluster; Save & Close sits in the middle. */
+.ont-me__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--za-gap-m);
+  flex-shrink: 0;
+  padding: var(--za-pad-s) var(--za-pad-l);
+  border-top: 1px solid var(--za-border);
+  background: var(--za-bg-surface);
+}
+
+/* ── Tab row: tabs left, Model Diagram right ──────────────── */
+.ont-me__tabrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-m);
+  flex-shrink: 0;
+  margin-top: var(--za-pad-m);
+  border-bottom: 1px solid var(--za-border);
+}
+
+
+/* ── Panels ───────────────────────────────────────────────── */
+.ont-me__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+  min-height: 0;
+  padding-block: var(--za-pad-m);
+}
+
+
+.ont-me__panel[hidden] {
+  display: none;
+}
+
+.ont-me__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-m);
+  flex-shrink: 0;
+}
+
+.ont-me__search {
+  width: 260px;
+  flex-shrink: 0;
+}
+
+/* ── Columns table ────────────────────────────────────────── */
+.ont-me__table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+}
+
+/* Data columns are equal width; the 172px floor fits the widest
+   header ("Is Personal Data?" ≈ 170px incl. cell padding) so no
+   header ever truncates, and the wrap scrolls horizontally when the
+   viewport is narrower. Description spans 2 widths. */
+.ont-me__table {
+  --ont-me-sno-w: 44px;
+  --ont-me-col-w: 172px;
+  --ont-me-actions-w: 48px;
+  --ont-me-cols: 11;
+
+  max-width: none;
+  min-width: calc(
+    var(--ont-me-sno-w)
+    + (var(--ont-me-col-w) * (var(--ont-me-cols) + 1))  /* +1: description is 2 widths */
+    + var(--ont-me-actions-w)
+  );
+}
+
+.ont-me__row {
+  display: grid;
+  grid-template-columns:
+    var(--ont-me-sno-w)                                      /* # */
+    repeat(6, minmax(var(--ont-me-col-w), 1fr))              /* name … personal data */
+    minmax(calc(var(--ont-me-col-w) * 2), 2fr)               /* description — 2 widths */
+    repeat(4, minmax(var(--ont-me-col-w), 1fr))              /* synonyms … custom sort order */
+    var(--ont-me-actions-w);                                 /* row actions */
+  align-items: center;
+}
+
+/* Vertical separators between columns (the trailing row-actions
+   cell and full-width message rows stay open) */
+.ont-me__table .za-table__th:not(:last-child),
+.ont-me__table .za-table__td:not(:last-child):not(.ont-me__noresult) {
+  border-right: 1px solid var(--za-border);
+}
+
+/* Header row on the subtle fill */
+.ont-me__table .za-table__th {
+  background: var(--za-bg-subtle);
+}
+
+/* First two columns (# + Column Name) stay frozen while the wrap
+   scrolls horizontally; both keep the subtle fill so scrolled cells
+   never read through (hover tint included). */
+.ont-me__table .za-table__th:first-child,
+.ont-me__table .za-table__td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+}
+
+.ont-me__table .za-table__th:nth-child(2),
+.ont-me__table .za-table__td:nth-child(2) {
+  position: sticky;
+  left: var(--ont-me-sno-w);
+  z-index: 2;
+}
+
+.ont-me__table .za-table__td:first-child,
+.ont-me__table .za-table__td:nth-child(2),
+.ont-me__table .za-table__row:hover .za-table__td:first-child,
+.ont-me__table .za-table__row:hover .za-table__td:nth-child(2) {
+  background: var(--za-bg-subtle);
+}
+
+/* Edge shadow over the scrolled columns — only once scrolling */
+.ont-me__table-wrap.is-scrolled .za-table__th:nth-child(2),
+.ont-me__table-wrap.is-scrolled .za-table__td:nth-child(2) {
+  box-shadow: 6px 0 8px -6px var(--za-elevation-l);
+}
+
+
+/* Compact density (DS default is a 56px listing row) */
+.ont-me__table .za-table__th {
+  min-height: 36px;
+  padding: var(--za-pad-xs) var(--za-pad-s);
+}
+
+.ont-me__table .za-table__td {
+  height: 40px;
+  padding: var(--za-pad-xs) var(--za-pad-s);
+}
+
+.ont-me__table .za-table__td,
+.ont-me__table .za-table__th {
+  min-width: 0;
+}
+
+/* Wrap border doubles the last row's cell border — drop it */
+.ont-me__table .za-table__body .za-table__row:last-child .za-table__td {
+  border-bottom: none;
+}
+
+.ont-me__sno {
+  justify-content: center;
+  font-size: var(--za-text-md);
+  color: var(--za-text-secondary);
+}
+
+.ont-me__th--sno,
+.ont-me__th--actions {
+  justify-content: center;
+}
+
+.ont-me__td--center,
+.ont-me__td--actions {
+  justify-content: center;
+}
+
+.ont-me__noresult {
+  grid-column: 1 / -1;
+  justify-content: center;
+  font-size: var(--za-text-md);
+  color: var(--za-text-secondary);
+}
+
+/* ── Click-to-edit text cells ─────────────────────────────── */
+.ont-me__edit {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  padding: 2px var(--za-pad-xxs);
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  line-height: 18px;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: text;
+}
+
+.ont-me__edit--name {
+  font-weight: var(--za-weight-medium);
+}
+
+/* PK marker next to the column name — plain muted text, no chip. */
+.ont-me__pk {
+  margin-left: var(--za-gap-m);
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-medium);
+  color: var(--za-text-muted);
+}
+
+.ont-me__edit--empty {
+  color: var(--za-text-muted);
+}
+
+.ont-me__edit:hover {
+  background: var(--za-bg-hover);
+}
+
+.ont-me__edit:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.ont-me__input {
+  width: 100%;
+  padding: 2px var(--za-pad-xxs);
+  border: 1px solid var(--za-brand-primary);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-canvas);
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  line-height: 18px;
+}
+
+.ont-me__input:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Data type dropdown trigger ───────────────────────────── */
+.ont-me__type {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  max-width: 100%;
+  padding: 2px var(--za-pad-xxs);
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  line-height: 18px;
+  cursor: pointer;
+}
+
+.ont-me__type:hover {
+  background: var(--za-bg-hover);
+}
+
+.ont-me__type:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.ont-me__type-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ont-me__type-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--za-text-secondary);
+}
+
+/* ── Drill-down path link ─────────────────────────────────── */
+.ont-me__drill {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Hover-revealed row delete ────────────────────────────── */
+.ont-me__delete {
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ont-me__row:hover .ont-me__delete,
+.ont-me__row:focus-within .ont-me__delete {
+  opacity: 1;
+}
+
+.ont-me__delete:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+  opacity: 1;
+}
+
+/* ── `*` add row ──────────────────────────────────────────── */
+.ont-me__row--add {
+  cursor: pointer;
+}
+
+.ont-me__add {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  cursor: pointer;
+}
+
+.ont-me__row--add:hover .ont-me__add {
+  color: var(--za-brand-primary);
+}
+
+.ont-me__add:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+  color: var(--za-brand-primary);
+}
+
+.ont-me__add-hint {
+  font-size: var(--za-text-md);
+  color: var(--za-text-muted);
+}
+
+/* ── Relationships tab ────────────────────────────────────── */
+.ont-me-rel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+}
+
+.ont-me-rel__head,
+.ont-me-rel__row {
+  display: grid;
+  grid-template-columns:
+    minmax(160px, 1.2fr)   /* Column from current table */
+    minmax(140px, 1fr)     /* Predicate */
+    minmax(140px, 1fr)     /* Cardinality */
+    minmax(160px, 1.2fr)   /* Column to Lookup */
+    24px;                  /* row actions */
+  gap: var(--za-pad-l);
+  align-items: center;
+}
+
+.ont-me-rel__head {
+  padding: var(--za-pad-xs) var(--za-pad-s);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-subtle);
+}
+
+.ont-me-rel__label {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-medium);
+  color: var(--za-text-primary);
+}
+
+.ont-me-rel__head-actions {
+  justify-self: end;
+  white-space: nowrap;
+}
+
+.ont-me-rel__rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.ont-me-rel__row {
+  padding: var(--za-pad-s);
+  border-bottom: 1px solid var(--za-border);
+}
+
+.ont-me-rel__cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+/* Muted table name above each select (empty span keeps alignment) */
+.ont-me-rel__table {
+  display: block;
+  min-height: 16px;
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* DS input fields default to 160px — fill the grid cell instead */
+.ont-me-rel__field {
+  width: 100%;
+}
+
+/* Empty / loading message in place of relationship rows */
+.ont-me-rel__empty {
+  margin: 0;
+  padding: var(--za-pad-m) var(--za-pad-s);
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+.ont-me-rel__add {
+  align-self: flex-start;
+}
+
+
+/* Hover-revealed row delete (same pattern as the columns grid) */
+.ont-me-rel__delete {
+  justify-self: center;
+}
+
+.ont-me-rel__row:hover .ont-me__delete,
+.ont-me-rel__row:focus-within .ont-me__delete {
+  opacity: 1;
+}
+
+/* ── Empty states (Formulas and Buckets) ──────────────────── */
+.ont-me__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-pad-s);
+  padding: var(--za-pad-xl);
+  text-align: center;
+}
+
+.ont-me__empty-text {
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}

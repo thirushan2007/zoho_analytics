@@ -1,0 +1,117 @@
+---
+description: Analytics-proto → Repo UI. Copy sibling view/controller/model files. Page-layout SCSS only. Ignore proto design-system CSS/helpers. Works alongside analytics-ruleset.mdc, component-api.mdc, and ui-design-standards.mdc.
+globs:
+alwaysApply: true
+---
+
+# Proto → Repo UI
+
+> **WHEN:** converting an Analytics-proto screen into `zohoanalyticsclient` (port proto, proto-to-repo, `#/explorer`, `#/auto-ml`, etc.).
+> If this is Figma JSON → code, use `figma-to-ui.mdc` instead.
+>
+> **All hard coding rules still apply:** `analytics-ruleset.mdc`, `component-api.mdc`, `colors.mdc`, `spacing.mdc`, `typography.mdc`.
+> **Invoke** the `proto-to-repo` skill for the per-screen procedure. Full component map: `.cursor/skills/proto-to-repo/reference.md`.
+
+---
+
+## Hard rules
+
+- **JS pattern** comes from existing `jsTemplates/view`, `controller`, and `model` — not from proto `innerHTML` helpers.
+- **SCSS** comes from proto **page** CSS only: `Analytics-proto/css/pages/<screen>.css`.
+- **Ignore** proto design-system style: `css/za-design-system/*`, `.za-btn`, `.za-dialog`, `.za-toggle`, `.za-input-field`, `--za-*` control tokens.
+- **Never copy** `Analytics-proto/js/components/*`, proto `index.html`, hash router, or proto `icon()`.
+- **Never create `.html` files.** Use `TemplateCreator`.
+- Same `mod` + `subModule` in view `parseTemplateView`, model `setTemplateObjectStaticModelStore`, and controller `createHTMLFrom*`.
+- Product buttons/search/dialogs keep their existing look. Do not restyle ZA components.
+
+---
+
+## Sibling files to copy from
+
+Open **view + controller + model** of the closest trio before writing code.
+
+| Need | View | Controller | Model |
+|---|---|---|---|
+| Listing + search + toggle + `{{for:}}` | `jsTemplates/view/ZAConnectionsPage.js` | `jsTemplates/controller/ZAConnectionsPage.js` | `jsTemplates/model/ZAConnectionsPage.js` |
+| Listing + detail + tabs + dialog | `jsTemplates/view/modelRegistry.js` | `jsTemplates/controller/modelRegistry.js` | `jsTemplates/model/modelRegistry.js` |
+| Nested templates + I18N + checkbox holders | `jsTemplates/view/ziaSettings.js` | `jsTemplates/controller/ziaSettings.js` | `jsTemplates/model/ziaSettings.js` |
+| Dialog form + I18N placeholders | `jsTemplates/view/ZAColumnRenameDlg.js` | existing dialog controllers | `jsTemplates/model/ZAColumnRenameDlg.js` |
+| Dialog `{{if:}}` + static HTML | `jsTemplates/view/ZATrialExtender.js` | `jsTemplates/controller/ZATrialExtender.js` | `jsTemplates/model/ZATrialExtender.js` |
+
+Also: Explorer → `view/ZAExplorer.js`. Checkbox HTML → `view/ZACheckbox.js` (do not invent). Toolbar chrome → `controller/ZAToolbar.js`.
+
+### Controller sequence (do not skip or reorder)
+
+Copied from Connections / modelRegistry:
+
+1. `preloadMVCFilesForModule` or `preloadMVCFilesForMultipleModule`
+2. `createHTMLFromDynamicDataSync` or `createHTMLFromStaticDataSync`
+3. `setNamedChildEls(el, this.elRefs, 'elname', true, false, true)`
+4. Init ZA components into `elname` holders
+5. `attachEvent` — no inline handlers
+6. `setupTooltips(el)` when needed
+7. Append to the product `parentContainer` — not proto `#pageShell`
+
+---
+
+## Short component map
+
+View = `elname` holder. Controller = existing ZA API.
+
+| Proto | Repo |
+|---|---|
+| `button({ primary })` | `za-primary-button` in the view + `attachEvent` |
+| secondary / dialog footer | `za-secondary-button` / `za-primary-dlg-btn` / `za-secondary-dlg-btn` |
+| icon+text | `za-icontext-button` |
+| `toggle()` | `ZAToggleButton.create` (Connections `internalApiToggle`) |
+| `checkbox()` | `ZACheckbox.create` (ziaSettings). Template: `view/ZACheckbox.js` |
+| `radio()` | `ZARadioButton.createRadioGroup` (DXEngine / ZABackupDialog) |
+| card radios | `ZARadioButton.createCardRadioGroup` (`ZAImportUtils`) |
+| `searchField()` | `ZRSSearchComponent.standardSearchComp` (modelRegistry / Connections) |
+| `tabs()` | `ZATabComponent` into `elname="tabHolder"` (modelRegistry) |
+| `createDialog()` | extra view submodule + `ZDBDialogUtil` (preload `ZACommonDialogs`) |
+| `createAlertDialog()` | `ZDBAlertAPI.showMsg` / `ZAAlert` — **not** `ZDBMsgBox` |
+| `showNotification()` | `ZDBMsgBox.showSuccess` / `showInfo` / `showError` |
+| `textField()` / textarea | `ZATextInput` / Column Rename `ZDBColRenameTxtFld` / `ZDBColDescTxtFld` |
+| `selectField()` | `ZComponents_New.select` (DXEngine / ZAWidgetEditor_New) |
+| `link()` | `za-link-button` / `ZRSBlueLink` |
+| `note()` | `ZAImportUtils` `noteComp` + `createNoteComp` |
+| `tag()` | `ZATagUtil` / `ZATagDialog` |
+| tooltip | `setupTooltips` / `ZDBToolTip` |
+| popup / dropdown | `ZAMenuComponent.createMenu` (or `ZRSMenu` in DX Engine) |
+| `sidePane()` | `sidepane.show` (`ZASidePane`) |
+| `rightPane()` | `ZAPushBar` (`view/ZAComponents.js` `zaPushBar`) |
+| `colorPicker()` | `#ZDBColorPicker` / `ZDBDThemeEditor.showClrPalette` |
+| `slider()` | `ZAUserFilterView` `ZASliderComp` |
+| table / status | `{{for:}}` rows + existing listing badge classes |
+| `card()` / `wizard()` / `widget()` | page layout + existing feature views — no proto DS |
+| `filterPane` | `ZAUserFilterView` / `ZAFilterCriteria` |
+| SVG | `<svg class="svgIcons"><use xlink:href="#ZR-close"></use></svg>` |
+
+**Skip:** proto topbar, sidebar, profile menu (`ZASignoutMenu`), Explorer/Create/Data panels, `#/components`, `ribbon()`.
+
+---
+
+## SCSS — page layout only
+
+From `Analytics-proto/css/pages/<screen>.css` into `zohoanalyticsclient/src/scss/<module>.scss`.
+
+**Take:** shell flex, header/body/empty regions, `display` / `align-items` / `justify-content`, padding/gap/margin as **exact px** (resolve `--za-pad-m` → `16px`, `--za-pad-l` → `24px`, `--za-pad-s` → `12px`, `--za-gap-s` → `4px`, `--za-gap-m` → `8px`). Comment the proto px next to each value.
+
+**Ignore:** `css/za-design-system/`, control selectors, proto `--za-*` color/font/radius, `topbar.css` / `sidebar.css` / `layout.css`.
+
+**Page chrome tokens only:** `var(--primary-font-color)`, `var(--secondary-font-color)`, `var(--border-color-common)`, `var(--font-family)`, `var(--font13)`–`var(--font16)`. No hardcoded hex or font-size px.
+
+---
+
+## Per-screen module
+
+| Proto route | Extend |
+|---|---|
+| `#/explorer` | `view/ZAExplorer.js` + explorer controllers |
+| `#/auto-ml` | `modelRegistry` view / controller / model |
+| `#/code-studio` | `DXEngineController` + DX Engine siblings |
+| listing + search + table | Connections trio shape |
+| settings nested UI | ziaSettings trio shape |
+| dialog | Column Rename view+model + Trial Extender / Connections dialog flow |
+| `#/components`, `#/settings`, `#/trash` | do not port |

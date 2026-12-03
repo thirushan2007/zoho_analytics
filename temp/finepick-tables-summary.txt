@@ -1,0 +1,529 @@
+FINEPICK SCHEMA — extracted from temp/finepick_source_and_conformed_schema.html
+Extracted: 2026-10-07T11:07:30.647Z
+==============================================================================
+OVERVIEW: 49 source tables (7 systems) · 50 conformed FinePick tables (11 subject areas) · 172 joins · 5 conformed tables flagged GAP (no source yet)
+
+PART 1 — SOURCE SYSTEM TABLES (raw)
+------------------------------------------------------------------------------
+
+■ Zoho CRM [crm] — 5 tables
+  CRM_Accounts — 8 cols (PK id)  [app already has: crm:crm_accounts]
+    cols: id:Text:PK, Account_Name:Text, Industry:Text, Account_Type:Text, Owner:Text, Billing_City:Text, Credit_Terms:Number, Modified_Time:DateTime
+    lands in → b2b_account
+  CRM_Contacts — 10 cols (PK id)  [app already has: crm:crm_contacts]
+    cols: id:Text:PK, Account_Name:Text:FK, First_Name:Text, Last_Name:Text, Email:Text, Phone:Text, Loyalty_ID:Text, Loyalty_Tier:Text, Home_Store:Text, Created_Time:DateTime
+    lands in → customer, customer_identity_map
+  CRM_Deals — 8 cols (PK id)  [app already has: crm:crm_deals]
+    cols: id:Text:PK, Deal_Name:Text, Account_Name:Text:FK, Contact_Name:Text:FK, Stage:Text, Amount:Decimal, Closing_Date:Date, Owner:Text
+  CRM_Sales_Orders — 7 cols (PK id)  [app already has: crm:crm_sales_orders]
+    cols: id:Text:PK, SO_Number:Text, Account_Name:Text:FK, Deal_Name:Text:FK, Status:Text, Grand_Total:Decimal, Due_Date:Date
+    lands in → pos_transaction
+  CRM_Club_Memberships — 8 cols (PK id)
+    cols: id:Text:PK, Contact:Text:FK, Membership_Type:Text, Start_Date:Date, Expiry_Date:Date, Renewed_On:Date, Status:Text, Fee:Decimal
+    lands in → club_membership
+
+■ HubSpot [hs] — 5 tables
+  HS_contacts — 10 cols (PK vid)
+    cols: vid:Number:PK, email:Text, firstname:Text, lastname:Text, phone:Text, loyalty_id:Text, associatedcompanyid:Number:FK, lifecyclestage:Text, hs_email_optout:Boolean, createdate:DateTime
+    lands in → customer_identity_map
+  HS_companies — 4 cols (PK companyId)
+    cols: companyId:Number:PK, name:Text, domain:Text, industry:Text
+  HS_campaigns — 7 cols (PK campaignId)
+    cols: campaignId:Text:PK, name:Text, type:Text, startDate:Date, endDate:Date, budget:Decimal, promo_code:Text
+    lands in → campaign
+  HS_marketing_emails — 6 cols (PK emailId)
+    cols: emailId:Number:PK, campaignId:Text:FK, name:Text, subject:Text, channel:Text, publishDate:DateTime
+    lands in → campaign
+  HS_email_events — 5 cols (PK eventId)
+    cols: eventId:Text:PK, emailId:Number:FK, recipient_vid:Number:FK, type:Text, created:DateTime
+    lands in → campaign_touch
+
+■ Zoho Desk [desk] — 5 tables
+  DESK_Tickets — 17 cols (PK id)  [app already has: helpdesk:helpdesk_tickets]
+    cols: id:Text:PK, ticketNumber:Text, contactId:Text:FK, departmentId:Text:FK, assigneeId:Text:FK, channel:Text, category:Text, subCategory:Text, priority:Text, status:Text, createdTime:DateTime, closedTime:DateTime, dueDate:DateTime, cf_store_code:Text, cf_sku:Text, cf_lot_number:Text, cf_refund_amount:Decimal
+    lands in → support_ticket
+  DESK_Contacts — 5 cols (PK id)  [app already has: helpdesk:helpdesk_contacts]
+    cols: id:Text:PK, email:Text, phone:Text, crm_contact_id:Text:FK, accountId:Text
+    lands in → customer_identity_map
+  DESK_Agents — 4 cols (PK id)  [app already has: helpdesk:helpdesk_agents]
+    cols: id:Text:PK, name:Text, emailId:Text, role:Text
+  DESK_Departments — 2 cols (PK id)  [app already has: helpdesk:helpdesk_departments]
+    cols: id:Text:PK, name:Text
+  DESK_Customer_Happiness — 5 cols (PK id)
+    cols: id:Text:PK, ticketId:Text:FK, rating:Text, feedback:Text, createdTime:DateTime
+    lands in → support_ticket
+
+■ SAP inventory and purchasing [sapmm] — 17 tables
+  SAP_T001W — 6 cols (PK WERKS)
+    cols: WERKS:Text:PK, NAME1:Text, VLFKZ:Text, REGIO:Text, LAND1:Text, ORT01:Text
+    lands in → dim_market, dim_location
+  SAP_LFA1 — 5 cols (PK LIFNR)
+    cols: LIFNR:Text:PK, NAME1:Text, LAND1:Text, KTOKK:Text, ZTERM:Text
+    lands in → dim_supplier
+  SAP_MARA — 7 cols (PK MATNR)
+    cols: MATNR:Text:PK, MATKL:Text, PRDHA:Text, MEINS:Text, EAN11:Text, XCHPF:Boolean, MHDHB:Number
+    lands in → dim_product_hierarchy, dim_item
+  SAP_MAKT — 3 cols (no PK)
+    cols: MATNR:Text:FK, SPRAS:Text, MAKTX:Text
+    lands in → dim_item
+  SAP_MCH1 — 7 cols (PK CHARG)
+    cols: MATNR:Text:FK, CHARG:Text:PK, LIFNR:Text:FK, LICHA:Text, HSDAT:Date, VFDAT:Date, HERKL:Text
+    lands in → lot
+  SAP_BATCH_CLASS — 4 cols (no PK)
+    cols: MATNR:Text:FK, CHARG:Text:FK, ATNAM:Text, ATWRT:Text
+    lands in → dim_grade, qa_inspection, lot
+  SAP_MCHB — 7 cols (no PK)
+    cols: MATNR:Text:FK, WERKS:Text:FK, LGORT:Text, CHARG:Text:FK, CLABS:Decimal, CINSM:Decimal, CSPEM:Decimal
+    lands in → inventory_daily
+  SAP_EINA — 5 cols (PK INFNR)
+    cols: INFNR:Text:PK, MATNR:Text:FK, LIFNR:Text:FK, IDNLF:Text, MEINS:Text
+    lands in → ref_vendor_item_xref, supplier_contract
+  SAP_EINE — 6 cols (no PK)
+    cols: INFNR:Text:FK, EKORG:Text, WERKS:Text, NETPR:Decimal, PEINH:Number, APLFZ:Number
+    lands in → supplier_contract
+  SAP_EKKO — 6 cols (PK EBELN)
+    cols: EBELN:Text:PK, BSART:Text, LIFNR:Text:FK, RESWK:Text, BEDAT:Date, EKORG:Text
+    lands in → purchase_order, store_order_line
+  SAP_EKPO — 8 cols (PK EBELN+EBELP)
+    cols: EBELN:Text:PKFK, EBELP:Text:PK, MATNR:Text:FK, WERKS:Text:FK, MENGE:Decimal, MEINS:Text, NETPR:Decimal, EKET_EINDT:Date
+    lands in → purchase_order_line, store_order_line
+  SAP_LIKP — 8 cols (PK VBELN)
+    cols: VBELN:Text:PK, LFART:Text, LIFNR:Text:FK, KUNNR:Text, LFDAT:Date, WADAT_IST:Date, BOLNR:Text, TRAID:Text
+    lands in → asn_line, store_shipment
+  SAP_LIPS — 9 cols (PK VBELN+POSNR)
+    cols: VBELN:Text:PKFK, POSNR:Text:PK, MATNR:Text:FK, CHARG:Text:FK, WERKS:Text:FK, LFIMG:Decimal, VRKME:Text, VGBEL:Text:FK, VGPOS:Text
+    lands in → asn_line, store_shipment
+  SAP_MATDOC — 13 cols (PK MBLNR+ZEILE)
+    cols: MBLNR:Text:PK, ZEILE:Text:PK, BWART:Text, MATNR:Text:FK, CHARG:Text:FK, WERKS:Text:FK, LGORT:Text, MENGE:Decimal, DMBTR:Decimal, BUDAT:Date, EBELN:Text:FK, VBELN_IM:Text:FK, USNAM:Text
+    lands in → receipt_line, cycle_count, write_off
+  SAP_QALS — 8 cols (PK PRUEFLOS)
+    cols: PRUEFLOS:Text:PK, MATNR:Text:FK, CHARG:Text:FK, WERKS:Text:FK, LIFNR:Text:FK, MBLNR:Text:FK, LOSMENGE:Decimal, ENSTEHDAT:Date
+    lands in → qa_inspection
+  SAP_QAVE — 5 cols (no PK)
+    cols: PRUEFLOS:Text:FK, VCODE:Text, VAUSWAHLMG:Text, VDATUM:Date, VNAME:Text
+    lands in → qa_inspection
+  SAP_EWM_ORDIM_C — 12 cols (PK TANUM)
+    cols: TANUM:Text:PK, LGNUM:Text, PROCTY:Text, MATNR:Text:FK, CHARG:Text:FK, VSOLA:Decimal, NISTA:Decimal, VLTYP:Text, NLTYP:Text, CONFIRMED_AT:DateTime, CONFIRMED_BY:Text, REFDOC:Text
+    lands in → storage_zone, dc_pick
+
+■ SAP finance [sapfi] — 5 tables
+  SAP_RBKP — 9 cols (PK BELNR)
+    cols: BELNR:Text:PK, GJAHR:Text, BLART:Text, LIFNR:Text:FK, BLDAT:Date, BUDAT:Date, RMWWR:Decimal, XRECH:Boolean, ZFBDT:Date
+    lands in → supplier_invoice_line, vendor_funding
+  SAP_RSEG — 8 cols (PK BELNR+BUZEI)
+    cols: BELNR:Text:PKFK, BUZEI:Text:PK, EBELN:Text:FK, EBELP:Text, MATNR:Text:FK, MENGE:Decimal, WRBTR:Decimal, LFBNR:Text:FK
+    lands in → supplier_invoice_line
+  SAP_ACDOCA — 12 cols (PK BELNR+DOCLN)
+    cols: BELNR:Text:PK, DOCLN:Text:PK, RLDNR:Text, RBUKRS:Text, GJAHR:Text, RACCT:Text:FK, RCNTR:Text, PRCTR:Text, WERKS:Text:FK, PS_POSID:Text, BUDAT:Date, HSL:Decimal
+    lands in → pl_fact, capex_project
+  SAP_ACDOCP — 7 cols (PK PLAN_ID)
+    cols: PLAN_ID:Text:PK, CATEGORY:Text, RACCT:Text:FK, PRCTR:Text, WERKS:Text:FK, FISCYEARPER:Text, HSL:Decimal
+    lands in → pl_fact
+  SAP_SKA1 — 5 cols (PK SAKNR)
+    cols: SAKNR:Text:PK, KTOPL:Text, TXT50:Text, XBILK:Boolean, GVTYP:Text
+    lands in → dim_gl_account
+
+■ Snowflake POS [sf] — 5 tables
+  SF_POS_TRANSACTION_HEADER — 8 cols (PK TXN_ID)
+    cols: TXN_ID:Text:PK, STORE_CODE:Text, BUSINESS_DATE:Date, TXN_TS:DateTime, REGISTER_ID:Text, LOYALTY_ID:Text, CHANNEL:Text, TOTAL_AMT:Decimal
+    lands in → customer_identity_map, pos_transaction
+  SF_POS_TRANSACTION_LINE — 10 cols (PK TXN_ID+LINE_NO)
+    cols: TXN_ID:Text:PKFK, LINE_NO:Number:PK, UPC:Text, PLU:Text, QTY:Decimal, WEIGHT_LB:Decimal, UNIT_PRICE:Decimal, DISCOUNT_AMT:Decimal, PROMO_CODE:Text:FK, EXT_AMT:Decimal
+    lands in → pos_transaction_line
+  SF_POS_TENDER — 4 cols (no PK)
+    cols: TXN_ID:Text:FK, TENDER_SEQ:Number, TENDER_TYPE:Text, AMOUNT:Decimal
+    lands in → pos_transaction
+  SF_POS_PROMOTION — 8 cols (PK PROMO_CODE)
+    cols: PROMO_CODE:Text:PK, PROMO_NAME:Text, PROMO_TYPE:Text, DISCOUNT_PCT:Decimal, START_DATE:Date, END_DATE:Date, VENDOR_FUNDED:Boolean, VENDOR_ID:Text
+    lands in → promotion
+  SF_STORE_TRAFFIC — 6 cols (no PK)
+    cols: STORE_CODE:Text, BUSINESS_DATE:Date, HOUR:Number, ENTRIES:Number, EXITS:Number, SENSOR_ID:Text
+    lands in → store_footfall
+
+■ Azure app and OMS [az] — 7 tables
+  AZ_APP_USERS — 6 cols (PK app_user_id)
+    cols: app_user_id:Text:PK, loyalty_id:Text, email_hash:Text, phone_hash:Text, signup_ts:DateTime, os:Text
+    lands in → customer_identity_map
+  AZ_APP_SESSIONS — 6 cols (PK session_id)
+    cols: session_id:Text:PK, app_user_id:Text:FK, start_ts:DateTime, end_ts:DateTime, store_checkin_code:Text, device:Text
+    lands in → app_event
+  AZ_APP_EVENTS — 6 cols (PK event_id)
+    cols: event_id:Text:PK, session_id:Text:FK, event_ts:DateTime, event_name:Text, sku:Text, payload_json:Text
+    lands in → app_event
+  AZ_OMS_ORDERS — 10 cols (PK order_id)
+    cols: order_id:Text:PK, app_user_id:Text:FK, store_code:Text, order_ts:DateTime, fulfillment_type:Text, slot_start:DateTime, slot_end:DateTime, order_total:Decimal, delivery_fee:Decimal, status:Text
+    lands in → online_order
+  AZ_OMS_ORDER_LINES — 8 cols (PK order_id+line_no)
+    cols: order_id:Text:PKFK, line_no:Number:PK, sku:Text, qty_ordered:Decimal, qty_picked:Decimal, sub_sku:Text, sub_accepted:Boolean, picker_id:Text
+    lands in → online_order_line
+  AZ_OMS_FULFILLMENT_EVENTS — 4 cols (PK event_id)
+    cols: event_id:Text:PK, order_id:Text:FK, event_type:Text, event_ts:DateTime
+    lands in → online_order
+  AZ_SUPPLIER_ASN_FILES — 5 cols (PK file_row_id)
+    cols: file_row_id:Text:PK, blob_path:Text, supplier_code:Text, raw_line:Text, landed_at:DateTime
+    lands in → raw_supplier_asn, asn_line
+
+PART 2 — CONFORMED FINEPICK MODEL (star-schema subject areas)
+------------------------------------------------------------------------------
+
+■ Core dimensions [core] — 8 tables
+  dim_date — 8 cols (PK date_key)
+    cols: date_key:Number:PK, cal_date:Date, fiscal_year:Number, fiscal_quarter:Number, fiscal_month:Number, fiscal_week:Number, day_of_week:Text, is_holiday:Boolean
+    sourced from ← Generated calendar
+  dim_market — 5 cols (PK market_id)
+    cols: market_id:Number:PK, market_name:Text, region_name:Text, segment_name:Text, regional_cfo_id:Number
+    sourced from ← SAP_T001W (REGIO) + regional mapping
+  dim_location — 12 cols (PK location_id)
+    cols: location_id:Number:PK, location_code:Text, location_name:Text, location_type:Text, market_id:Number:FK, open_date:Date, is_comp:Boolean, selling_sq_ft:Number, dock_door_count:Number, automation_level:Text, latitude:Decimal, longitude:Decimal
+    sourced from ← SAP_T001W
+  dim_product_hierarchy — 4 cols (PK subcategory_id)
+    cols: subcategory_id:Number:PK, subcategory_name:Text, category_name:Text, department_name:Text
+    sourced from ← SAP_MARA (MATKL, PRDHA)
+  dim_grade — 5 cols (PK grade_code)
+    cols: grade_code:Text:PK, grade_name:Text, grade_rank:Number, applies_to:Text, description:Text
+    sourced from ← SAP_BATCH_CLASS values + SME grade standard
+  dim_item — 14 cols (PK item_id)
+    cols: item_id:Number:PK, sku:Text, gtin:Text, plu:Text, item_name:Text, subcategory_id:Number:FK, variety:Text, grade_code:Text:FK, size_count:Text, pack_desc:Text, uom:Text, is_catch_weight:Boolean, shelf_life_days:Number, retail_price:Decimal
+    sourced from ← SAP_MARA, SAP_MAKT
+  dim_supplier — 6 cols (PK supplier_id)
+    cols: supplier_id:Number:PK, supplier_code:Text, supplier_name:Text, country:Text, supplier_tier:Text, payment_terms_days:Number
+    sourced from ← SAP_LFA1
+  dim_gl_account — 5 cols (PK gl_account_id)
+    cols: gl_account_id:Number:PK, account_name:Text, statement:Text, pl_line:Text, is_four_wall:Boolean
+    sourced from ← SAP_SKA1
+
+■ Reference and mapping [ref] — 3 tables
+  ref_supplier_grade_map — 7 cols (PK map_id)
+    cols: map_id:Number:PK, supplier_id:Number:FK, supplier_grade_text:Text, grade_code:Text:FK, standard_source:Text, approved_by:Text, effective_from:Date
+    sourced from ← SME-maintained mapping
+  ref_vendor_item_xref — 7 cols (PK xref_id)
+    cols: xref_id:Number:PK, supplier_id:Number:FK, vendor_item_code:Text, item_id:Number:FK, case_pack_qty:Number, effective_from:Date, effective_to:Date
+    sourced from ← SAP_EINA (IDNLF)
+  ref_item_synonym — 5 cols (PK synonym_id)
+    cols: synonym_id:Number:PK, synonym_text:Text, canonical_term:Text, attribute:Text, item_id:Number:FK
+    sourced from ← SME-maintained vocabulary
+
+■ Supply and inbound [supply] — 10 tables
+  supplier_contract — 8 cols (PK contract_id)
+    cols: contract_id:Number:PK, supplier_id:Number:FK, item_id:Number:FK, contract_grade_code:Text:FK, contract_unit_price:Decimal, lead_time_days:Number, start_date:Date, end_date:Date
+    sourced from ← SAP_EINA, SAP_EINE
+  purchase_order — 6 cols (PK po_id)
+    cols: po_id:Number:PK, supplier_id:Number:FK, dest_location_id:Number:FK, order_date_key:Number:FK, promised_date:Date, po_status:Text
+    sourced from ← SAP_EKKO
+  purchase_order_line — 7 cols (PK po_line_id)
+    cols: po_line_id:Number:PK, po_id:Number:FK, item_id:Number:FK, contract_id:Number:FK, ordered_qty:Decimal, ordered_grade_code:Text:FK, unit_cost:Decimal
+    sourced from ← SAP_EKPO
+  raw_supplier_asn — 11 cols (PK raw_row_id)
+    cols: raw_row_id:Number:PK, source_file:Text, supplier_code:Text, vendor_item_code:Text, description_raw:Text, grade_raw:Text, qty_raw:Text, weight_raw:Text, ship_date_raw:Text, po_ref:Text, loaded_at:DateTime
+    sourced from ← AZ_SUPPLIER_ASN_FILES
+  asn_line — 11 cols (PK asn_line_id)
+    cols: asn_line_id:Number:PK, asn_number:Text, raw_row_id:Number:FK, po_line_id:Number:FK, item_id:Number:FK, trailer_visit_id:Number:FK, ship_date:Date, shipped_qty:Decimal, shipped_weight_kg:Decimal, declared_grade_code:Text:FK, lot_number:Text
+    sourced from ← SAP_LIKP, SAP_LIPS, AZ_SUPPLIER_ASN_FILES
+  trailer_visit — 10 cols (PK trailer_visit_id)
+    cols: trailer_visit_id:Number:PK, location_id:Number:FK, carrier_name:Text, direction:Text, appointment_ts:DateTime, check_in_ts:DateTime, door_number:Number, unload_start_ts:DateTime, unload_end_ts:DateTime, check_out_ts:DateTime
+    sourced from ← GAP: yard data (SAP EWM yard or a yard app)
+  receipt_line — 13 cols (PK receipt_line_id)
+    cols: receipt_line_id:Number:PK, receipt_number:Text, asn_line_id:Number:FK, trailer_visit_id:Number:FK, location_id:Number:FK, item_id:Number:FK, lot_id:Number:FK, received_ts:DateTime, received_qty:Decimal, received_weight_kg:Decimal, rejected_qty:Decimal, putaway_ts:DateTime, receiver_id:Number:FK
+    sourced from ← SAP_MATDOC (movement type 101)
+  qa_inspection — 9 cols (PK inspection_id)
+    cols: inspection_id:Number:PK, receipt_line_id:Number:FK, lot_id:Number:FK, inspected_grade_code:Text:FK, ripeness_stage:Number, temp_at_receipt_c:Decimal, defect_pct:Decimal, result:Text, inspector_id:Number:FK
+    sourced from ← SAP_QALS, SAP_QAVE, SAP_BATCH_CLASS
+  receipt_exception — 7 cols (PK exception_id)
+    cols: exception_id:Number:PK, raw_row_id:Number:FK, exception_type:Text, detail:Text, status:Text, resolved_by:Text, resolved_ts:DateTime
+    sourced from ← Generated by pipeline P1
+  lot — 8 cols (PK lot_id)
+    cols: lot_id:Number:PK, lot_number:Text, item_id:Number:FK, supplier_id:Number:FK, grade_code:Text:FK, pack_date:Date, expiry_date:Date, country_of_origin:Text
+    sourced from ← SAP_MCH1, SAP_BATCH_CLASS
+
+■ Inventory [inv] — 5 tables
+  storage_zone — 5 cols (PK zone_id)
+    cols: zone_id:Number:PK, location_id:Number:FK, zone_name:Text, temp_class:Text, capacity_positions:Number
+    sourced from ← SAP_EWM_ORDIM_C (storage types)
+  inventory_daily — 12 cols (PK snapshot_id)
+    cols: snapshot_id:Number:PK, date_key:Number:FK, location_id:Number:FK, item_id:Number:FK, lot_id:Number:FK, zone_id:Number:FK, on_hand_qty:Decimal, reserved_qty:Decimal, available_qty:Decimal, on_order_qty:Decimal, unit_cost:Decimal, positions_used:Number
+    sourced from ← SAP_MCHB (daily snapshot)
+  cycle_count — 9 cols (PK count_id)
+    cols: count_id:Number:PK, date_key:Number:FK, location_id:Number:FK, item_id:Number:FK, lot_id:Number:FK, system_qty:Decimal, counted_qty:Decimal, variance_qty:Decimal, variance_cost:Decimal
+    sourced from ← SAP_MATDOC (movement types 701/702)
+  write_off — 9 cols (PK write_off_id)
+    cols: write_off_id:Number:PK, date_key:Number:FK, location_id:Number:FK, item_id:Number:FK, lot_id:Number:FK, qty:Decimal, cost_value:Decimal, retail_value:Decimal, cause:Text
+    sourced from ← SAP_MATDOC (movement type 551)
+  shelf_observation — 8 cols (PK observation_id)
+    cols: observation_id:Number:PK, location_id:Number:FK, item_id:Number:FK, observed_ts:DateTime, on_shelf:Boolean, system_on_hand:Decimal, planogram_ok:Boolean, source:Text
+    sourced from ← GAP: shelf audits or a store associate app
+
+■ DC outbound [out] — 3 tables
+  store_order_line — 11 cols (PK store_order_line_id)
+    cols: store_order_line_id:Number:PK, store_order_number:Text, shipment_id:Number:FK, store_location_id:Number:FK, dc_location_id:Number:FK, item_id:Number:FK, order_date_key:Number:FK, requested_delivery_date:Date, ordered_cases:Number, shipped_cases:Number, cut_reason:Text
+    sourced from ← SAP_EKKO, SAP_EKPO (stock transport orders)
+  dc_pick — 10 cols (PK pick_id)
+    cols: pick_id:Number:PK, store_order_line_id:Number:FK, lot_id:Number:FK, zone_id:Number:FK, associate_id:Number:FK, pick_ts:DateTime, picked_cases:Number, pick_error:Boolean, fefo_ok:Boolean, automated:Boolean
+    sourced from ← SAP_EWM_ORDIM_C
+  store_shipment — 10 cols (PK shipment_id)
+    cols: shipment_id:Number:PK, trailer_visit_id:Number:FK, dc_location_id:Number:FK, store_location_id:Number:FK, planned_dispatch_ts:DateTime, actual_dispatch_ts:DateTime, delivered_ts:DateTime, cube_util_pct:Decimal, perfect_order:Boolean, failure_reason:Text
+    sourced from ← SAP_LIKP, SAP_LIPS (outbound deliveries)
+
+■ Store commerce [com] — 11 tables
+  customer — 10 cols (PK customer_id)
+    cols: customer_id:Number:PK, customer_type:Text, loyalty_id:Text, loyalty_tier:Text, is_club_member:Boolean, b2b_account_id:Number:FK, home_location_id:Number:FK, email_hash:Text, phone_hash:Text, signup_date:Date
+    sourced from ← CRM_Contacts
+  customer_identity_map — 7 cols (PK identity_id)
+    cols: identity_id:Number:PK, customer_id:Number:FK, source_system:Text, source_key:Text, match_method:Text, match_confidence:Decimal, matched_at:DateTime
+    sourced from ← CRM_Contacts, HS_contacts, DESK_Contacts, AZ_APP_USERS, SF_POS_TRANSACTION_HEADER
+  b2b_account — 6 cols (PK b2b_account_id)
+    cols: b2b_account_id:Number:PK, account_name:Text, industry:Text, account_manager:Text, credit_terms_days:Number, crm_account_id:Text
+    sourced from ← CRM_Accounts
+  club_membership — 7 cols (PK membership_id)
+    cols: membership_id:Number:PK, customer_id:Number:FK, start_date:Date, expiry_date:Date, renewed_date:Date, status:Text, annual_fee:Decimal
+    sourced from ← CRM_Club_Memberships
+  pos_transaction — 8 cols (PK transaction_id)
+    cols: transaction_id:Number:PK, location_id:Number:FK, date_key:Number:FK, transaction_ts:DateTime, customer_id:Number:FK, channel:Text, register_id:Text, tender_type:Text
+    sourced from ← SF_POS_TRANSACTION_HEADER, SF_POS_TENDER, CRM_Sales_Orders (B2B channel)
+  pos_transaction_line — 12 cols (PK line_id)
+    cols: line_id:Number:PK, transaction_id:Number:FK, item_id:Number:FK, lot_id:Number:FK, lot_attribution:Text, promo_id:Number:FK, qty:Decimal, weight_kg:Decimal, unit_price:Decimal, discount_amt:Decimal, net_amount:Decimal, cost_amount:Decimal
+    sourced from ← SF_POS_TRANSACTION_LINE (lot inferred)
+  store_footfall — 6 cols (PK footfall_id)
+    cols: footfall_id:Number:PK, location_id:Number:FK, date_key:Number:FK, hour:Number, visitor_count:Number, loyalty_checkins:Number
+    sourced from ← SF_STORE_TRAFFIC
+  app_event — 8 cols (PK event_id)
+    cols: event_id:Number:PK, customer_id:Number:FK, session_id:Text, event_ts:DateTime, event_type:Text, item_id:Number:FK, location_id:Number:FK, device:Text
+    sourced from ← AZ_APP_SESSIONS, AZ_APP_EVENTS
+  promotion — 8 cols (PK promo_id)
+    cols: promo_id:Number:PK, promo_name:Text, promo_type:Text, discount_pct:Decimal, start_date:Date, end_date:Date, vendor_funded:Boolean, supplier_id:Number:FK
+    sourced from ← SF_POS_PROMOTION
+  campaign — 8 cols (PK campaign_id)
+    cols: campaign_id:Number:PK, campaign_name:Text, channel:Text, promo_id:Number:FK, target_segment:Text, start_date:Date, end_date:Date, budget:Decimal
+    sourced from ← HS_campaigns, HS_marketing_emails
+  campaign_touch — 7 cols (PK touch_id)
+    cols: touch_id:Number:PK, campaign_id:Number:FK, customer_id:Number:FK, sent_ts:DateTime, opened:Boolean, clicked:Boolean, converted_transaction_id:Number:FK
+    sourced from ← HS_email_events
+
+■ Customer support [sup] — 1 tables
+  support_ticket — 16 cols (PK ticket_id)
+    cols: ticket_id:Number:PK, desk_ticket_number:Text, customer_id:Number:FK, location_id:Number:FK, item_id:Number:FK, lot_id:Number:FK, created_ts:DateTime, channel:Text, category:Text, priority:Text, status:Text, first_response_mins:Number, resolution_hrs:Decimal, sla_breached:Boolean, happiness_rating:Text, refund_amount:Decimal
+    sourced from ← DESK_Tickets, DESK_Customer_Happiness
+
+■ Online [onl] — 2 tables
+  online_order — 14 cols (PK online_order_id)
+    cols: online_order_id:Number:PK, customer_id:Number:FK, fulfill_location_id:Number:FK, order_ts:DateTime, fulfillment_type:Text, slot_start_ts:DateTime, slot_end_ts:DateTime, ready_ts:DateTime, customer_arrival_ts:DateTime, handover_ts:DateTime, delivered_ts:DateTime, order_value:Decimal, delivery_cost:Decimal, status:Text
+    sourced from ← AZ_OMS_ORDERS, AZ_OMS_FULFILLMENT_EVENTS
+  online_order_line — 8 cols (PK online_line_id)
+    cols: online_line_id:Number:PK, online_order_id:Number:FK, item_id:Number:FK, ordered_qty:Decimal, picked_qty:Decimal, substitute_item_id:Number:FK, substitution_accepted:Boolean, picker_id:Number:FK
+    sourced from ← AZ_OMS_ORDER_LINES
+
+■ Workforce [wf] — 3 tables
+  associate — 7 cols (PK associate_id)
+    cols: associate_id:Number:PK, location_id:Number:FK, job_role:Text, work_area:Text, hire_date:Date, termination_date:Date, hourly_rate:Decimal
+    sourced from ← GAP: HR system
+  shift_labor — 12 cols (PK shift_id)
+    cols: shift_id:Number:PK, associate_id:Number:FK, location_id:Number:FK, date_key:Number:FK, work_area:Text, sched_start_ts:DateTime, sched_end_ts:DateTime, actual_start_ts:DateTime, actual_end_ts:DateTime, hours_worked:Decimal, overtime_hours:Decimal, labor_cost:Decimal
+    sourced from ← GAP: workforce management system
+  safety_incident — 7 cols (PK incident_id)
+    cols: incident_id:Number:PK, location_id:Number:FK, associate_id:Number:FK, incident_ts:DateTime, incident_type:Text, severity:Text, lost_time:Boolean
+    sourced from ← GAP: HR or EHS system
+
+■ Finance [fin] — 4 tables
+  pl_fact — 7 cols (PK pl_id)
+    cols: pl_id:Number:PK, location_id:Number:FK, date_key:Number:FK, gl_account_id:Number:FK, cost_center:Text, scenario:Text, amount:Decimal
+    sourced from ← SAP_ACDOCA (actual), SAP_ACDOCP (plan)
+  supplier_invoice_line — 12 cols (PK invoice_line_id)
+    cols: invoice_line_id:Number:PK, invoice_number:Text, supplier_id:Number:FK, po_line_id:Number:FK, receipt_line_id:Number:FK, item_id:Number:FK, invoice_date:Date, due_date:Date, paid_date:Date, billed_qty:Decimal, billed_grade_code:Text:FK, billed_unit_price:Decimal
+    sourced from ← SAP_RBKP, SAP_RSEG
+  vendor_funding — 10 cols (PK funding_id)
+    cols: funding_id:Number:PK, supplier_id:Number:FK, invoice_line_id:Number:FK, lot_id:Number:FK, funding_type:Text, reason:Text, amount:Decimal, raised_date:Date, recovered_date:Date, status:Text
+    sourced from ← SAP_RBKP debit memos + pipeline P6
+  capex_project — 8 cols (PK project_id)
+    cols: project_id:Number:PK, location_id:Number:FK, project_name:Text, investment_type:Text, plan_amount:Decimal, actual_amount:Decimal, start_date:Date, expected_roi_pct:Decimal
+    sourced from ← SAP_ACDOCA (WBS element)
+
+■ Lot traceability [trace] — 0 tables
+
+PART 3 — JOINS (parent ||--o{ child on column)
+------------------------------------------------------------------------------
+  CRM_Contacts.Account_Name → CRM_Accounts
+  CRM_Deals.Account_Name → CRM_Accounts
+  CRM_Deals.Contact_Name → CRM_Contacts
+  CRM_Sales_Orders.Account_Name → CRM_Accounts
+  CRM_Sales_Orders.Deal_Name → CRM_Deals
+  CRM_Club_Memberships.Contact → CRM_Contacts
+  DESK_Tickets.contactId → DESK_Contacts
+  DESK_Tickets.departmentId → DESK_Departments
+  DESK_Tickets.assigneeId → DESK_Agents
+  DESK_Customer_Happiness.ticketId → DESK_Tickets
+  DESK_Contacts.crm_contact_id → CRM_Contacts
+  HS_contacts.associatedcompanyid → HS_companies
+  HS_marketing_emails.campaignId → HS_campaigns
+  HS_email_events.emailId → HS_marketing_emails
+  HS_email_events.recipient_vid → HS_contacts
+  SAP_MAKT.MATNR → SAP_MARA
+  SAP_MCH1.MATNR → SAP_MARA
+  SAP_MCH1.LIFNR → SAP_LFA1
+  SAP_BATCH_CLASS.CHARG → SAP_MCH1
+  SAP_MCHB.CHARG → SAP_MCH1
+  SAP_MCHB.WERKS → SAP_T001W
+  SAP_EINA.MATNR → SAP_MARA
+  SAP_EINA.LIFNR → SAP_LFA1
+  SAP_EINE.INFNR → SAP_EINA
+  SAP_EKKO.LIFNR → SAP_LFA1
+  SAP_EKPO.EBELN → SAP_EKKO
+  SAP_EKPO.MATNR → SAP_MARA
+  SAP_EKPO.WERKS → SAP_T001W
+  SAP_LIKP.LIFNR → SAP_LFA1
+  SAP_LIPS.VBELN → SAP_LIKP
+  SAP_LIPS.VGBEL → SAP_EKPO
+  SAP_LIPS.CHARG → SAP_MCH1
+  SAP_LIPS.WERKS → SAP_T001W
+  SAP_MATDOC.EBELN → SAP_EKPO
+  SAP_MATDOC.VBELN_IM → SAP_LIKP
+  SAP_MATDOC.CHARG → SAP_MCH1
+  SAP_MATDOC.WERKS → SAP_T001W
+  SAP_QALS.MBLNR → SAP_MATDOC
+  SAP_QALS.CHARG → SAP_MCH1
+  SAP_QAVE.PRUEFLOS → SAP_QALS
+  SAP_EWM_ORDIM_C.CHARG → SAP_MCH1
+  SAP_RBKP.LIFNR → SAP_LFA1
+  SAP_RSEG.BELNR → SAP_RBKP
+  SAP_RSEG.EBELN → SAP_EKPO
+  SAP_RSEG.LFBNR → SAP_MATDOC
+  SAP_ACDOCA.RACCT → SAP_SKA1
+  SAP_ACDOCA.WERKS → SAP_T001W
+  SAP_ACDOCP.RACCT → SAP_SKA1
+  SAP_ACDOCP.WERKS → SAP_T001W
+  SF_POS_TRANSACTION_LINE.TXN_ID → SF_POS_TRANSACTION_HEADER
+  SF_POS_TENDER.TXN_ID → SF_POS_TRANSACTION_HEADER
+  SF_POS_TRANSACTION_LINE.PROMO_CODE → SF_POS_PROMOTION
+  AZ_APP_SESSIONS.app_user_id → AZ_APP_USERS
+  AZ_APP_EVENTS.session_id → AZ_APP_SESSIONS
+  AZ_OMS_ORDERS.app_user_id → AZ_APP_USERS
+  AZ_OMS_ORDER_LINES.order_id → AZ_OMS_ORDERS
+  AZ_OMS_FULFILLMENT_EVENTS.order_id → AZ_OMS_ORDERS
+  dim_location.market_id → dim_market
+  dim_item.subcategory_id → dim_product_hierarchy
+  dim_item.grade_code → dim_grade
+  ref_supplier_grade_map.supplier_id → dim_supplier
+  ref_supplier_grade_map.grade_code → dim_grade
+  ref_vendor_item_xref.supplier_id → dim_supplier
+  ref_vendor_item_xref.item_id → dim_item
+  ref_item_synonym.item_id → dim_item
+  supplier_contract.supplier_id → dim_supplier
+  supplier_contract.item_id → dim_item
+  supplier_contract.contract_grade_code → dim_grade
+  purchase_order.supplier_id → dim_supplier
+  purchase_order.dest_location_id → dim_location
+  purchase_order.order_date_key → dim_date
+  purchase_order_line.po_id → purchase_order
+  purchase_order_line.item_id → dim_item
+  purchase_order_line.contract_id → supplier_contract
+  purchase_order_line.ordered_grade_code → dim_grade
+  asn_line.raw_row_id → raw_supplier_asn
+  asn_line.po_line_id → purchase_order_line
+  asn_line.item_id → dim_item
+  asn_line.trailer_visit_id → trailer_visit
+  asn_line.declared_grade_code → dim_grade
+  trailer_visit.location_id → dim_location
+  receipt_line.asn_line_id → asn_line
+  receipt_line.trailer_visit_id → trailer_visit
+  receipt_line.location_id → dim_location
+  receipt_line.item_id → dim_item
+  receipt_line.lot_id → lot
+  receipt_line.receiver_id → associate
+  qa_inspection.receipt_line_id → receipt_line
+  qa_inspection.lot_id → lot
+  qa_inspection.inspected_grade_code → dim_grade
+  qa_inspection.inspector_id → associate
+  receipt_exception.raw_row_id → raw_supplier_asn
+  lot.item_id → dim_item
+  lot.supplier_id → dim_supplier
+  lot.grade_code → dim_grade
+  storage_zone.location_id → dim_location
+  inventory_daily.date_key → dim_date
+  inventory_daily.location_id → dim_location
+  inventory_daily.item_id → dim_item
+  inventory_daily.lot_id → lot
+  inventory_daily.zone_id → storage_zone
+  cycle_count.date_key → dim_date
+  cycle_count.location_id → dim_location
+  cycle_count.item_id → dim_item
+  cycle_count.lot_id → lot
+  write_off.date_key → dim_date
+  write_off.location_id → dim_location
+  write_off.item_id → dim_item
+  write_off.lot_id → lot
+  shelf_observation.location_id → dim_location
+  shelf_observation.item_id → dim_item
+  store_order_line.shipment_id → store_shipment
+  store_order_line.store_location_id → dim_location
+  store_order_line.dc_location_id → dim_location
+  store_order_line.item_id → dim_item
+  store_order_line.order_date_key → dim_date
+  dc_pick.store_order_line_id → store_order_line
+  dc_pick.lot_id → lot
+  dc_pick.zone_id → storage_zone
+  dc_pick.associate_id → associate
+  store_shipment.trailer_visit_id → trailer_visit
+  store_shipment.dc_location_id → dim_location
+  store_shipment.store_location_id → dim_location
+  customer.b2b_account_id → b2b_account
+  customer.home_location_id → dim_location
+  customer_identity_map.customer_id → customer
+  club_membership.customer_id → customer
+  pos_transaction.location_id → dim_location
+  pos_transaction.date_key → dim_date
+  pos_transaction.customer_id → customer
+  pos_transaction_line.transaction_id → pos_transaction
+  pos_transaction_line.item_id → dim_item
+  pos_transaction_line.lot_id → lot
+  pos_transaction_line.promo_id → promotion
+  store_footfall.location_id → dim_location
+  store_footfall.date_key → dim_date
+  app_event.customer_id → customer
+  app_event.item_id → dim_item
+  app_event.location_id → dim_location
+  promotion.supplier_id → dim_supplier
+  campaign.promo_id → promotion
+  campaign_touch.campaign_id → campaign
+  campaign_touch.customer_id → customer
+  campaign_touch.converted_transaction_id → pos_transaction
+  support_ticket.customer_id → customer
+  support_ticket.location_id → dim_location
+  support_ticket.item_id → dim_item
+  support_ticket.lot_id → lot
+  online_order.customer_id → customer
+  online_order.fulfill_location_id → dim_location
+  online_order_line.online_order_id → online_order
+  online_order_line.item_id → dim_item
+  online_order_line.substitute_item_id → dim_item
+  online_order_line.picker_id → associate
+  associate.location_id → dim_location
+  shift_labor.associate_id → associate
+  shift_labor.location_id → dim_location
+  shift_labor.date_key → dim_date
+  safety_incident.location_id → dim_location
+  safety_incident.associate_id → associate
+  pl_fact.location_id → dim_location
+  pl_fact.date_key → dim_date
+  pl_fact.gl_account_id → dim_gl_account
+  supplier_invoice_line.supplier_id → dim_supplier
+  supplier_invoice_line.po_line_id → purchase_order_line
+  supplier_invoice_line.receipt_line_id → receipt_line
+  supplier_invoice_line.item_id → dim_item
+  supplier_invoice_line.billed_grade_code → dim_grade
+  vendor_funding.supplier_id → dim_supplier
+  vendor_funding.invoice_line_id → supplier_invoice_line
+  vendor_funding.lot_id → lot
+  capex_project.location_id → dim_location
+
+PART 4 — OVERLAP WITH EXISTING APP data/source-tables.json
+------------------------------------------------------------------------------
+Same-system matches (already represented in the app, different shape):
+  CRM_Accounts  ≈  crm:crm_accounts
+  CRM_Contacts  ≈  crm:crm_contacts
+  CRM_Deals  ≈  crm:crm_deals
+  CRM_Sales_Orders  ≈  crm:crm_sales_orders
+  DESK_Tickets  ≈  helpdesk:helpdesk_tickets
+  DESK_Contacts  ≈  helpdesk:helpdesk_contacts
+  DESK_Agents  ≈  helpdesk:helpdesk_agents
+  DESK_Departments  ≈  helpdesk:helpdesk_departments
+Name collisions only (different source system — same table name, different data):
+  HS_contacts  ≠  crm:crm_contacts, helpdesk:helpdesk_contacts
+  HS_campaigns  ≠  crm:crm_campaigns

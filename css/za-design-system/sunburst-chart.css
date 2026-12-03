@@ -1,0 +1,44 @@
+/* ============================================================
+   sunburst-chart.css — Sun burst (Figma 8530:39849)
+   ============================================================ */
+
+.za-sunburst-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 670px;
+  max-width: 100%;
+  height: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.za-sunburst-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.za-sunburst-chart__segment--orange {
+  fill: var(--za-sunburst-chart-orange);
+}
+
+.za-sunburst-chart__segment--blue {
+  fill: var(--za-sunburst-chart-blue);
+}
+
+.za-sunburst-chart__segment--purple {
+  fill: var(--za-sunburst-chart-purple);
+}
+
+.za-input-showcase__row--sunburst-chart {
+  grid-template-columns: 140px minmax(670px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--sunburst-chart {
+  padding: 10px 0 14px;
+}

@@ -1,0 +1,161 @@
+/* ============================================================
+   calendar.css — Month status calendar (sync / activity history)
+   ------------------------------------------------------------
+   Day cell statuses:
+     (default) — subtle gray
+     --success — success-bg green
+     --failed  — danger-bg red
+   ============================================================ */
+
+.za-calendar {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  width: 100%;
+  max-width: 720px;
+  margin-inline: auto;
+  font-family: var(--za-font-sans);
+  color: var(--za-text-primary);
+}
+
+.za-calendar__header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-gap-s);
+}
+
+.za-calendar__nav {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+.za-calendar__nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-24);
+  height: var(--za-space-24);
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-primary);
+  cursor: pointer;
+}
+
+.za-calendar__nav-btn:hover {
+  background: var(--za-bg-hover);
+}
+
+.za-calendar__nav-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-calendar__nav-btn svg {
+  display: block;
+  width: 6px;
+  height: 11px;
+}
+
+.za-calendar__month {
+  margin: 0;
+  min-width: 7.5rem;
+  text-align: center;
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.za-calendar__subtitle {
+  margin: 0;
+  text-align: center;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+.za-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--za-bg-surface);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  overflow: hidden;
+}
+
+.za-calendar__weekday {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--za-space-36);
+  padding: var(--za-pad-xs);
+  background: var(--za-bg-surface);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.za-calendar__day {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px;
+  padding: var(--za-pad-s);
+  border: none;
+  background: var(--za-bg-subtle);
+  color: var(--za-text-primary);
+  font: inherit;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  cursor: pointer;
+}
+
+.za-calendar__day:disabled,
+.za-calendar__day--empty {
+  cursor: default;
+  pointer-events: none;
+  color: transparent;
+  background: var(--za-bg-subtle);
+}
+
+.za-calendar__day--success {
+  background: var(--za-status-success-bg);
+}
+
+.za-calendar__day--failed {
+  background: var(--za-status-danger-bg);
+}
+
+.za-calendar__day.is-selected {
+  box-shadow: inset 0 0 0 2px var(--za-brand-primary);
+}
+
+.za-calendar__day:not(:disabled):hover {
+  filter: brightness(0.98);
+}
+
+.za-calendar__day:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+  z-index: 1;
+}
+
+.za-calendar__day.is-selected:focus-visible {
+  box-shadow: var(--za-focus-ring), inset 0 0 0 2px var(--za-brand-primary);
+}
+
+/* Showcase */
+.za-input-showcase__cell--calendar {
+  overflow-x: auto;
+  padding: var(--za-pad-s) 0;
+}

@@ -1,0 +1,66 @@
+/* ============================================================
+   typography.css — Zoho Analytics Typography Tokens
+   Prefix: --za-
+   Covers: font family · type scale · weights · line-heights
+           · letter spacing
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     1. FONT FAMILIES
+     ---------------------------------------------------------- */
+  --za-font-sans: 'Zoho puvi', -apple-system, BlinkMacSystemFont,
+                  'Segoe UI', Roboto, sans-serif;
+  /* Product Workspaces home list (inspector: Family Lato) */
+  --za-font-lato: 'Lato', 'Zoho puvi', -apple-system, BlinkMacSystemFont,
+                  'Segoe UI', Roboto, sans-serif;
+  --za-font-mono: 'SFMono-Regular', 'Consolas', 'Liberation Mono',
+                  'Menlo', monospace;
+
+  /* ----------------------------------------------------------
+     2. TYPE SCALE
+     Primary UI sizes: 14 · 16 · 18
+     ---------------------------------------------------------- */
+  --za-font-14:   14px;   /* body · tooltips        */
+  --za-font-16:   16px;   /* section titles         */
+  --za-font-18:   18px;   /* page titles (Explorer) */
+
+  --za-text-2xs:  10px;   /* eyebrow / badges       */
+  --za-text-xs:   11px;   /* sidebar labels / meta  */
+  --za-text-sm:   12px;   /* secondary labels       */
+  --za-text-13:   13px;   /* compact body           */
+  --za-text-base: 14px;   /* body default           */
+  --za-text-15:   15px;   /* Zoho-specific only     */
+  --za-text-md:   14px;   /* card titles            */
+  --za-text-lg:   16px;   /* section titles         */
+  --za-text-18:   18px;   /* icon default size      */
+  --za-text-xl:   20px;   /* page titles / KPI vals */
+  --za-text-2xl:  22px;   /* greeting / hero        */
+  --za-text-3xl:  40px;   /* empty-state hero       */
+
+  /* ----------------------------------------------------------
+     3. FONT WEIGHTS
+     ---------------------------------------------------------- */
+  --za-weight-light:    300;
+  --za-weight-regular:  400;
+  --za-weight-medium:   500;
+  --za-weight-semibold: 600;
+  --za-weight-bold:     700;
+
+  /* ----------------------------------------------------------
+     4. LINE HEIGHTS
+     ---------------------------------------------------------- */
+  --za-leading-tight:   1.2;
+  --za-leading-snug:    1.35;
+  --za-leading-normal:  1.5;
+  --za-leading-relaxed: 1.6;
+
+  /* ----------------------------------------------------------
+     5. LETTER SPACING
+     ---------------------------------------------------------- */
+  --za-tracking-tight:  -0.4px;
+  --za-tracking-snug:   -0.3px;
+  --za-tracking-normal:  0.3px;
+  --za-tracking-wide:    0.4px;
+}

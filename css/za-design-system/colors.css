@@ -1,0 +1,481 @@
+/* ============================================================
+   colors.css — Zoho Analytics Color Tokens
+   Prefix: --za-
+   1. Primitives — raw palette
+   2. Semantic   — role-based aliases (Light mode)
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     1. PRIMITIVES — raw palette
+     ---------------------------------------------------------- */
+
+  /* Blue (brand primary) */
+  --za-color-blue:        #2C66DD;
+  --za-color-blue-s10:    #225CCF;
+  --za-color-blue-s20:    #1E52BB;
+  --za-color-blue-s30:    #1B49A6;
+  --za-color-blue-s40:    #184091;
+  --za-color-blue-s50:    #14377C;
+  --za-color-blue-t10:    #376EDF;
+  --za-color-blue-t20:    #4276E0;
+  --za-color-blue-t30:    #5685E4;
+  --za-color-blue-t50:    #80A3EB;
+  --za-color-blue-t80:    #C0D1F5;
+  --za-color-blue-t90:    #D5E0F8;
+  --za-color-blue-t100:   #EAF0FC;
+  --za-color-blue-a20:    #2C66DD33;  /* 20% alpha */
+  --za-color-blue-header: #085CF3;    /* Top Nav Bar — Colour Theme = Blue (legacy solid) */
+  --za-color-header-blue: #516af4;    /* Product header gradient start */
+  --za-color-header-navy: #262a41;    /* Product header gradient end */
+
+  /* Red (danger) */
+  --za-color-red:         #CC3929;
+  --za-color-red-logo:    #E42527;  /* Zoho product logo red */
+  --za-color-red-s30:     #95291D;
+  --za-color-red-t20:     #D14D3F;
+  --za-color-red-t50:     #E0887F;
+  --za-color-red-t100:    #FAECEA;
+  --za-color-red-a20:     #CC392933;
+
+  /* Green (success) */
+  --za-color-green:       #0C8844;
+  --za-color-green-s30:   #096633;
+  --za-color-green-t20:   #249457;
+  --za-color-green-t50:   #6DB88F;
+  --za-color-green-t100:  #E7F3ED;
+  --za-color-green-a20:   #0C884433;
+  --za-color-mint:        #7BFAD4;  /* UPGRADE link on the blue header */
+
+  /* Yellow (warning) */
+  --za-color-yellow:      #EBB625;
+  --za-color-yellow-s30:  #B98D11;
+  --za-color-yellow-t50:  #F3D37C;
+  --za-color-yellow-t100: #FDF8E9;
+  --za-color-yellow-a20:  #EBB62533;
+
+  /* Hover states */
+  --za-color-blue-hover:   #1E51B8;
+  --za-color-red-hover:    #A12D20;
+  --za-color-green-hover:  #08592D;
+  --za-color-yellow-hover: #C99812;
+
+  /* Grey scale (Base.Shades) */
+  --za-color-grey-00:  #F5F5F5;
+  --za-color-grey-05:  #E9E9E9;
+  --za-color-grey-10:  #DCDCDC;
+  --za-color-grey-20:  #C4C4C4;
+  --za-color-grey-30:  #ABABAB;
+  --za-color-grey-40:  #939393;
+  --za-color-grey-50:  #7A7A7A;
+  --za-color-grey-60:  #626262;
+  --za-color-grey-70:  #494949;
+  --za-color-grey-80:  #313131;
+  --za-color-grey-90:  #181818;
+  --za-color-grey-100: #0C0C0C;
+
+  /* Neutral — Shades (dark → black) */
+  --za-color-neutral:      #7A8CA5;
+  --za-color-neutral-s10:  #74859D;
+  --za-color-neutral-s20:  #6E7E94;
+  --za-color-neutral-s30:  #627084;
+  --za-color-neutral-s40:  #556274;
+  --za-color-neutral-s50:  #495463;
+  --za-color-neutral-s60:  #3D4653;
+  --za-color-neutral-s70:  #313842;
+  --za-color-neutral-s80:  #252A32;
+  --za-color-neutral-s90:  #181C21;
+  --za-color-neutral-s95:  #0C0E11;
+
+  /* Neutral — Tints (light → white) */
+  --za-color-neutral-t10:  #8092A9;
+  --za-color-neutral-t20:  #8797AE;
+  --za-color-neutral-t30:  #93A2B6;
+  --za-color-neutral-t40:  #A0ADBF;
+  --za-color-neutral-t50:  #ACB8C8;
+  --za-color-neutral-t60:  #B9C3D1;
+  --za-color-neutral-t70:  #C6CED9;
+  --za-color-neutral-t80:  #D2D9E2;
+  --za-color-neutral-t90:  #DFE4EB;
+  --za-color-neutral-t95:  #EBEFF3;
+  --za-color-neutral-t100: #F5F7F9;
+
+  /* Base */
+  --za-color-white:    #FFFFFF;
+  --za-color-black:    #000000;
+  --za-color-white-20: #FFFFFF33;
+
+  /* ----------------------------------------------------------
+     2. SEMANTIC — role-based aliases (Dark appearance default)
+        Light content + dark sidebar. Remapped by themes.css for
+        data-za-theme="light" | "night".
+        Resolved from Color.Light.ZA.* (content) / Dark rail.
+     ---------------------------------------------------------- */
+
+  /* Brand */
+  --za-brand-primary:       var(--za-color-blue);
+  --za-brand-primary-hover: var(--za-color-blue-hover);
+  --za-brand-primary-soft:  var(--za-color-blue-t100);
+  --za-brand-primary-a20:   var(--za-color-blue-a20);
+  --za-brand-logo:          var(--za-color-red-logo);  /* Analytics logo mark */
+
+  /* Text */
+  --za-text-primary:     var(--za-color-neutral-s95);   /* #0C0E11 */
+  --za-text-secondary:   var(--za-color-neutral-s60);   /* #3D4653 */
+  --za-text-note:        var(--za-color-grey-70);       /* #494949 — ZA/Notification/Text secondary */
+  --za-text-muted:       var(--za-color-neutral-t30);   /* #93A2B6 */
+  --za-text-disabled:    var(--za-color-neutral-t30);
+  --za-text-placeholder: var(--za-color-neutral-t30);
+  --za-text-on-accent:   var(--za-color-white);
+
+  /* Backgrounds */
+  --za-bg-canvas:  var(--za-color-white);           /* Explorer / Settings */
+  --za-bg-page:    var(--za-color-grey-00);          /* BG-Primary-Grey    */
+  --za-bg-subtle:  var(--za-color-neutral-t100);     /* BG-Primary-Subtle  */
+  --za-bg-raised:  var(--za-color-neutral-t95);      /* BG-Primary-Raised  */
+  --za-bg-surface: var(--za-color-white);
+  --za-bg-hover:   var(--za-color-neutral-t95);
+  /* Color.Light.Hover / Other Hover — Blue 20 @ 20% (use only on hover) */
+  --za-fill-hover: var(--za-color-blue-a20);
+
+  /* Strokes */
+  --za-border:       var(--za-color-neutral-t90);    /* Stroke 1 */
+  --za-border-2:     var(--za-color-neutral-t80);    /* Stroke 2 */
+  --za-border-3:     var(--za-color-neutral-t70);    /* Stroke 3 */
+  --za-border-light: var(--za-color-neutral-t95);
+  /* Data Catalog — bucket / table label chip (Figma za-data-bucket-label-boder) */
+  --za-data-bucket-label-border: var(--za-border-light);
+  --za-border-focus: var(--za-color-blue);
+
+  /* Keyboard focus ring — 2px surface gap + 2px brand (checkbox / radio / toggle) */
+  --za-focus-ring-color: var(--za-brand-primary);
+  --za-focus-ring: 0 0 0 2px var(--za-bg-surface), 0 0 0 4px var(--za-focus-ring-color);
+
+  /* Cards */
+  --za-card-bg:   var(--za-color-white);
+  --za-card-bg-2: var(--za-color-neutral-t100);
+  --za-card-bg-3: var(--za-color-grey-00);
+  --za-card-bg-4: var(--za-color-neutral-t95);
+
+  /* Status */
+  --za-status-success:     var(--za-color-green);
+  --za-status-success-bg:  var(--za-color-green-t100);
+  --za-status-warning:     var(--za-color-yellow-s30);
+  --za-status-warning-bg:  var(--za-color-yellow-t100);
+  --za-status-danger:      var(--za-color-red);
+  --za-status-danger-bg:   var(--za-color-red-t100);
+  --za-status-info:        var(--za-color-blue);
+  --za-status-info-bg:     var(--za-color-blue-t100);
+
+  /* Shell regions */
+  --za-shell-active:  var(--za-color-blue);          /* #2C66DD */
+
+  /* Top nav bar — product header gradient (blue → navy, L→R) */
+  --za-header-gradient-deg: 90deg;
+  --za-header-gradient: linear-gradient(
+    var(--za-header-gradient-deg),
+    var(--za-color-header-blue) 0%,
+    var(--za-color-header-blue) 30%,
+    var(--za-color-header-navy) 75%
+  );
+  --za-shell-topbar:            var(--za-header-gradient);
+  --za-shell-topbar-text:       var(--za-color-white);
+  --za-shell-topbar-hover:      var(--za-color-white-20);
+  --za-shell-topbar-tab-bg:     var(--za-card-bg-4);          /* #EBEFF3 */
+  --za-shell-topbar-tab-fg:     var(--za-text-primary);       /* #0C0E11 */
+  --za-shell-topbar-cta:        var(--za-color-mint);         /* #7BFAD4 */
+
+  /* Side nav rail (Figma: Side Nav Bar — Dark, 7000:66031) */
+  --za-shell-sidebar:            var(--za-color-neutral-s90); /* #181C21 — ZA/Card/BG-Primary */
+  --za-shell-sidebar-border:     var(--za-color-neutral-s80); /* #252A32 */
+  --za-shell-sidebar-text:       var(--za-color-white);
+  --za-shell-sidebar-hover:      rgba(255, 255, 255, 0.08);
+  --za-shell-sidebar-active-bg:  var(--za-color-blue);        /* #2C66DD — solid fill */
+  --za-shell-sidebar-active-fg:  var(--za-color-white);
+  --za-shell-sidebar-switch:     var(--za-color-neutral-s40); /* #556274 — ON/OFF track */
+  --za-shell-subnav:             #252527; /* Sub-nav strip (Ontology) — Figma dark */
+
+  /* Buttons (Figma component set 2608:4683 — Primary / Secondary) */
+  --za-button-primary-bg:          var(--za-color-blue);        /* #2C66DD */
+  --za-button-primary-bg-hover:    var(--za-color-blue-s30);    /* #1B49A6 */
+  --za-button-primary-bg-tap:      var(--za-color-blue-t20);    /* #4276E0 */
+  --za-button-primary-bg-disabled: var(--za-color-blue-t50);    /* #80A3EB */
+  --za-button-primary-fg:          var(--za-color-white);
+  --za-button-primary-fg-disabled: var(--za-color-neutral-t100); /* #F5F7F9 */
+
+  --za-button-secondary-bg:          var(--za-bg-surface);
+  --za-button-secondary-bg-hover:    var(--za-color-neutral-t90);  /* #DFE4EB */
+  --za-button-secondary-bg-tap:      var(--za-color-neutral-t80);  /* #D2D9E2 */
+  --za-button-secondary-bg-disabled: var(--za-color-neutral-t100); /* #F5F7F9 */
+  --za-button-secondary-border:      var(--za-color-neutral-t80);  /* #D2D9E2 */
+  --za-button-secondary-fg:          var(--za-text-primary);       /* #0C0E11 */
+  --za-button-secondary-fg-disabled: var(--za-color-grey-50);      /* #7A7A7A */
+
+  --za-button-danger-bg:          var(--za-status-danger);       /* #CC3929 */
+  --za-button-danger-bg-hover:    var(--za-color-red-hover);     /* #A12D20 */
+  --za-button-danger-bg-tap:      var(--za-color-red-t20);       /* #D14D3F */
+  --za-button-danger-bg-disabled: var(--za-color-red-t50);       /* #E0887F */
+  --za-button-danger-fg:          var(--za-color-white);
+  --za-button-danger-fg-disabled: var(--za-color-neutral-t100);  /* #F5F7F9 */
+
+  /* Notes / callouts (Figma component set 6718:52737) */
+  --za-note-default-bg:     var(--za-bg-subtle);            /* #F5F7F9 */
+  --za-note-default-border: var(--za-border-3);             /* #C6CED9 */
+  --za-note-default-icon:   var(--za-text-primary);         /* #0C0E11 */
+
+  --za-note-success-bg:     var(--za-status-success-bg);    /* #E7F3ED */
+  --za-note-success-border: var(--za-status-success);       /* #0C8844 */
+  --za-note-success-icon:   var(--za-status-success);
+  --za-note-success-heading: #0A7138;                       /* green shade-20 */
+
+  --za-note-error-bg:       var(--za-status-danger-bg);     /* #FAECEA */
+  --za-note-error-border:   var(--za-status-danger);        /* #CC3929 */
+  --za-note-error-icon:     var(--za-status-danger);
+  --za-note-error-heading:  #A72E21;                        /* red shade-20 */
+
+  /* Toast notifications (Figma component set 981:1372) */
+  --za-notification-bg:            var(--za-bg-surface);
+  --za-notification-text:          var(--za-text-primary);
+  --za-notification-divider:       #CDCECE;
+  --za-notification-shadow:        0 2px 12px rgba(24, 28, 33, 0.06);
+
+  --za-notification-success-border: #00CCB1;
+  --za-notification-success-icon:   #49C9B1;
+  --za-notification-error-border:   #F78080;
+  --za-notification-error-icon:     #F78080;
+  --za-notification-warning-border: #F2B27C;
+  --za-notification-warning-icon:   #F2B27C;
+  --za-notification-default-border: #76A0FF;
+  --za-notification-default-icon:   #76A0FF;
+
+  /* Alert dialog (Figma component set 2603:5058) */
+  --za-alert-bg:     var(--za-bg-surface);
+  --za-alert-accent: var(--za-status-danger);           /* #CC3929 top bar + icon */
+  --za-alert-shadow: 1px 0 40px rgba(0, 0, 0, 0.18);
+
+  /* Right Pane (Figma component set 5662:833) */
+  --za-right-pane-bg:     var(--za-bg-canvas);
+  --za-right-pane-shadow: 1px 0 40px rgba(0, 0, 0, 0.18);
+
+  /* Feedback / At Your Service */
+  --za-feedback-question-bg:     var(--za-color-yellow-t100);
+  --za-feedback-question-border: var(--za-color-yellow);
+  --za-feedback-question-icon:   var(--za-color-yellow-s30);
+  --za-feedback-feature-icon:    var(--za-widget-purple-stroke);
+  --za-feedback-bug-icon:        var(--za-color-red);
+  --za-feedback-contact-bg:      var(--za-bg-subtle);
+  --za-feedback-contact-border:  var(--za-border-2);
+  --za-feedback-demo-selected-bg: var(--za-widget-purple-stroke);
+  --za-feedback-demo-selected-fg: var(--za-color-white);
+  --za-feedback-demo-slot:       var(--za-widget-purple-stroke);
+
+  /* Dialog / Pop Up Default (Figma 2610:3634) */
+  --za-dialog-bg:     var(--za-bg-canvas);
+  --za-dialog-shadow: 1px 0 80px rgba(0, 0, 0, 0.18);
+  --za-dialog-scrim:  rgba(12, 14, 17, 0.45);
+
+  /* Pop up — Menu (Figma 5464:6386) */
+  --za-popup-menu-bg:     var(--za-bg-canvas);
+  --za-popup-menu-border: var(--za-border-3);              /* #C6CED9 */
+  --za-popup-menu-shadow: 0 4px 24px var(--za-elevation-m);
+  /* Row hover — same as table State=Hover (Figma 5723:8298, blue @ 20%) */
+  --za-popup-menu-hover:  var(--za-brand-primary-a20);
+
+  /* Profile menu (topbar account panel) */
+  --za-profile-menu-bg:           var(--za-bg-canvas);
+  --za-profile-menu-shadow:       0 8px 32px var(--za-elevation-l);
+  --za-profile-menu-header-bg:    linear-gradient(135deg, #1a2332 0%, #243044 45%, #1e2a3a 100%);
+  --za-profile-menu-header-fg:    var(--za-color-white);
+  --za-profile-menu-header-muted: rgba(255, 255, 255, 0.72);
+  --za-profile-menu-refer-bg:     #fbf4e6;
+  --za-profile-menu-refer-border: #e6c98a;
+  --za-profile-menu-refer-text:   var(--za-text-primary);
+  --za-profile-menu-signout:      var(--za-status-danger);
+  --za-profile-menu-chat-bg:      var(--za-brand-primary);
+  --za-profile-menu-chat-fg:      var(--za-color-white);
+
+  /* Horizontal tabs (Figma 2621:5369) */
+  --za-tabs-indicator: var(--za-link);
+
+  /* Home list view — product inspector (.ZRSHome-nav-list-row / .dbDesc-tab1 / .co-tab1) */
+  --za-home-list-header:    #6e6f6f; /* .dbNameH */
+  --za-home-list-meta:      #666666; /* description + created on */
+  --za-home-list-name:      #000000; /* workspace name */
+  --za-home-list-row-hover: #f0f2f5; /* row hover fill */
+  --za-home-list-bg:        #f7f7f7; /* live .ZRSHome-placeholder */
+  --za-default-ribbon-badge-list-notch: var(--za-home-list-bg);
+  /* Choose Organization dropdown — live IDC inspector (analytics.zoho.in) */
+  --za-choose-org-name:     var(--za-color-black); /* org name #000000 */
+  --za-choose-org-owned:    #848484;               /* Owned by: subtext */
+
+  /* Org Settings → Manage Users tables (live limitTblHeader / limitTblRow) */
+  --za-org-table-divider:       #e6e6e6; /* rgb(230, 230, 230) row/header rules */
+  --za-org-table-row-hover:     #f7f7f7; /* .limitTblRow:hover td */
+  --za-org-table-cell-text:     #333333; /* rgb(51, 51, 51) body cells */
+  --za-org-table-header-text:   var(--za-color-black); /* limitTblHeader th */
+  --za-org-table-header-size:   15px;    /* live .limitTblHeader th font-size */
+  --za-org-table-header-lh:     27px;    /* live limitTblHeader th line-height */
+  --za-org-table-cell-size:     14px;    /* live limitTblRow td font-size */
+  --za-org-table-cell-lh:       30px;    /* live limitTblRow td line-height */
+  --za-org-table-header-h:      49px;    /* live limitTblHeader tr height */
+  --za-org-table-row-h:         50px;    /* live limitTblRow tr/td height */
+  --za-org-table-head-pad:      10px 5px 10px 10px; /* live limitTblHeader th */
+  --za-org-table-cell-pad:      5px 5px 5px 10px;   /* live limitTblRow td */
+  /* Manage Organizations list — content-based columns (Name+Owned cluster left) */
+  --za-mo-col-name:             350px;
+  --za-mo-col-owned:            350px;
+  --za-mo-col-role:             130px;
+  --za-mo-col-actions:          770px; /* trail slot — fills remaining row width */
+  /* Home grid .viewCard — measured on analytics.zoho.in ZDBHome */
+  --za-home-card-border:       #E5E5E5; /* live idle border */
+  --za-home-card-shadow-hover: 0 8px 16px rgba(0, 0, 0, 0.2); /* live hover */
+  --za-home-card-w:            271px;
+  --za-home-card-h:            236px;
+  /* Content shell @ 1720 viewport: pad L≈141 R≈150 → content ≈1429 */
+  --za-home-content-w:      1429px;
+  /* Table block: 451+423+141+104 + 3×28 gaps + 20 pad = 1223 */
+  --za-home-list-w:         1223px;
+
+  /* Cards (Figma component set 847:380 / product Workspaces home) */
+  --za-card-item-bg:            var(--za-bg-canvas);
+  /* Kept for selected/showcase; hover uses white fill (no tint) */
+  --za-card-item-bg-hover:      var(--za-brand-primary-soft); /* #EAF0FC */
+  --za-card-item-border:        var(--za-border-2);
+  /* DS: card-border-hover-color / element-card-hover-border */
+  --za-card-item-border-active: var(--za-color-blue);
+  /* Idle: thin border + very soft lift (product home cards) */
+  --za-card-item-shadow:        var(--za-shadow-s);
+  /* Hover: blue border + soft gray elevation (no fill tint) */
+  --za-card-item-shadow-hover:  0 2px 6px var(--za-elevation-m), 0 6px 16px var(--za-elevation-l);
+
+  /* Wizard / Stepper (Figma 6023:6761) */
+  --za-wizard-badge-active:  var(--za-color-blue);
+  --za-wizard-badge-pending: var(--za-border-3);
+  --za-wizard-ring:          rgba(44, 102, 221, 0.15);
+
+  /* Widget cards (Figma 7484:1114) */
+  --za-widget-teal-fill:        #E8F7FA;
+  --za-widget-teal-stroke:      #06AED0;
+  --za-widget-teal-shadow:      rgba(6, 174, 208, 0.4);
+
+  --za-widget-purple-fill:      #F1ECF5;
+  --za-widget-purple-stroke:    #663399;
+  --za-widget-purple-shadow:    rgba(102, 51, 153, 0.4);
+
+  --za-widget-orange-fill:      #FCEFE7;
+  --za-widget-orange-stroke:    #E65000;
+  --za-widget-orange-shadow:    rgba(230, 80, 0, 0.4);
+
+  --za-widget-indigo-fill:      #ECEAFB;
+  --za-widget-indigo-stroke:    #3119D4;
+  --za-widget-indigo-shadow:    rgba(49, 25, 212, 0.4);
+
+  --za-widget-laurel-fill:      #ECF3EC;
+  --za-widget-laurel-stroke:    #2F7D31;
+  --za-widget-laurel-shadow:    rgba(47, 125, 49, 0.4);
+
+  --za-widget-clay-fill:        #F5F1EC;
+  --za-widget-clay-stroke:      #9A6633;
+  --za-widget-clay-shadow:      rgba(154, 102, 51, 0.4);
+
+  --za-widget-ceris-fill:       #FBEBF1;
+  --za-widget-ceris-stroke:     #DA2C6F;
+  --za-widget-ceris-shadow:     rgba(218, 44, 111, 0.4);
+
+  --za-widget-cornflower-fill:  #EBF2FF;
+  --za-widget-cornflower-stroke:#2D78FF;
+  --za-widget-cornflower-shadow:rgba(45, 120, 255, 0.4);
+
+  --za-widget-neutral-fill:     #EBEFF3;
+  --za-widget-neutral-stroke:   #ACB8C8;
+  --za-widget-neutral-shadow:   rgba(172, 184, 200, 0.4);
+
+  /* Pie chart segments (Figma 8530:39864) */
+  --za-pie-segment-green:     #68C793;
+  --za-pie-segment-purple:    #866BFF;
+  --za-pie-segment-orange:    #FF9F2F;
+  --za-pie-segment-blue:      #6B8DFF;
+
+  /* Line chart (Figma 8530:39881) */
+  --za-line-chart-stroke:       #866BFF;
+  --za-line-chart-point-fill:   var(--za-bg-canvas);
+  --za-line-chart-stroke-width: 2;
+  --za-line-chart-point-stroke-width: 2;
+  --za-line-chart-step-point-stroke-width: 2.4;
+
+  /* Sunburst chart (Figma 8530:39849) */
+  --za-sunburst-chart-orange:             #FF9F2F;
+  --za-sunburst-chart-blue:               #6B8DFF;
+  --za-sunburst-chart-purple:             #866BFF;
+
+  /* Funnel chart (Figma 8530:39617) */
+  --za-funnel-chart-orange:               #FF9F2F;
+  --za-funnel-chart-purple:               #8D75FE;
+  --za-funnel-chart-green:                #68C793;
+  --za-funnel-chart-blue:                 #6B8DFF;
+  --za-funnel-chart-pink:                 #E9A1FD;
+  --za-funnel-chart-yellow:               #FFF524;
+  --za-funnel-chart-label:                var(--za-text-primary);
+
+  /* Area chart (Figma 8530:39744) */
+  --za-area-chart-orange:                 #FF9F2F;
+  --za-area-chart-purple:                 #866BFF;
+  --za-area-chart-blue:                   #6B8DFF;
+  --za-area-chart-stroke-width:           2;
+  --za-area-chart-point-fill:             var(--za-bg-canvas);
+  --za-area-chart-point-stroke-width:     2.4;
+
+  /* Sankey chart (Figma 8530:39794) */
+  --za-sankey-chart-blue:                 #6B8DFF;
+  --za-sankey-chart-orange:               #FF9F2F;
+  --za-sankey-chart-purple:               #866BFF;
+  --za-sankey-chart-flow-opacity:         0.3;
+  --za-sankey-chart-target-tan:           #D0967D;
+  --za-sankey-chart-target-lavender:      #9D98FE;
+
+  /* Bubble chart (Figma 8530:40036) */
+  --za-bubble-chart-fill:                 #866BFF;
+  --za-bubble-chart-fill-opacity:         0.3;
+  --za-bubble-chart-stroke:               #866BFF;
+  --za-bubble-chart-stroke-width:         0.949;
+  --za-bubble-chart-label:                var(--za-text-primary);
+
+  /* Tree map (Figma 8530:39820) */
+  --za-treemap-chart-purple:              #8D75FE;
+  --za-treemap-chart-orange:              #FF9F2F;
+  --za-treemap-chart-radius:              var(--za-radius-s);
+
+  /* Scatter plot (Figma 8530:39812) */
+  --za-scatter-chart-point-fill:          var(--za-bg-canvas);
+  --za-scatter-chart-point-stroke:          #866BFF;
+  --za-scatter-chart-point-stroke-width:    2.4;
+
+  /* Combo chart (Figma 8530:39916) */
+  --za-combo-chart-bar-fill:              #8D75FE;
+  --za-combo-chart-line-stroke:           #FF9F2F;
+  --za-combo-chart-line-stroke-width:     2;
+  --za-combo-chart-point-fill:            var(--za-bg-canvas);
+  --za-combo-chart-point-stroke-width:    2;
+  --za-combo-chart-bubble-fill:           #FF9F2F;
+  --za-combo-chart-bubble-fill-opacity:   0.25;
+  --za-combo-chart-bubble-stroke:         #FF9F2F;
+  --za-combo-chart-bubble-stroke-width:   0.887;
+  --za-combo-chart-bubble-label:          var(--za-text-primary);
+  --za-combo-chart-area-top:              rgba(255, 159, 47, 0.9);
+  --za-combo-chart-area-bottom:           rgba(255, 159, 47, 0.15);
+
+  /* Tag chip (Figma 5660:6936) — swatch defaults */
+  --za-tag-swatch-default:  #4DB89A;
+  --za-tag-swatch-disabled: #C7D1DB;
+
+  /* Misc */
+  --za-link:          #006AFF;
+  --za-link-disabled: #66A6FF;
+  --za-tooltip-bg:    var(--za-color-neutral-s80);
+
+  /* Elevation (light mode shadow colours) */
+  --za-elevation-s: #181C210A;
+  --za-elevation-m: #181C210F;
+  --za-elevation-l: #181C2114;
+}

@@ -1,0 +1,410 @@
+/* ============================================================
+   list-view.css — ZA List View
+   ------------------------------------------------------------
+   Composite listing pattern: page header (title + search +
+   filter + primary action), data table (sortable columns,
+   hover row actions, empty row), and the slide-down "Filter by"
+   panel (checkbox columns + date-preset columns).
+   Helper: js/components/list-view.js · Showcase: #/components
+   ============================================================ */
+
+/* ── Shell ────────────────────────────────────────────────── */
+.za-list-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+  height: 100%;
+  min-height: 0;
+  font-family: var(--za-font-sans);
+  color: var(--za-text-primary);
+}
+
+/* ── Header: title + tools ────────────────────────────────── */
+.za-list-view__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-m);
+  flex-shrink: 0;
+}
+
+.za-list-view__title {
+  margin: 0;
+  font-size: var(--za-text-xl);
+  font-weight: var(--za-weight-bold);
+  line-height: 28px;
+  color: var(--za-text-primary);
+}
+
+.za-list-view__tools {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  flex-shrink: 0;
+}
+
+.za-list-view__search {
+  width: 240px;
+}
+
+/* Filter trigger — secondary icon button with an active-count badge */
+.za-list-view__filter-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--za-border-2);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  transition: background 0.13s, color 0.13s, border-color 0.13s;
+}
+
+.za-list-view__filter-btn:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.za-list-view__filter-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-list-view__filter-btn[aria-expanded="true"],
+.za-list-view__filter-btn.has-filters {
+  border-color: var(--za-brand-primary);
+  color: var(--za-brand-primary);
+}
+
+.za-list-view__filter-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--za-pad-xxs);
+  border-radius: var(--za-radius-full);
+  background: var(--za-brand-primary);
+  color: var(--za-text-on-accent, #fff);
+  font-size: var(--za-text-xs);
+  font-weight: var(--za-weight-semibold);
+  line-height: 16px;
+  text-align: center;
+  pointer-events: none;
+}
+
+/* ── Body: content card with the table ────────────────────── */
+.za-list-view__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+}
+
+/* ── Data table ───────────────────────────────────────────── */
+.za-list-table-wrap {
+  min-width: 100%;
+}
+
+.za-list-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.za-list-table__th {
+  padding: var(--za-pad-s) var(--za-pad-m);
+  border-bottom: 1px solid var(--za-border);
+  background: var(--za-bg-subtle);
+  text-align: left;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.za-list-table__th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+}
+
+.za-list-table__th-text {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+.za-list-table__sort {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-muted);
+  cursor: pointer;
+  transition: background 0.13s, color 0.13s;
+}
+
+.za-list-table__sort:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.za-list-table__sort:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-list-table__row {
+  border-bottom: 1px solid var(--za-border);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+
+.za-list-table__row:last-child {
+  border-bottom: none;
+}
+
+.za-list-table__row:hover {
+  background: var(--za-bg-hover);
+}
+
+.za-list-table__row:focus-visible {
+  outline: none;
+  box-shadow: inset var(--za-focus-ring);
+}
+
+.za-list-table__td {
+  padding: var(--za-pad-s) var(--za-pad-m);
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+/* Name cell — primary identifier, brand on row hover */
+.za-list-table__name {
+  font-weight: var(--za-weight-medium);
+  color: var(--za-text-primary);
+}
+
+.za-list-table__row:hover .za-list-table__name {
+  color: var(--za-brand-primary);
+}
+
+/* Long free-text cells truncate instead of stretching the table */
+.za-list-table__desc {
+  display: inline-block;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+  color: var(--za-text-secondary);
+}
+
+.za-list-table__muted {
+  color: var(--za-text-secondary);
+}
+
+/* Actions column — hover-revealed overflow button */
+.za-list-table__th--actions,
+.za-list-table__td--actions {
+  width: 48px;
+  text-align: center;
+}
+
+.za-list-table__row-menu {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-full);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s, background 0.15s;
+}
+
+.za-list-table__row:hover .za-list-table__row-menu,
+.za-list-table__row:focus-within .za-list-table__row-menu,
+.za-list-table__row-menu[aria-expanded="true"] {
+  opacity: 1;
+}
+
+.za-list-table__row-menu:hover {
+  background: var(--za-bg-subtle);
+  color: var(--za-text-primary);
+}
+
+.za-list-table__row-menu:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+  opacity: 1;
+}
+
+/* Filtered-to-empty row */
+.za-list-table__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-xl) var(--za-pad-m);
+  text-align: center;
+}
+
+.za-list-table__empty-icon {
+  color: var(--za-text-muted);
+  line-height: 0;
+}
+
+.za-list-table__empty-title {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  color: var(--za-text-primary);
+}
+
+.za-list-table__empty-text {
+  margin: 0;
+  font-size: var(--za-text-md);
+  color: var(--za-text-secondary);
+}
+
+/* ── Filter panel (slide-down sheet under the header) ─────── */
+.za-list-view__filters {
+  flex-shrink: 0;
+}
+
+.za-list-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+  padding: var(--za-pad-m);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  animation: za-list-filter-in 0.14s ease;
+}
+
+@keyframes za-list-filter-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.za-list-filter__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-m);
+}
+
+.za-list-filter__title {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  color: var(--za-text-primary);
+}
+
+.za-list-filter__cols {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--za-pad-l);
+  flex-wrap: wrap;
+}
+
+.za-list-filter__col {
+  min-width: 170px;
+  max-width: 320px;
+}
+
+.za-list-filter__col-label {
+  margin: 0 0 var(--za-gap-m);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  color: var(--za-text-primary);
+}
+
+.za-list-filter__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  max-height: 210px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.za-list-filter__custom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  margin-top: var(--za-gap-m);
+}
+
+.za-list-filter__custom[hidden] {
+  display: none;
+}
+
+.za-list-filter__date-row {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  height: 32px;
+  padding: 0 var(--za-pad-s);
+  border: 1px solid var(--za-border-2);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+}
+
+.za-list-filter__date-row:focus-within {
+  border-color: var(--za-brand-primary);
+}
+
+.za-list-filter__date-label {
+  flex-shrink: 0;
+  font-size: var(--za-text-sm);
+  color: var(--za-text-muted);
+}
+
+.za-list-filter__date-input {
+  flex: 1;
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  color: var(--za-text-primary);
+}
+
+.za-list-filter__footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--za-gap-m);
+  padding-top: var(--za-pad-m);
+  border-top: 1px solid var(--za-border);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+/* Demo shell gets a fixed height so the body scroll region is
+   visible inside the showcase cell (product pages use 100%). */
+.za-input-showcase__cell--list-view .za-list-view--demo {
+  height: 480px;
+}

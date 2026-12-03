@@ -1,0 +1,271 @@
+/* ============================================================
+   card.css — Cards (Figma component set 847:380)
+   ------------------------------------------------------------
+   States: Default / Hover / Selected
+
+   Markup:
+
+     <article class="za-card">
+       <header class="za-card__header">
+         <div class="za-card__heading">
+           <h3 class="za-card__title">Card Title</h3>
+           <p class="za-card__meta">Last modified 08 May 2024</p>
+         </div>
+         <div class="za-card__actions">
+           <button type="button" class="za-card__check" aria-label="Select">...</button>
+           <button type="button" class="za-card__fav" aria-label="Favorite">...</button>
+           <button type="button" class="za-card__more" aria-label="More">...</button>
+         </div>
+       </header>
+       <div class="za-card__media">Report/Dashboard Image</div>
+       <p class="za-card__footer">Shared by: account@zohoanalytics.com</p>
+     </article>
+   ============================================================ */
+
+.za-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  align-items: flex-start;
+  width: 247px;
+  min-width: 180px;
+  max-width: 420px;
+  min-height: 180px;
+  max-height: 420px;
+  padding: var(--za-pad-m);
+  border: 1px solid var(--za-card-item-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-card-item-bg);
+  box-shadow: var(--za-card-item-shadow);
+  font-family: var(--za-font-sans);
+  cursor: pointer;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+/* Hover — blue border + soft lift shadow; white fill (no tint) */
+.za-card:hover,
+.za-card--hover {
+  border-color: var(--za-card-item-border-active);
+  background: var(--za-card-item-bg);
+  box-shadow: var(--za-card-item-shadow-hover);
+}
+
+.za-card--hover {
+  height: 247px;
+}
+
+.za-card:focus-visible {
+  outline: none;
+  border-color: var(--za-card-item-border-active);
+  background: var(--za-card-item-bg);
+  box-shadow: var(--za-focus-ring), var(--za-card-item-shadow-hover);
+}
+
+.za-card:hover .za-card__check,
+.za-card--hover .za-card__check,
+.za-card--selected .za-card__check,
+.za-card.is-selected .za-card__check {
+  display: inline-flex;
+}
+
+.za-card--selected,
+.za-card.is-selected {
+  border-color: var(--za-card-item-border-active);
+  box-shadow: var(--za-card-item-shadow);
+}
+
+.za-card--selected .za-card__check-off,
+.za-card.is-selected .za-card__check-off {
+  display: none;
+}
+
+.za-card--selected .za-card__check-on,
+.za-card.is-selected .za-card__check-on {
+  display: block;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.za-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  gap: var(--za-gap-m);
+}
+
+.za-card__heading {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.za-card__title {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: normal;
+  color: var(--za-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.za-card__meta {
+  margin: 0;
+  width: 100%;
+  overflow: hidden;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: normal;
+  color: var(--za-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-card__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--za-pad-m);
+}
+
+.za-card__check,
+.za-card__fav,
+.za-card__more,
+.za-card__open {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-primary);
+  cursor: pointer;
+}
+
+.za-card__open {
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  color: var(--za-text-secondary);
+}
+
+.za-card__open:hover {
+  color: var(--za-text-primary);
+}
+
+.za-card__open svg {
+  display: block;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+}
+
+.za-card__check {
+  display: none;
+  width: 16px;
+  height: 16px;
+}
+
+.za-card__check svg,
+.za-card__fav svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+.za-card__check svg {
+  fill: none;
+}
+
+.za-card__check-on {
+  display: none;
+}
+
+.za-card--selected .za-card__check-on circle,
+.za-card.is-selected .za-card__check-on circle {
+  fill: var(--za-brand-primary);
+}
+
+.za-card__fav {
+  width: 16px;
+  height: 16px;
+}
+
+/* Favourite selected (Figma Cards — Favorite on) */
+.za-card__fav.is-selected,
+.za-card__fav[aria-pressed="true"] {
+  color: var(--za-brand-primary); /* #2C66DD */
+}
+
+.za-card__fav.is-selected svg,
+.za-card__fav[aria-pressed="true"] svg {
+  fill: currentColor;
+  stroke: none;
+}
+
+.za-card__more {
+  width: 2px;
+  height: 12px;
+}
+
+.za-card__more svg {
+  display: block;
+  height: 12px;
+}
+
+/* ── Media ────────────────────────────────────────────────── */
+.za-card__media {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 151px;
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-subtle);
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-regular);
+  line-height: normal;
+  color: var(--za-color-neutral-s40);
+  white-space: nowrap;
+}
+
+/* Showcase-only: grow media. Live :hover stays stable (gentle border + glow). */
+.za-card--hover .za-card__media {
+  flex: 1 1 auto;
+  min-height: 0;
+  height: auto;
+}
+
+/* ── Footer ───────────────────────────────────────────────── */
+.za-card__footer {
+  margin: 0;
+  width: 100%;
+  min-width: 80px;
+  overflow: hidden;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: 16px;
+  color: var(--za-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--card {
+  grid-template-columns: 80px repeat(3, minmax(247px, max-content));
+  align-items: start;
+  gap: 16px 24px;
+}
+
+.za-input-showcase__cell--card {
+  padding: 8px 0;
+}

@@ -1,0 +1,48 @@
+/* ============================================================
+   ZF Design System â€” Font Face Declarations
+   ------------------------------------------------------------
+   Zoho Puvi webfont (300/400/500/600/700) loaded from the Zoho
+   CDN. Moved verbatim out of css/variables.css.
+   ============================================================ */
+
+   @font-face {
+    font-family: "Zoho puvi";
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+    src: local("ZohoPuvi Light"), local("ZohoPuvi-Light"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Light.woff2") format("woff2"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Light.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Zoho puvi";
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+    src: local("ZohoPuvi Regular"), local("ZohoPuvi-Regular"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Regular.woff2") format("woff2"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Regular.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Zoho puvi";
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+    src: local("ZohoPuvi Medium"), local("ZohoPuvi-Medium"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Medium.woff2") format("woff2"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Medium.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Zoho puvi";
+    font-weight: 600;
+    font-style: normal;
+    font-display: swap;
+    src: local("ZohoPuvi Semibold"), local("ZohoPuvi-Semibold"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Semibold.woff2") format("woff2"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Semibold.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Zoho puvi";
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+    src: local("ZohoPuvi Bold"), local("ZohoPuvi-Bold"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Bold.woff2") format("woff2"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Bold.woff") format("woff");
+  }
+  @font-face {
+    font-family: "Zoho puvi";
+    src: url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Regular.eot");
+    src: url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Regular.eot") format("embedded-opentype"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Regular.woff2") format("woff2"), url("https://static.zohocdn.com/zohofonts/zohopuvi/4.0/Zoho_Puvi_Regular.otf") format("opentype");
+  }
+  

@@ -1,0 +1,922 @@
+/* ============================================================
+   color-picker.css — Swatch (879:611) + Color Picker panel (6718:51471)
+   ------------------------------------------------------------
+   Swatch:
+     Enabled  — white shell, dashed stroke-3 border
+     Disabled — subtle fill on the shell, non-interactive
+
+   Panel states (Figma State):
+     Color prest · Color custom · Pattern · Pattern color
+     Colour pallates · color palette pattern
+
+   Markup:
+
+     <button type="button" class="za-color-picker" aria-label="Choose color"
+             style="--za-color-picker-value: #2C66DD">
+       <span class="za-color-picker__swatch"></span>
+     </button>
+
+     <div class="za-color-picker-panel" role="dialog" aria-label="Color picker">…</div>
+   ============================================================ */
+
+/* ── Swatch trigger ───────────────────────────────────────── */
+
+.za-color-picker {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  min-height: 32px;
+  max-width: 32px;
+  max-height: 32px;
+  padding: 6px;
+  border: 1px dashed var(--za-border-3);   /* #C6CED9 */
+  border-radius: var(--za-radius-m);       /* 8px */
+  background: var(--za-bg-surface);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.za-color-picker:hover:not(:disabled) {
+  border-color: var(--za-brand-primary);
+}
+
+.za-color-picker:focus-visible {
+  outline: none;
+  border-color: var(--za-brand-primary);
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-color-picker:disabled {
+  background: var(--za-bg-subtle);
+  cursor: not-allowed;
+}
+
+.za-color-picker__swatch {
+  flex: 1 1 auto;
+  align-self: stretch;
+  min-width: 0;
+  min-height: 0;
+  border-radius: var(--za-radius-s);       /* 4px */
+  background: var(--za-color-picker-value, var(--za-brand-primary));
+  pointer-events: none;
+}
+
+/* ── Panel host (createColorPicker) ───────────────────────── */
+
+.za-color-picker-panel-host {
+  position: fixed;
+  inset: 0;
+  z-index: var(--za-z-popover, 1250);
+  pointer-events: none;
+  visibility: hidden;
+}
+
+/* Palette list opened from the panel — above the panel host */
+.popup-menu.popup-menu--color-picker-palette {
+  z-index: calc(var(--za-z-popover, 1250) + 10);
+}
+
+.za-color-picker-panel-host.is-open {
+  visibility: visible;
+}
+
+.za-color-picker-panel-host.is-open .za-color-picker-panel {
+  pointer-events: auto;
+}
+
+/* ── Panel shell ──────────────────────────────────────────── */
+
+.za-color-picker-panel {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 216px;
+  background: var(--za-bg-surface);
+  border: 1px solid var(--za-border-3);
+  border-radius: var(--za-radius-m);
+  box-shadow: 0 4px 24px var(--za-elevation-l);
+  overflow: visible;
+}
+
+/* Figma state heights (6718:51471) */
+.za-color-picker-panel--presets { min-height: 388px; }
+.za-color-picker-panel--custom { min-height: 386px; }
+.za-color-picker-panel--pattern { min-height: 345px; }
+.za-color-picker-panel--pattern-color { min-height: 368px; }
+
+.za-color-picker-panel-host .za-color-picker-panel {
+  position: fixed;
+  left: 0;
+  top: 0;
+  margin: 0;
+}
+
+.za-color-picker-panel__body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m); /* 16px — modes → main */
+  padding: var(--za-pad-m);
+  min-width: 0;
+}
+
+.za-color-picker-panel__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l); /* 12px — preset block ↔ recent */
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── Mode icons ───────────────────────────────────────────── */
+
+.za-color-picker-panel__modes {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--za-gap-s); /* 4px */
+}
+
+.za-color-picker-panel__mode {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  width: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--za-text-primary);
+  cursor: pointer;
+}
+
+.za-color-picker-panel__mode-icon {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 4px;
+  border-radius: var(--za-radius-s) var(--za-radius-s) 0 0;
+}
+
+.za-color-picker-panel__mode:hover .za-color-picker-panel__mode-icon {
+  background: color-mix(in srgb, var(--za-brand-primary) 10%, transparent);
+}
+
+.za-color-picker-panel__mode.is-selected .za-color-picker-panel__mode-icon {
+  background: color-mix(in srgb, var(--za-brand-primary) 10%, transparent);
+}
+
+.za-color-picker-panel__mode:not(.is-selected) {
+  height: 24px;
+}
+
+.za-color-picker-panel__mode:not(.is-selected) .za-color-picker-panel__mode-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.za-color-picker-panel__mode-line {
+  display: block;
+  width: 24px;
+  height: 0;
+  border-bottom: 2px solid var(--za-brand-primary);
+}
+
+.za-color-picker-panel__mode:focus-visible {
+  outline: none;
+  border-radius: var(--za-radius-s);
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-color-picker-panel__glyph {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Presets / Custom tabs ────────────────────────────────── */
+
+.za-color-picker-panel__tabs {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--za-gap-l); /* 12px */
+}
+
+.za-color-picker-panel__tab {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-pad-xxs); /* 4px — label ↔ underline */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--za-text-primary);
+  cursor: pointer;
+}
+
+.za-color-picker-panel__tab-label {
+  display: block;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  line-height: 24px;
+  font-weight: var(--za-weight-regular);
+  white-space: nowrap;
+}
+
+.za-color-picker-panel__tab.is-selected .za-color-picker-panel__tab-label {
+  font-weight: var(--za-weight-bold);
+}
+
+.za-color-picker-panel__tab-line {
+  display: block;
+  width: 100%;
+  height: 0;
+  border-bottom: 2px solid var(--za-brand-primary);
+}
+
+.za-color-picker-panel__tab:not(.is-selected) {
+  min-height: 24px;
+  justify-content: center;
+}
+
+.za-color-picker-panel__tab:focus-visible {
+  outline: none;
+  border-radius: var(--za-radius-s);
+  box-shadow: var(--za-focus-ring);
+}
+
+/* Presets / custom block spacing (Figma 55221) */
+.za-color-picker-panel__preset-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l); /* 12px — grid block ↔ palette */
+  width: 100%;
+  min-width: 0;
+}
+
+.za-color-picker-panel__grid-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m); /* 8px — tabs ↔ grid / no-fill ↔ grid */
+  width: 100%;
+  min-width: 0;
+}
+
+/* ── Color swatch grid ────────────────────────────────────── */
+
+.za-color-picker-panel__presets,
+.za-color-picker-panel__pattern-color {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l); /* 12px — preset block ↔ recent */
+  width: 100%;
+  min-width: 0;
+}
+
+.za-color-picker-panel__patterns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  width: 100%;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.za-color-picker-panel__grid {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  width: 100%;
+  height: 130px;
+}
+
+.za-color-picker-panel__swatch {
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 8%);
+  background: var(--za-cp-swatch, var(--za-bg-surface));
+  cursor: pointer;
+}
+
+.za-color-picker-panel__swatch:hover {
+  outline: 1px solid var(--za-brand-primary);
+  outline-offset: 0;
+  z-index: 1;
+}
+
+.za-color-picker-panel__swatch.is-selected,
+.za-color-picker-panel__swatch[aria-selected="true"] {
+  outline: 2px solid var(--za-brand-primary);
+  outline-offset: -1px;
+  z-index: 1;
+}
+
+.za-color-picker-panel__swatch:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+  z-index: 2;
+}
+
+/* ── Palette trigger ──────────────────────────────────────── */
+
+.za-color-picker-panel__palette-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.za-color-picker-panel__palette {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-l); /* 28px — leading ↔ chevron */
+  width: 100%;
+  min-height: 32px;
+  max-height: 32px;
+  padding: var(--za-pad-xs);
+  border: 1px solid var(--za-border-3);
+  border-radius: 6px;
+  background: var(--za-bg-surface);
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.za-color-picker-panel__palette-leading {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m); /* 8px — pill ↔ label */
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.za-color-picker-panel__palette:hover {
+  border-color: var(--za-brand-primary);
+}
+
+.za-color-picker-panel__palette:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-color-picker-panel__palette-pill {
+  display: block;
+  flex: 0 0 auto;
+  width: 53px;
+  height: 15px;
+  border-radius: var(--za-radius-full);
+  overflow: hidden;
+}
+
+.za-color-picker-panel__palette-label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-color-picker-panel__palette-chevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 4px;
+  height: 8px;
+  color: var(--za-text-primary);
+}
+
+/* Showcase-open palette list (Colour pallates state) */
+.za-color-picker-panel__palette-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + var(--za-gap-xs)); /* 2px below trigger */
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  background: var(--za-bg-surface);
+  border: 1px solid var(--za-border-3);
+  border-radius: var(--za-radius-m);
+  box-shadow: var(--za-popup-menu-shadow);
+  overflow: hidden;
+}
+
+.za-color-picker-panel__palette-item {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  width: 100%;
+  height: 32px;
+  padding: 0 var(--za-pad-xs);
+  border: 0;
+  background: transparent;
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.za-color-picker-panel__palette-item:hover,
+.za-color-picker-panel__palette-item.is-selected {
+  background: var(--za-bg-hover);
+}
+
+.za-color-picker-panel__palette-item:focus-visible {
+  outline: none;
+  box-shadow: inset var(--za-focus-ring);
+}
+
+/* ── Recently used ────────────────────────────────────────── */
+
+.za-color-picker-panel__recent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m); /* 8px — label ↔ swatches */
+  width: 100%;
+}
+
+.za-color-picker-panel__recent-label {
+  margin: 0;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  font-weight: var(--za-weight-regular);
+  color: var(--za-text-primary);
+}
+
+.za-color-picker-panel__recent-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 2px;
+}
+
+.za-color-picker-panel__recent-swatch {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 1px;
+  background: var(--za-cp-swatch);
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.za-color-picker-panel__recent-swatch:hover,
+.za-color-picker-panel__recent-swatch.is-selected {
+  outline: 1px solid var(--za-brand-primary);
+}
+
+.za-color-picker-panel__recent-swatch:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── No fill ──────────────────────────────────────────────── */
+
+.za-color-picker-panel__no-fill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  height: 15px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--za-text-note);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  cursor: pointer;
+}
+
+.za-color-picker-panel__no-fill .za-color-picker-panel__glyph {
+  width: 14px;
+  height: 14px;
+}
+
+.za-color-picker-panel__no-fill.is-selected,
+.za-color-picker-panel__no-fill:hover {
+  color: var(--za-brand-primary);
+}
+
+.za-color-picker-panel__no-fill:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+  border-radius: var(--za-radius-s);
+}
+
+/* ── Custom color ─────────────────────────────────────────── */
+
+.za-color-picker-panel__custom {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l); /* 12px */
+  width: 100%;
+}
+
+.za-color-picker-panel__sv {
+  position: relative;
+  width: 100%;
+  height: 130px;
+  border-radius: var(--za-radius-m);
+  overflow: hidden;
+  cursor: crosshair;
+  background:
+    linear-gradient(180deg, transparent 0%, #000 100%),
+    linear-gradient(90deg, #fff 0%, hsl(var(--za-cp-hue, 214deg) 100% 50%) 100%);
+}
+
+.za-color-picker-panel__sv-thumb {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border: 1.5px solid var(--za-bg-surface);
+  border-radius: var(--za-radius-full);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  pointer-events: none;
+}
+
+.za-color-picker-panel__sv:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-color-picker-panel__hue-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-xs);
+}
+
+.za-color-picker-panel__hue-label {
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-text-primary);
+}
+
+.za-color-picker-panel__hue {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: var(--za-radius-full);
+  background: linear-gradient(
+    90deg,
+    #ff0000 0%,
+    #ffff00 17%,
+    #00ff00 33%,
+    #00ffff 50%,
+    #0000ff 67%,
+    #ff00ff 83%,
+    #ff0000 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+
+.za-color-picker-panel__hue::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-bg-surface);
+  border: 2px solid var(--za-brand-primary);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 15%);
+  cursor: pointer;
+}
+
+.za-color-picker-panel__hue::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-bg-surface);
+  border: 2px solid var(--za-brand-primary);
+  cursor: pointer;
+}
+
+.za-color-picker-panel__hue:focus-visible {
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-color-picker-panel__hex-row {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+.za-color-picker-panel__format {
+  flex: 0 0 72px;
+  min-width: 72px;
+}
+
+.za-color-picker-panel__hex {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.za-color-picker-panel__hex .ZATextInput {
+  text-align: center;
+}
+
+/* ── Footer / actions ─────────────────────────────────────── */
+
+.za-color-picker-panel__footer,
+.za-color-picker-panel__actions {
+  box-sizing: border-box;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--za-gap-m); /* 8px */
+  min-height: 46px;
+  padding: var(--za-pad-m);
+  margin-top: auto;
+}
+
+.za-color-picker-panel__actions {
+  justify-content: center;
+}
+
+.za-color-picker-panel__legends {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  width: 100%;
+  min-width: 0;
+}
+
+.za-color-picker-panel__legends .za-checkbox__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Pattern groups ───────────────────────────────────────── */
+
+.za-color-picker-panel__pattern-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-xs);
+}
+
+.za-color-picker-panel__pattern-label {
+  margin: 0;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-text-secondary);
+}
+
+.za-color-picker-panel__pattern-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+
+.za-color-picker-panel__pattern {
+  box-sizing: border-box;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 8%);
+  border-radius: 1px;
+  background-color: var(--za-bg-surface);
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--za-text-primary) 0 1px,
+    transparent 1px 4px
+  );
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.za-color-picker-panel__pattern:hover,
+.za-color-picker-panel__pattern.is-selected {
+  outline: 1px solid var(--za-brand-primary);
+}
+
+.za-color-picker-panel__pattern:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* Pattern variants */
+.za-color-picker-panel__pattern--strip-h {
+  background-image: repeating-linear-gradient(0deg, var(--za-text-primary) 0 1px, transparent 1px 4px);
+}
+.za-color-picker-panel__pattern--strip-d {
+  background-image: repeating-linear-gradient(45deg, var(--za-text-primary) 0 1px, transparent 1px 4px);
+}
+.za-color-picker-panel__pattern--strip-d2 {
+  background-image: repeating-linear-gradient(-45deg, var(--za-text-primary) 0 1px, transparent 1px 4px);
+}
+.za-color-picker-panel__pattern--strip-dense-v {
+  background-image: repeating-linear-gradient(90deg, var(--za-text-primary) 0 1px, transparent 1px 2px);
+}
+.za-color-picker-panel__pattern--strip-dense-h {
+  background-image: repeating-linear-gradient(0deg, var(--za-text-primary) 0 1px, transparent 1px 2px);
+}
+.za-color-picker-panel__pattern--strip-wide-v {
+  background-image: repeating-linear-gradient(90deg, var(--za-text-primary) 0 2px, transparent 2px 6px);
+}
+.za-color-picker-panel__pattern--strip-wide-h {
+  background-image: repeating-linear-gradient(0deg, var(--za-text-primary) 0 2px, transparent 2px 6px);
+}
+.za-color-picker-panel__pattern--strip-cross {
+  background-image:
+    repeating-linear-gradient(90deg, var(--za-text-primary) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(0deg, var(--za-text-primary) 0 1px, transparent 1px 5px);
+}
+.za-color-picker-panel__pattern--strip-hash {
+  background-image:
+    repeating-linear-gradient(45deg, var(--za-text-primary) 0 1px, transparent 1px 5px),
+    repeating-linear-gradient(-45deg, var(--za-text-primary) 0 1px, transparent 1px 5px);
+}
+.za-color-picker-panel__pattern--strip-thin-d {
+  background-image: repeating-linear-gradient(30deg, var(--za-text-primary) 0 1px, transparent 1px 5px);
+}
+.za-color-picker-panel__pattern--strip-thin-d2 {
+  background-image: repeating-linear-gradient(-30deg, var(--za-text-primary) 0 1px, transparent 1px 5px);
+}
+.za-color-picker-panel__pattern--strip-triple {
+  background-image: repeating-linear-gradient(90deg, var(--za-text-primary) 0 1px, transparent 1px 2px, var(--za-text-primary) 2px 3px, transparent 3px 7px);
+}
+
+.za-color-picker-panel__pattern--dot-sm,
+.za-color-picker-panel__pattern--dot-md,
+.za-color-picker-panel__pattern--dot-lg,
+.za-color-picker-panel__pattern--dot-dense,
+.za-color-picker-panel__pattern--dot-sparse,
+.za-color-picker-panel__pattern--dot-row,
+.za-color-picker-panel__pattern--dot-col,
+.za-color-picker-panel__pattern--dot-diag,
+.za-color-picker-panel__pattern--dot-ring {
+  background-image: radial-gradient(circle, var(--za-text-primary) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+.za-color-picker-panel__pattern--dot-md { background-size: 6px 6px; }
+.za-color-picker-panel__pattern--dot-lg {
+  background-image: radial-gradient(circle, var(--za-text-primary) 1.5px, transparent 1.8px);
+  background-size: 7px 7px;
+}
+.za-color-picker-panel__pattern--dot-dense { background-size: 3px 3px; }
+.za-color-picker-panel__pattern--dot-sparse { background-size: 8px 8px; }
+.za-color-picker-panel__pattern--dot-row { background-size: 5px 8px; }
+.za-color-picker-panel__pattern--dot-col { background-size: 8px 5px; }
+.za-color-picker-panel__pattern--dot-diag {
+  background-image: radial-gradient(circle at 0 0, var(--za-text-primary) 1px, transparent 1.2px);
+  background-size: 5px 5px;
+}
+.za-color-picker-panel__pattern--dot-ring {
+  background-image: radial-gradient(circle, transparent 1px, var(--za-text-primary) 1.2px, transparent 1.8px);
+  background-size: 6px 6px;
+}
+
+.za-color-picker-panel__pattern--grid-fine {
+  background-image:
+    linear-gradient(var(--za-text-primary) 1px, transparent 1px),
+    linear-gradient(90deg, var(--za-text-primary) 1px, transparent 1px);
+  background-size: 4px 4px;
+}
+.za-color-picker-panel__pattern--grid-med {
+  background-image:
+    linear-gradient(var(--za-text-primary) 1px, transparent 1px),
+    linear-gradient(90deg, var(--za-text-primary) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+.za-color-picker-panel__pattern--grid-coarse {
+  background-image:
+    linear-gradient(var(--za-text-primary) 1px, transparent 1px),
+    linear-gradient(90deg, var(--za-text-primary) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+.za-color-picker-panel__pattern--grid-brick {
+  background-image:
+    linear-gradient(var(--za-text-primary) 1px, transparent 1px),
+    linear-gradient(90deg, var(--za-text-primary) 1px, transparent 1px);
+  background-size: 8px 4px;
+}
+.za-color-picker-panel__pattern--grid-check {
+  background-image:
+    linear-gradient(45deg, var(--za-text-primary) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--za-text-primary) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--za-text-primary) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--za-text-primary) 75%);
+  background-size: 6px 6px;
+  background-position: 0 0, 0 3px, 3px -3px, -3px 0;
+}
+.za-color-picker-panel__pattern--grid-diamond {
+  background-image:
+    linear-gradient(45deg, transparent 45%, var(--za-text-primary) 45% 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--za-text-primary) 45% 55%, transparent 55%);
+  background-size: 6px 6px;
+}
+.za-color-picker-panel__pattern--grid-tri {
+  background-image: repeating-linear-gradient(60deg, var(--za-text-primary) 0 1px, transparent 1px 6px);
+}
+.za-color-picker-panel__pattern--grid-weave {
+  background-image:
+    repeating-linear-gradient(0deg, var(--za-text-primary) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(90deg, transparent 0 2px, var(--za-text-primary) 2px 3px, transparent 3px 6px);
+}
+.za-color-picker-panel__pattern--grid-mesh {
+  background-image:
+    repeating-linear-gradient(45deg, var(--za-text-primary) 0 1px, transparent 1px 4px),
+    repeating-linear-gradient(-45deg, var(--za-text-primary) 0 1px, transparent 1px 4px);
+}
+
+.za-color-picker-panel__pattern--shape-tri {
+  background-image: linear-gradient(135deg, var(--za-text-primary) 50%, transparent 50%);
+  background-size: 8px 8px;
+}
+.za-color-picker-panel__pattern--shape-diamond {
+  background-image: linear-gradient(45deg, transparent 40%, var(--za-text-primary) 40% 60%, transparent 60%);
+  background-size: 8px 8px;
+}
+.za-color-picker-panel__pattern--shape-hex {
+  background-image: radial-gradient(circle at 50% 0, var(--za-text-primary) 30%, transparent 32%);
+  background-size: 8px 8px;
+}
+.za-color-picker-panel__pattern--shape-circ {
+  background-image: radial-gradient(circle, transparent 35%, var(--za-text-primary) 37% 45%, transparent 47%);
+  background-size: 8px 8px;
+}
+.za-color-picker-panel__pattern--shape-sq {
+  background-image: linear-gradient(var(--za-text-primary), var(--za-text-primary));
+  background-size: 5px 5px;
+  background-repeat: space;
+  background-position: center;
+}
+.za-color-picker-panel__pattern--shape-wave {
+  background-image: repeating-radial-gradient(circle at 0 50%, transparent 0, transparent 2px, var(--za-text-primary) 2px 3px, transparent 3px 6px);
+}
+.za-color-picker-panel__pattern--shape-chevron {
+  background-image: repeating-linear-gradient(135deg, var(--za-text-primary) 0 1px, transparent 1px 4px);
+}
+.za-color-picker-panel__pattern--shape-plus {
+  background-image:
+    linear-gradient(var(--za-text-primary), var(--za-text-primary)),
+    linear-gradient(var(--za-text-primary), var(--za-text-primary));
+  background-size: 6px 1px, 1px 6px;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.za-color-picker-panel__pattern--shape-x {
+  background-image:
+    linear-gradient(45deg, transparent 45%, var(--za-text-primary) 45% 55%, transparent 55%),
+    linear-gradient(-45deg, transparent 45%, var(--za-text-primary) 45% 55%, transparent 55%);
+}
+.za-color-picker-panel__pattern--shape-star {
+  background-image: radial-gradient(circle, var(--za-text-primary) 1px, transparent 1.5px);
+  background-size: 8px 8px;
+}
+.za-color-picker-panel__pattern--shape-arc {
+  background-image: radial-gradient(circle at 50% 100%, transparent 55%, var(--za-text-primary) 57% 62%, transparent 64%);
+  background-size: 10px 10px;
+}
+.za-color-picker-panel__pattern--shape-leaf {
+  background-image: radial-gradient(ellipse at 30% 50%, var(--za-text-primary) 20%, transparent 22%);
+  background-size: 8px 8px;
+}
+.za-color-picker-panel__pattern--shape-zig {
+  background-image: repeating-linear-gradient(90deg, var(--za-text-primary) 0 1px, transparent 1px 3px, var(--za-text-primary) 3px 4px, transparent 4px 7px);
+}
+
+/* ── Showcase layout ──────────────────────────────────────── */
+
+.za-input-showcase__row--color-picker {
+  grid-template-columns: 72px repeat(2, minmax(80px, 1fr));
+}
+
+.za-input-showcase__row--color-picker-panel {
+  grid-template-columns: 120px repeat(3, minmax(220px, 1fr));
+  align-items: start;
+}
+
+.za-input-showcase__cell--color-picker-panel {
+  align-items: flex-start;
+  min-height: 400px;
+}

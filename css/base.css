@@ -1,0 +1,54 @@
+/* ============================================================
+   base.css — Reset + global element defaults
+   ============================================================ */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body { height: 100%; }
+
+body {
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-base);
+  color: var(--za-text-primary);
+  background: var(--za-bg-page);
+  line-height: var(--za-leading-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* App shell owns its scrolling — the page itself never scrolls */
+  overflow: hidden;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; background: none; border: none; cursor: pointer; }
+button:focus:not(:focus-visible) { outline: none; }
+img { display: block; }
+ul, ol { list-style: none; }
+
+:root {
+  /* A few sprite symbols paint through this var instead of a literal fill */
+  --search-Viz-icons: currentColor;
+}
+
+/* Sprite icons rendered by js/icons.js — tinted from the parent's color */
+.za-icon {
+  display: block;
+  flex-shrink: 0;
+  fill: currentColor;
+  transform-origin: center center;
+}
+
+/* Standalone SVG img icons (za-ds table/status, etc.) */
+.za-icon-img {
+  display: block;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+/* Symbols that carry their own palette must keep it */
+.za-icon--multicolor { fill: initial; }

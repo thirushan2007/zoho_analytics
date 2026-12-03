@@ -1,0 +1,67 @@
+/* ============================================================
+   progress.css — Read-only progress bar
+   ------------------------------------------------------------
+   Markup:
+
+     <span class="za-progress" role="meter" aria-valuenow="0.9" …>
+       <span class="za-progress__track">
+         <span class="za-progress__fill" style="width: 90%"></span>
+       </span>
+       <span class="za-progress__value">0.90</span>
+     </span>
+   ============================================================ */
+
+.za-progress {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--za-font-sans);
+  color: var(--za-text-primary);
+}
+
+.za-progress__track {
+  display: block;
+  flex: 1 1 auto;
+  min-width: var(--za-space-80);
+  height: var(--za-space-4);
+  border-radius: var(--za-radius-full);
+  background: var(--za-bg-subtle);
+  overflow: hidden;
+}
+
+.za-progress--fixed .za-progress__track {
+  flex: 0 0 160px;
+  width: 160px;
+  max-width: 40vw;
+}
+
+.za-progress__fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--za-text-primary);
+}
+
+.za-progress--brand .za-progress__fill {
+  background: var(--za-brand-primary);
+}
+
+.za-progress__value {
+  flex-shrink: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.za-progress--brand .za-progress__value {
+  color: var(--za-text-primary);
+}
+
+.za-progress--showcase {
+  width: 100%;
+  max-width: 420px;
+}

@@ -1,0 +1,118 @@
+/* ============================================================
+   radio.css — Radio Button (Figma component set 2608:6600)
+   ------------------------------------------------------------
+   Variants:
+     On/off  — On / Off    (selected / unselected)
+     Enable  — Yes / No    (Enabled / Disabled)
+
+   Built on a real <input type="radio"> — state, keyboard focus,
+   and mutual exclusivity within a name group all work without JS.
+   Markup:
+
+     <label class="za-radio">
+       <input type="radio" name="demo-group" class="za-radio__input" checked />
+       <span class="za-radio__circle"><span class="za-radio__dot"></span></span>
+       <span class="za-radio__label">Label text</span>
+     </label>
+
+   The label span is optional — omit it for an icon-only radio.
+   ============================================================ */
+
+.za-radio {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  cursor: pointer;
+}
+
+.za-radio:has(.za-radio__input:disabled) { cursor: not-allowed; }
+
+/* Visually hidden but focusable/checkable — the circle is the visible
+   control, styled off the input's checked/disabled state. */
+.za-radio__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Circle (12px, full radius) — On/off=Off · Enable=Yes (default) ── */
+.za-radio__circle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 1px solid var(--za-color-neutral-t40);   /* #A0ADBF */
+  border-radius: var(--za-radius-full);
+  background: transparent;
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.za-radio__input:hover ~ .za-radio__circle {
+  border-color: var(--za-brand-primary);
+}
+
+/* On/off=On · Enable=Yes */
+.za-radio__input:checked ~ .za-radio__circle {
+  background: var(--za-brand-primary);             /* #2C66DD */
+  border-color: var(--za-brand-primary);
+}
+
+/* On/off=Off · Enable=No — border swaps to the fainter neutral tint,
+   then the whole circle is faded to match Figma's opacity-50. */
+.za-radio__input:disabled:not(:checked) ~ .za-radio__circle {
+  border-color: var(--za-color-neutral-t70);        /* #C6CED9 */
+}
+
+/* On/off=On · Enable=No — Figma fades the same accent-color fill
+   rather than swapping to a distinct disabled tint. */
+.za-radio__input:disabled ~ .za-radio__circle {
+  opacity: 0.5;
+}
+
+.za-radio__input:focus-visible ~ .za-radio__circle {
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Dot (6px, centered) ──────────────────────────────────── */
+.za-radio__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-color-white);
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.za-radio__input:checked ~ .za-radio__circle .za-radio__dot {
+  opacity: 1;
+}
+
+/* ── Label ────────────────────────────────────────────────── */
+.za-radio__label {
+  overflow: hidden;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-radio:has(.za-radio__input:disabled) .za-radio__label {
+  color: var(--za-text-disabled);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE — narrower grid than the 6-variant input gallery
+   (reuses .za-input-showcase* layout from input.css)
+   ---------------------------------------------------------- */
+.za-input-showcase__row--radio {
+  grid-template-columns: 72px repeat(2, minmax(140px, 1fr));
+}

@@ -1,0 +1,146 @@
+/* AI Design Components showcase — layout only (tokens) */
+
+.adc-page {
+	display: flex;
+	flex-direction: column;
+	gap: var(--za-pad-l);
+	padding: var(--za-pad-l);
+	min-height: 100%;
+	box-sizing: border-box;
+}
+
+.adc-page__header {
+	display: flex;
+	flex-direction: column;
+	gap: var(--za-gap-m);
+	max-width: 48rem;
+}
+
+.adc-page__title {
+	margin: 0;
+	font-size: var(--za-text-xl);
+	font-weight: var(--za-weight-semibold);
+	color: var(--za-text-primary);
+	line-height: 1.3;
+}
+
+.adc-page__lede {
+	margin: 0;
+	font-size: var(--za-text-base);
+	color: var(--za-text-secondary);
+	line-height: 1.5;
+}
+
+.adc-page__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--za-pad-l);
+	flex: 1;
+}
+
+.adc-empty {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--za-gap-m);
+	padding: var(--za-pad-l);
+	border: 1px dashed var(--za-border);
+	border-radius: var(--za-radius-m);
+	background: var(--za-bg-canvas);
+	max-width: 40rem;
+}
+
+.adc-empty__title {
+	margin: 0;
+	font-size: var(--za-text-lg);
+	font-weight: var(--za-weight-semibold);
+	color: var(--za-text-primary);
+}
+
+.adc-empty__text {
+	margin: 0;
+	font-size: var(--za-text-base);
+	color: var(--za-text-secondary);
+	line-height: 1.5;
+}
+
+.adc-section {
+	display: flex;
+	flex-direction: column;
+	gap: var(--za-pad-m);
+	padding-block-end: var(--za-pad-l);
+	border-block-end: 1px solid var(--za-border);
+}
+
+.adc-section:last-child {
+	border-block-end: none;
+	padding-block-end: 0;
+}
+
+.adc-section__title {
+	margin: 0;
+	font-size: var(--za-text-lg);
+	font-weight: var(--za-weight-semibold);
+	color: var(--za-text-primary);
+}
+
+.adc-section__desc {
+	margin: 0;
+	font-size: var(--za-text-sm);
+	color: var(--za-text-secondary);
+	line-height: 1.5;
+}
+
+.adc-section__demo {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--za-pad-m);
+}
+.adc-theme-picker-demo {
+	display: flex;
+	flex-direction: column;
+	gap: var(--za-pad-m);
+	width: 100%;
+}
+
+.adc-theme-picker-demo__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: var(--za-pad-m);
+}
+
+.adc-theme-picker-demo__label {
+	flex: 0 0 4.5rem;
+	font-size: var(--za-text-sm);
+	color: var(--za-text-secondary);
+	line-height: var(--za-space-44);
+}
+
+.adc-progress-demo {
+	display: flex;
+	flex-direction: column;
+	gap: var(--za-pad-m);
+	width: 100%;
+	max-width: 28rem;
+}
+
+.adc-progress-demo__row {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--za-pad-m);
+}
+
+.adc-progress-demo__label {
+	flex: 0 0 6rem;
+	font-size: var(--za-text-sm);
+	color: var(--za-text-secondary);
+}
+
+.adc-calendar-demo {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--za-pad-m);
+}

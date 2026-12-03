@@ -1,0 +1,99 @@
+/* ============================================================
+   tag.css — Tag chip (Figma component set 5660:6936)
+   ------------------------------------------------------------
+   State:
+     enable | disabled | multiple
+
+   Swatch color — set --za-tag-swatch on the element (enable only).
+   Multiple has no swatch; label defaults to "+3".
+
+   Markup:
+
+     <span class="za-tag za-tag--enable">
+       <span class="za-tag__swatch" aria-hidden="true"></span>
+       <span class="za-tag__label">Tag Label</span>
+     </span>
+   ============================================================ */
+
+.za-tag {
+  --za-tag-swatch: var(--za-tag-swatch-default);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 5px 10px 5px var(--za-pad-xs);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  font-family: var(--za-font-sans);
+  color: var(--za-text-primary);
+  white-space: nowrap;
+}
+
+.za-tag--enable {
+  background: var(--za-bg-canvas);
+  color: var(--za-text-primary);
+}
+
+.za-tag--disabled {
+  --za-tag-swatch: var(--za-tag-swatch-disabled);
+
+  gap: 7px;
+  background: var(--za-bg-subtle);
+  color: var(--za-text-secondary);
+  opacity: 0.5;
+}
+
+.za-tag--multiple {
+  gap: 0;
+  background: var(--za-bg-canvas);
+  color: var(--za-text-primary);
+}
+
+/* Data Catalog table label — no swatch, compact outline pill (Keerthana / Component 212) */
+.za-tag--catalog {
+  gap: 0;
+  padding: 4px var(--za-pad-s);
+  border-color: var(--za-data-bucket-label-border);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-canvas);
+  color: var(--za-text-primary);
+}
+
+.za-tag--catalog .za-tag__swatch {
+  display: none;
+}
+
+.za-tag--catalog .za-tag__label {
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+}
+
+.za-tag__swatch {
+  flex-shrink: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  background: var(--za-tag-swatch);
+}
+
+.za-tag__label {
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-medium);
+  line-height: normal;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--tag {
+  grid-template-columns: 104px max-content;
+  align-items: center;
+}
+
+.za-input-showcase__cell--tag {
+  padding: 8px 0;
+}

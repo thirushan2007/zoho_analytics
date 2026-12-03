@@ -1,0 +1,216 @@
+/* Edit Design — Data table layout (Vendors proto) */
+
+.main-content:has(.ed-page) {
+  padding: 0;
+  overflow: hidden;
+  background: var(--za-bg-canvas);
+}
+
+.main-content:has(.ed-page) .page-shell {
+  height: 100%;
+  overflow: hidden;
+}
+
+.ed-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--za-bg-canvas);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-base);
+  color: var(--za-text-primary);
+}
+
+.ed-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--za-gap-l);
+  padding: var(--za-pad-l) var(--za-pad-l) var(--za-pad-m);
+  border-bottom: 1px solid var(--za-border);
+}
+
+.ed-header__title {
+  margin: 0;
+  font-size: var(--za-text-2xl);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-leading-tight);
+  color: var(--za-text-primary);
+}
+
+.ed-header__desc {
+  margin: var(--za-gap-xs) 0 0;
+  font-size: var(--za-text-base);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+.ed-header__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-32);
+  height: var(--za-space-32);
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-m);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.ed-header__close:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ed-header__close:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.ed-tabs-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  padding: 0 var(--za-pad-l);
+}
+
+.ed-tabs-row .za-tabs {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Primary tabs — 10px vertical space (top and bottom) */
+.ed-tabs-row .ed-main-tabs.za-tabs--primary .za-tabs__tab {
+  padding-block: calc(var(--za-space-8) + var(--za-space-2));
+}
+
+.ed-body {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--za-pad-m) var(--za-pad-l) var(--za-pad-l);
+}
+
+.ed-panel[hidden] {
+  display: none !important;
+}
+
+.ed-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  margin-bottom: var(--za-pad-s);
+}
+
+.ed-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+.ed-toolbar__hint {
+  margin: 0;
+  font-size: var(--za-text-sm);
+  color: var(--za-text-secondary);
+}
+
+.ed-grid-wrap {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-s);
+}
+
+.ed-grid {
+  width: max-content;
+  min-width: 100%;
+  border-collapse: collapse;
+  font-size: var(--za-text-base);
+}
+
+.ed-grid th,
+.ed-grid td {
+  padding: var(--za-pad-xs) var(--za-pad-s);
+  border-bottom: 1px solid var(--za-border);
+  border-right: 1px solid var(--za-border);
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.ed-grid th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--za-bg-subtle);
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-medium);
+  color: var(--za-text-secondary);
+  text-align: left;
+}
+
+.ed-grid tr:last-child td {
+  border-bottom: none;
+}
+
+.ed-grid tr.is-highlight td {
+  background: var(--za-brand-primary-a20);
+}
+
+.ed-grid .ed-td--index {
+  color: var(--za-text-secondary);
+  text-align: center;
+  width: var(--za-space-40);
+}
+
+.ed-grid .ed-td--name {
+  min-width: 140px;
+  font-weight: var(--za-weight-medium);
+}
+
+.ed-formula-head {
+  margin: 0 0 var(--za-pad-s);
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-bold);
+  color: var(--za-text-primary);
+}
+
+.ed-formula-desc {
+  margin: 0 0 var(--za-pad-m);
+  max-width: 56rem;
+  font-size: var(--za-text-base);
+  color: var(--za-text-secondary);
+  line-height: var(--za-leading-relaxed);
+}
+
+.ed-formula-subtabs {
+  margin-bottom: var(--za-pad-m);
+}
+
+.ed-lookups-empty {
+  padding: var(--za-pad-xl) 0;
+}
+
+.ed-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  padding: var(--za-pad-m) var(--za-pad-l);
+  border-top: 1px solid var(--za-border);
+  background: var(--za-bg-canvas);
+}
+
+.ed-field--compact .za-input-field {
+  min-width: 7rem;
+}
+
+.ed-toggle .za-toggle__label {
+  font-size: var(--za-text-sm);
+}

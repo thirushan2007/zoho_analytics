@@ -1,0 +1,43 @@
+---
+description: Design system paths — read yes, write no unless user explicitly approves DS edits
+alwaysApply: true
+---
+
+# Design system file restrictions
+
+Full policy: [docs/agent-restrictions.md](../../docs/agent-restrictions.md) · DS usage: [design-system-components.mdc](./design-system-components.mdc)
+
+## Path matrix
+
+| Path | Read | Write |
+|------|:----:|:-----:|
+| `css/za-design-system/**` | **Yes** | **No** |
+| `js/components/**` | **Yes** | **No** |
+| `pages/components.js` (DS showcase `#/components`) | **Yes** | **No** |
+| DS-linked entries in `index.html` (za-design-system stylesheets) | **Yes** | **No** |
+| `docs/design-system.md`, `docs/component-registry.md` | **Yes** | **No** |
+| `ai-design-components/js/**`, `ai-design-components/css/**` | **Yes** | **Yes** — after user approval (staging only) |
+| `pages/ai-design-components.js` | **Yes** | **Yes** — registry rows for staged components only |
+
+**Read anytime** — inspect helpers, tokens, and `#/components` before building UI.
+
+**Write official DS — never by default.** Page/task approval (“implement”, “go ahead”) does **not** include design-system files unless the user **explicitly** approves DS paths (e.g. “add to design system”, “update `button.css`”, “promote from ai-design-components”).
+
+## When a control is missing
+
+1. **Read** existing DS — reuse if possible.
+2. **Propose** — missing control + whether to **stage** (`ai-design-components/`) or **promote** to official DS.
+3. **Wait** for approval that names the write target (staging vs official DS).
+4. **Write** only approved paths:
+   - New agent-built controls → **`ai-design-components/`** first (skill `stage-ai-components`).
+   - Official `css/za-design-system/` + `js/components/` → only when user explicitly approves DS promotion (`add-ds-component` / `style-za-component`).
+
+## Never (without explicit DS approval)
+
+- Edit `css/za-design-system/*` to fix a page bug — fix layout in `css/pages/*` or use existing helpers.
+- Patch `js/components/*` from a feature page task.
+- Restyle DS from page CSS (`css/pages/*.css`).
+
+## Delete
+
+Same as global policy: **ask first** before deleting any DS file, helper, or showcase sample.

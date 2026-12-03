@@ -1,0 +1,42 @@
+/* ============================================================
+   scatter-chart.css — Scatter Plot (Figma 8530:39812)
+   ============================================================ */
+
+.za-scatter-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 685px;
+  max-width: 100%;
+  height: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--za-font-sans);
+}
+
+.za-scatter-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.za-scatter-chart__point {
+  fill: var(--za-scatter-chart-point-fill);
+  stroke: var(--za-scatter-chart-point-stroke);
+  stroke-width: var(--za-scatter-chart-point-stroke-width);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--scatter-chart {
+  grid-template-columns: 104px minmax(685px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--scatter-chart {
+  padding: 10px 0 14px;
+}

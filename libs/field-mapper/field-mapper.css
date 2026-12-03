@@ -1,0 +1,1482 @@
+/* ============================================================
+   libs/field-mapper/field-mapper.css
+   ============================================================
+   Ported from field-mapper-component/src/scss/main.scss
+   Changes:
+   - SCSS variables → hardcoded values (proto has no build step)
+   - Removed Lyte framework overrides (lyte-connect-item, lyteConnectionElement, etc.)
+   - Added SVG connection engine styles (.zdp_dm_svg_overlay, .zdp_dm_connection_path)
+   - Replaced lyte-connect-item with .zdp_dm_shape_wrapper
+   - All .zdp_dm_* class names identical to the live product
+   ============================================================ */
+
+/* =============================================================================
+   Canvas
+   ============================================================================= */
+
+.zdp_dm_canvas_wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--zf-bg-canvas, #f8fafc);
+  z-index: 1;
+}
+
+.zdp_dm_canvas_area {
+  position: relative;
+  flex: 1 1 0%;
+  min-width: 900px;
+  min-height: 0;
+  overflow: auto;
+  padding: 20px;
+  z-index: 1;
+}
+
+/* =============================================================================
+   SVG Connection Overlay (replaces Lyte Connect canvas)
+   ============================================================================= */
+
+.zdp_dm_svg_overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+}
+
+.zdp_dm_connection_path {
+  fill: none;
+  stroke: #9CA0A1;
+  stroke-width: 2;
+  pointer-events: stroke;
+  cursor: pointer;
+  transition: stroke 0.15s ease, stroke-width 0.15s ease;
+}
+
+.zdp_dm_connection_path:hover,
+.zdp_dm_connection_path--hover {
+  stroke: #1A99E4;
+  stroke-width: 2.5;
+}
+
+.zdp_dm_connection_path--highlight {
+  stroke: #1A99E4;
+  stroke-width: 2;
+}
+
+/* Lineage highlight — a mapped source column was clicked; its whole path
+   (endpoint rows, connection line, mid icon, anchor dots) lights up blue */
+.zdp_dm_connection_path--lineage {
+  stroke: #2C66DD;
+  stroke-width: 2.5;
+}
+
+.zdp_dm_connection_path--dashed {
+  stroke: #9CA0A1;
+  stroke-width: 2;
+  stroke-dasharray: 5;
+}
+
+.zdp_dm_connection_path--preview {
+  stroke: #1A99E4;
+  stroke-width: 2;
+  stroke-dasharray: 5;
+  opacity: 0.6;
+}
+
+/* Cursor-following line while a click-to-connect selection is pending.
+   pointer-events: none is critical — the path sits under the cursor and
+   must not block clicks on columns (base rule uses pointer-events: stroke). */
+.zdp_dm_connection_path.zdp_dm_cursor_preview {
+  stroke: #2C66DD;
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+  cursor: default;
+  animation: zdpDmCursorDash 0.5s linear infinite;
+}
+
+/* Cursor-following chip while a click-to-connect selection is pending — the
+   selected column's datatype + name rides the preview line's free end.
+   pointer-events: none is critical — the chip sits next to the cursor and
+   must not block clicks on columns. The chip is appended to <body> and
+   fixed-positioned (viewport coords set inline every frame by
+   _renderCursorPreview) so it renders above every canvas layer. */
+.zdp_dm_cursor_chip {
+  position: fixed;
+  z-index: 10000; /* above everything — node cards, svg overlay, popups */
+  display: inline-flex;
+  align-items: center;
+  gap: var(--zf-space-3, 6px);
+  padding: var(--zf-space-2, 4px) var(--zf-space-4, 8px);
+  background: var(--zf-bg-surface, #fff);
+  border: 1px solid var(--zf-brand-primary, #2C66DD);
+  border-radius: var(--zf-radius-md, 6px);
+  box-shadow: 0 4px 12px rgba(16,24,40,.12);
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: var(--zf-text-base, 13px);
+  color: var(--zf-text-primary, #1f2937);
+}
+.zdp_dm_cursor_chip_name { font-weight: var(--zf-weight-medium, 500); }
+
+@keyframes zdpDmCursorDash {
+  to { stroke-dashoffset: -10; }
+}
+
+/* =============================================================================
+   Shape Wrapper (replaces lyte-connect-item)
+   ============================================================================= */
+
+.zdp_dm_shape_wrapper {
+  position: absolute;
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  width: auto;
+  height: auto;
+  min-width: 380px;
+  background-color: transparent;
+}
+
+.zdp_dm_shape_wrapper--search {
+  pointer-events: auto;
+}
+
+.zdp_dm_shape_wrapper--search * {
+  pointer-events: auto;
+}
+
+/* =============================================================================
+   Search Panels
+   ============================================================================= */
+
+.zdp_dm_search_panel {
+  background: #FFFFFF;
+  padding: 16px 20px;
+  border-radius: 6px;
+  box-shadow: 0px 4px 24px 0px rgba(203, 203, 203, 0.25);
+  width: 380px;
+}
+
+.zdp_dm_panel_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.zdp_dm_panel_title {
+  font-family: 'Zoho Puvi', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 18px;
+  color: #000000;
+  margin: 0 0 16px 0;
+}
+
+.zdp_dm_add_models_btn {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 10px;
+  background: #FFFFFF;
+  border: 1px solid #D4D8DC;
+  border-radius: 4px;
+  font-family: 'Zoho Puvi', sans-serif;
+  font-size: 13px;
+  color: #000000;
+  cursor: pointer;
+}
+
+.zdp_dm_add_models_btn:hover {
+  background: #F7F7F7;
+}
+
+.zdp_dm_search_box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.zdp_dm_search_input {
+  width: 100%;
+  height: 36px;
+  padding: 0 12px 0 32px;
+  border: 1px solid #E4E7EC;
+  border-radius: 6px;
+  font-family: 'Zoho Puvi', sans-serif;
+  font-size: 13px;
+  line-height: 36px;
+  color: #000000;
+  background: #FFFFFF;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+  pointer-events: auto;
+  cursor: text;
+  box-sizing: border-box;
+}
+
+.zdp_dm_search_input::placeholder {
+  color: #8B8B8B;
+}
+
+.zdp_dm_search_input:focus {
+  border-color: #2C66DD;
+  box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05), 0px 0px 0px 3px rgba(44, 102, 221, 0.1);
+}
+
+.zdp_dm_search_icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #8B8B8B;
+  width: 14px;
+  height: 14px;
+}
+
+/* =============================================================================
+   Connection Styles (legacy class names for compatibility)
+   ============================================================================= */
+
+.normal_style .zdp_dm_connection_path {
+  stroke: #9CA0A1;
+  stroke-width: 2;
+}
+
+.highlight_style .zdp_dm_connection_path {
+  stroke: #1A99E4;
+  stroke-width: 2;
+}
+
+.dashed_style .zdp_dm_connection_path {
+  stroke: #9CA0A1;
+  stroke-width: 2;
+  stroke-dasharray: 5;
+}
+
+/* =============================================================================
+   Node Styles
+   ============================================================================= */
+
+.zdp_dm_node {
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0px 4px 44px rgba(159, 159, 159, 0.25), 0px 8px 14px rgba(202, 202, 202, 0.25);
+  width: 320px;
+  height: auto;
+  overflow: visible;
+  position: relative;
+  z-index: 10;
+  border: 1px solid #E4E7EC;
+}
+
+.zdp_dm_source_node {
+  border-color: #CBD8FF;
+}
+
+.zdp_dm_target_node {
+  border-color: #FFE3A6;
+}
+
+.zdp_dm_target_node .zdp_dm_node_header {
+  background: rgba(235, 182, 37, 0.15);
+  border-bottom: 1px solid rgba(235, 182, 37, 0.3);
+}
+
+/* Model placeholder */
+.zdp_dm_model_placeholder {
+  background: #FFFFFF;
+  border-radius: 12px;
+  box-shadow: 0px 4px 44px rgba(159, 159, 159, 0.25), 0px 8px 14px rgba(202, 202, 202, 0.25);
+  border: 1px solid #FFE3A6;
+  min-height: 500px;
+  width: 380px;
+  box-sizing: border-box;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #8B8B8B;
+  font-size: 14px;
+  line-height: 20px;
+  position: relative;
+}
+
+.zdp_dm_placeholder_content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+}
+
+.zdp_dm_placeholder_title {
+  margin: 0;
+  font-family: 'Zoho Puvi', sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+  color: #000000;
+}
+
+.zdp_dm_placeholder_text {
+  margin: 0;
+  font-family: 'Zoho Puvi', sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #8B8B8B;
+  max-width: 280px;
+}
+
+.zdp_dm_placeholder_btn {
+  margin-top: 8px;
+}
+
+/* =============================================================================
+   Node Header
+   ============================================================================= */
+
+.zdp_dm_node_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: rgba(44, 102, 221, 0.12);
+  border-bottom: 1px solid rgba(44, 102, 221, 0.2);
+  border-radius: 12px 12px 0 0;
+}
+
+.zdp_dm_node_header_content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zdp_dm_node_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  background: var(--zf-color-blue-100, rgba(44, 102, 221, 0.15));
+  color: var(--zf-color-blue-700, #2C66DD);
+  border-radius: 4px;
+}
+
+.zdp_dm_source_node .zdp_dm_node_icon {
+  background: var(--zf-color-blue-100, rgba(44, 102, 221, 0.15));
+  color: var(--zf-color-blue-700, #2C66DD);
+}
+
+.zdp_dm_target_node .zdp_dm_node_icon {
+  background: var(--zf-color-amber-100, rgba(221, 188, 98, 0.25));
+  color: var(--zf-color-amber-700, #92700C);
+}
+
+.zdp_dm_node_icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.zdp_dm_node_title_wrapper {
+  flex: 1;
+}
+
+.zdp_dm_node_title {
+  font-family: 'Zoho Puvi', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 16px;
+  color: #000000;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zdp_dm_node_actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background: rgba(221, 188, 98, 0.2);
+  border-radius: 4px;
+  height: 24px;
+  box-sizing: border-box;
+}
+
+.zdp_dm_action_icon {
+  cursor: pointer;
+  color: #414141;
+  display: flex;
+  align-items: center;
+  width: 16px;
+  height: 16px;
+}
+
+.zdp_dm_action_icon svg {
+  width: 12px;
+  height: 12px;
+}
+
+.zdp_dm_action_icon:hover {
+  opacity: 0.7;
+}
+
+/* =============================================================================
+   Node Header Actions (source nodes — filter, path, ⋮ menu)
+   ============================================================================= */
+
+.zdp_dm_node_header_actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+}
+
+.zdp_dm_header_action_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 4px;
+  color: var(--zf-color-gray-500, #667085);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.zdp_dm_header_action_btn svg {
+  width: 13px;
+  height: 13px;
+}
+.zdp_dm_header_action_btn:hover {
+  background: rgba(0,0,0,0.08);
+  color: var(--zf-color-gray-700, #344054);
+}
+
+/* Active indicator dot (filter has conditions) */
+.zdp_dm_header_action_btn--active {
+  position: relative;
+  color: var(--zf-color-blue-600, #2563EB);
+}
+.zdp_dm_header_action_btn--active::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--zf-color-blue-600, #2563EB);
+}
+
+/* ⋮ menu wrapper + dropdown */
+.zdp_dm_header_menu_wrapper {
+  position: relative;
+}
+
+.zdp_dm_header_dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  min-width: 180px;
+  background: var(--zf-color-white, #FFFFFF);
+  border: 1px solid var(--zf-color-gray-200, #E4E7EC);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  padding: 4px 0;
+  z-index: 1100;
+}
+
+.zdp_dm_dropdown_item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 12px;
+  background: transparent;
+  border: none;
+  font-family: 'Zoho Puvi', sans-serif;
+  font-size: 13px;
+  color: var(--zf-color-gray-700, #344054);
+  cursor: pointer;
+  transition: background 0.12s ease;
+  text-align: left;
+}
+.zdp_dm_dropdown_item:hover {
+  background: var(--zf-color-gray-50, #F9FAFB);
+}
+.zdp_dm_dropdown_item svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--zf-color-gray-400, #98A2B3);
+}
+.zdp_dm_dropdown_item--danger {
+  color: var(--zf-color-red-600, #D92D20);
+}
+.zdp_dm_dropdown_item--danger svg {
+  color: var(--zf-color-red-400, #F97066);
+}
+.zdp_dm_dropdown_item--danger:hover {
+  background: var(--zf-color-red-50, #FEF3F2);
+}
+
+/* =============================================================================
+   Action panels (Filter, Path, Merge, PII, Advanced)
+   NOTE: The field mapper no longer builds these panels. On a header-action
+   click it emits `onSubPanelOpen({ action, tableId, tableName, title })` and
+   the HOST (e.g. ffe-activation.js) creates + styles + manages the panel.
+   All former .zdp_dm_sub_panel_* styles were removed as dead code.
+   ============================================================================= */
+
+/* =============================================================================
+   Canvas Controls Bar
+   ============================================================================= */
+
+/* Floats ON the canvas — positioned by .zdp_dm_canvas_controls_float.
+   Per the reference design the buttons sit directly on the canvas (no
+   enclosing pill), same as the list view's .fm-lv-toolbar */
+.zdp_dm_canvas_controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: auto;
+  box-sizing: border-box;
+}
+
+/* Floats the controls bar over the top-center of the canvas area
+   (position: absolute comes from .zdp_dm_shape_wrapper) */
+.zdp_dm_canvas_controls_float {
+  top: -1px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  min-width: 0;
+}
+
+
+/* --- Figma-matched toolbar button styles --- */
+
+/* Icon-only buttons: undo / redo / filter / advanced — rounder corners per
+   the reference design */
+.zdp_dm_ctrl_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--zf-color-gray-200, #E4E7EC);
+  border-radius: 12px;
+  background: var(--zf-color-white, #fff);
+  color: var(--zf-color-gray-600, #475467);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+  padding: 0;
+}
+.zdp_dm_ctrl_icon svg { width: 16px; height: 16px; }
+.zdp_dm_ctrl_icon:hover:not(:disabled) { background: var(--zf-color-gray-50, #F9FAFB); border-color: var(--zf-color-gray-300, #D0D5DD); }
+.zdp_dm_ctrl_icon:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* "Remove mapping" text button */
+.zdp_dm_ctrl_text {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--zf-color-gray-200, #E4E7EC);
+  border-radius: 8px;
+  background: var(--zf-color-white, #fff);
+  color: var(--zf-color-gray-700, #344054);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Zoho Puvi', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.zdp_dm_ctrl_text:hover { background: var(--zf-color-gray-50, #F9FAFB); }
+
+/* "Auto map" — split button: violet icon segment + white label segment
+   (same treatment as the list view's .fm-lv-auto-map-btn) */
+.zdp_dm_ctrl_primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 40px;
+  padding: 0 12px 0 0;
+  border: 1px solid var(--zf-color-slate-200);
+  border-radius: 8px;
+  background: var(--zf-color-white, #fff);
+  color: var(--zf-color-slate-700);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Zoho Puvi', sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.zdp_dm_ctrl_primary:hover { background: var(--zf-color-slate-50); }
+.zdp_dm_ai_map_ic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  width: 38px;
+  flex-shrink: 0;
+  background: var(--zf-color-violet-700);
+  color: #fff;
+}
+.zdp_dm_ctrl_primary:hover .zdp_dm_ai_map_ic { background: var(--zf-color-violet-600); }
+
+/* Column filter dropdown (All / Mapped / Unmapped) — shared by the visual
+   canvas controls and the list view toolbar. The trigger is an icon-only
+   funnel button (base look from .zdp_dm_ctrl_icon); it carries is-active
+   while a non-All filter is applied */
+.zdp_dm_filter_drop { position: relative; display: inline-flex; }
+.zdp_dm_filter_drop_btn.is-active { background: var(--zf-color-blue-50); border-color: var(--zf-color-blue-500); color: var(--zf-color-blue-500); }
+.zdp_dm_filter_drop.is-open .zdp_dm_filter_drop_btn { background: var(--zf-color-slate-50); border-color: var(--zf-color-slate-300); }
+.zdp_dm_filter_drop_menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 120;
+  min-width: 140px;
+  background: var(--zf-color-white);
+  border: 1px solid var(--zf-color-slate-200);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(16,24,40,.12);
+  padding: 4px;
+}
+.zdp_dm_filter_drop_opt {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 7px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--zf-color-slate-700);
+  font-size: 13px;
+  font-family: 'Zoho Puvi', sans-serif;
+  cursor: pointer;
+  text-align: left;
+}
+.zdp_dm_filter_drop_opt:hover { background: var(--zf-color-slate-50); }
+.zdp_dm_filter_drop_opt.is-selected { background: var(--zf-color-blue-50); color: var(--zf-color-blue-700); font-weight: 500; }
+
+/* Row hidden by the column filter (class-based so it composes with the
+   search filter, which owns row.style.display) */
+.zdp_dm_column_row.zdp_dm_col_filter_hide { display: none; }
+
+.zdp_dm_controls_group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.zdp_dm_control_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 4px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  color: var(--zf-color-gray-500, #667085);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.zdp_dm_control_btn svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+
+.zdp_dm_control_btn:hover:not(:disabled) {
+  background: var(--zf-color-gray-50, #F9FAFB);
+  color: var(--zf-color-gray-700, #344054);
+  border-color: var(--zf-color-gray-200, #E4E7EC);
+}
+
+.zdp_dm_control_btn:active:not(:disabled) {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.zdp_dm_control_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.3;
+  color: #000;
+}
+
+.zdp_dm_control_btn:focus {
+  outline: none;
+}
+
+/* Text variant (Reset) */
+.zdp_dm_control_btn--text {
+  padding: 0 8px;
+  color: var(--zf-color-gray-500, #667085);
+}
+.zdp_dm_control_btn--text:hover:not(:disabled) {
+  color: var(--zf-color-red-600, #D92D20);
+  background: var(--zf-color-red-50, #FEF3F2);
+  border-color: var(--zf-color-red-200, #FECDCA);
+}
+
+/* Primary variant (AI Map) */
+.zdp_dm_control_btn--primary {
+  padding: 0 10px;
+  background: var(--zf-color-blue-50, #EFF8FF);
+  color: var(--zf-color-blue-600, #1570EF);
+  border-color: var(--zf-color-blue-200, #B2DDFF);
+}
+.zdp_dm_control_btn--primary:hover:not(:disabled) {
+  background: var(--zf-color-blue-100, #D1E9FF);
+  color: var(--zf-color-blue-700, #175CD3);
+  border-color: var(--zf-color-blue-300, #84CAFF);
+}
+
+/* =============================================================================
+   Global Search Container
+   ============================================================================= */
+
+.zdp_dm_global_search_section {
+  width: 320px;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.zdp_dm_search_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  height: 32px;
+}
+
+.zdp_dm_search_title {
+  font-family: 'Zoho Puvi', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  color: #000000;
+  margin: 0;
+  text-align: left;
+}
+
+/* Header actions wrapper — holds "+" and "Advanced" buttons side by side */
+.zdp_dm_search_header_actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+}
+
+/* "+" add-model button — uses DS .btn-secondary-accent (green accent).
+   The component-specific class is kept for selector scoping only;
+   all visual styles come from the DS button class. */
+.zdp_dm_add_model_btn {
+  /* No component-level overrides — styled entirely via
+     .btn-secondary-accent.btn-secondary-accent--icon-only.btn-secondary-accent--sm
+     applied in the HTML class list. */
+}
+
+/* "Advanced" button with sliders icon (next to source label) */
+.zdp_dm_advanced_btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  background: transparent;
+  border: 1px solid var(--zf-color-gray-200, #E4E7EC);
+  border-radius: 6px;
+  font-family: 'Zoho Puvi', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--zf-color-gray-500, #667085);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  height: 26px;
+  box-sizing: border-box;
+  flex-shrink: 0;
+}
+.zdp_dm_advanced_btn:hover {
+  background: var(--zf-color-gray-50, #F9FAFB);
+  color: var(--zf-color-gray-700, #344054);
+  border-color: var(--zf-color-gray-300, #D0D5DD);
+}
+.zdp_dm_advanced_btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.zdp_dm_search_input_wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* =============================================================================
+   Sections
+   ============================================================================= */
+
+.zdp_dm_section {
+  padding: 10px 16px;
+}
+
+.zdp_dm_mapped_section {
+  border-bottom: 1px solid #E9E9E9;
+}
+
+.zdp_dm_unmapped_section {
+  padding-bottom: 20px;
+}
+
+.zdp_dm_section_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.zdp_dm_section_header_expanded {
+  padding: 0 0 10px 2px;
+}
+
+.zdp_dm_section_title_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+}
+
+.zdp_dm_section_title {
+  font-family: 'Zoho Puvi', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 18px;
+  color: #000000;
+  margin: 0;
+}
+
+.zdp_dm_collapse_text {
+  font-family: 'Zoho Puvi', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  color: #1D90F5;
+  margin: 0;
+  cursor: pointer;
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.zdp_dm_collapse_text:hover {
+  text-decoration: underline;
+}
+
+.zdp_dm_collapse_wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+/* =============================================================================
+   Column Rows
+   ============================================================================= */
+
+.zdp_dm_columns_list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.zdp_dm_columns_list[style*="display: none"] {
+  display: none !important;
+}
+
+.zdp_dm_column_row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 1px 10px 1px 4px;
+  background: #F7F7F7;
+  border: 1px solid #DDDDDD;
+  border-radius: 4px;
+  height: 28px;
+  cursor: pointer;
+  position: relative;
+  box-sizing: content-box;
+  transition: background 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
+}
+
+.zdp_dm_column_row:hover {
+  background: #EEEEEE;
+}
+
+/* Selected state for click-to-connect */
+.zdp_dm_column_row.zdp_dm_column_selected {
+  background: rgba(44, 102, 221, 0.12);
+  border-color: #2C66DD;
+  box-shadow: 0px 0px 0px 2px rgba(44, 102, 221, 0.1);
+}
+
+/* Just-mapped flash — green highlight on freshly connected rows, removed
+   by JS after a few seconds (fades out via the base-row transition) */
+.zdp_dm_column_row.zdp_dm_just_mapped {
+  background: rgba(34, 197, 94, 0.16);
+  border-color: #16A34A;
+  box-shadow: 0px 0px 0px 2px rgba(34, 197, 94, 0.12);
+}
+
+/* Incompatible columns — dimmed + blocked while a click-to-connect
+   selection is pending on the opposite side (tooltip via title attr) */
+.zdp_dm_column_row.zdp_dm_column_incompatible {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.zdp_dm_column_row.zdp_dm_column_incompatible:hover {
+  background: transparent;
+}
+
+/* New column row */
+.zdp_dm_column_row[data-column-is-new="true"] {
+  border: 2px dashed #6fbcff;
+  border-radius: 4px;
+  background-color: #f9fcff;
+}
+
+.zdp_dm_column_row[data-column-is-new="true"] .zdp_dm_column_name {
+  color: #1879cc;
+}
+
+/* Highlight state for new column row when connecting */
+.zdp_dm_column_row.zdp_dm_new_column_highlight {
+  border: 2px dashed #0e62ad;
+  border-radius: 4px;
+  background-color: #e3edf6;
+}
+
+.zdp_dm_column_content {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.zdp_dm_datatype_box {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+  background: #eaeaea;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.zdp_dm_datatype_box svg {
+  width: 14px;
+  height: 14px;
+  /* Do NOT set fill here — the datatype SVGs use stroke="currentColor"
+     (matching images/icons/datatypes/*.svg). Setting fill would turn the
+     line-art icons into solid blobs. */
+}
+
+/* Only the table icon (used in group headers) uses fill+fill-opacity;
+   the rest are stroke-only. Let the inline SVG attributes govern. */
+
+/* Datatype color classes — aligned with segmentation column-accordion
+   (seg-cfg-colacc-opt-type--*) design-system palette. SVGs are stroke-based
+   (currentColor on stroke), so we set `color` to tint the icon glyphs. */
+.zdp_dm_datatype_number,
+.zdp_dm_datatype_currency,
+.zdp_dm_datatype_temperature,
+.zdp_dm_datatype_length      { color: var(--zf-color-blue-700, #1d4ed8);   background: var(--zf-color-blue-50, #eff6ff); }
+
+.zdp_dm_datatype_text,
+.zdp_dm_datatype_email,
+.zdp_dm_datatype_url,
+.zdp_dm_datatype_list,
+.zdp_dm_datatype_map         { color: var(--zf-color-violet-700, #7c3aed); background: var(--zf-color-violet-50, #f5f3ff); }
+
+.zdp_dm_datatype_date,
+.zdp_dm_datatype_datetime,
+.zdp_dm_datatype_time,
+.zdp_dm_datatype_duration    { color: var(--zf-color-amber-700, #b45309);  background: var(--zf-color-amber-50, #fffbeb); }
+
+.zdp_dm_datatype_boolean     { color: var(--zf-color-teal-700, #0f766e);   background: var(--zf-color-teal-50, #f0fdfa); }
+
+/* New column icon */
+.zdp_dm_new_column_icon {
+  background-color: #e3edf6;
+  color: #0e62ad;
+}
+
+.zdp_dm_column_name {
+  font-family: 'Zoho Puvi', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #000000;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* =============================================================================
+   Tags
+   ============================================================================= */
+
+.zdp_dm_tag {
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-family: 'Zoho Puvi', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 13px;
+}
+
+.zdp_dm_tag_pk {
+  background: rgba(57, 52, 222, 0.15);
+  border: 1px solid rgba(57, 52, 222, 0.2);
+  color: #2D2D2D;
+}
+
+/* =============================================================================
+   Drag & Connection Points
+   ============================================================================= */
+
+.zdp_dm_drag_indicator {
+  width: 10px;
+  height: 10px;
+  background: #9CA0A1;
+  border-radius: 50%;
+  flex-shrink: 0;
+  position: absolute;
+  right: -5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+.zdp_dm_target_node .zdp_dm_drag_indicator{
+    left: -5px;
+}
+.zdp_dm_drag_indicator:hover {
+  background: #2C66DD;
+  box-shadow: 0 0 0 3px rgba(44, 102, 221, 0.2);
+  transform: scale(1.2);
+}
+
+/* Anchor dots of a selected / lineage-highlighted row turn blue */
+.zdp_dm_column_row.zdp_dm_column_selected .zdp_dm_drag_indicator {
+  background: #2C66DD;
+}
+
+.zdp_dm_section_anchor {
+  width: 10px;
+  height: 10px;
+  background: #9CA0A1;
+  border-radius: 50%;
+  flex-shrink: 0;
+  cursor: crosshair;
+  display: inline-flex;
+  position: relative;
+  vertical-align: middle;
+  z-index: 10;
+  align-self: center;
+}
+
+/* =============================================================================
+   Intermediate Icon
+   ============================================================================= */
+
+.zdp_dm_intermediate_icon {
+  width: 20px;
+  height: 20px;
+  background: #475467;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  z-index: 100;
+  pointer-events: auto;
+  margin-left: -10px;
+  margin-top: -10px;
+  visibility: visible;
+  transition: width 0.2s ease, border-radius 0.2s ease, min-width 0.2s ease, padding 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+}
+
+.zdp_dm_intermediate_icon:hover {
+  transform: scale(1.15);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.zdp_dm_intermediate_icon--lineage {
+  background: #2C66DD;
+}
+
+.zdp_dm_intermediate_icon_chevron {
+  width: 10px;
+  height: 12px;
+  flex-shrink: 0;
+}
+
+.zdp_dm_intermediate_icon.zdp_dm_show_toolbox {
+  width: auto;
+  min-width: 56px;
+  height: 24px;
+  border-radius: 12px;
+  padding: 0 6px;
+  background: #FFFFFF;
+  border: 2px solid #3B82F6;
+}
+
+.zdp_dm_intermediate_icon_wrapper {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.zdp_dm_icon_wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.zdp_dm_intermediate_icon.zdp_dm_show_toolbox .zdp_dm_icon_wrapper {
+  display: none;
+}
+
+.zdp_dm_toolbox_wrapper {
+  display: none;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  flex-direction: row;
+}
+
+.zdp_dm_intermediate_icon.zdp_dm_show_toolbox .zdp_dm_toolbox_wrapper {
+  display: flex;
+}
+
+.zdp_dm_toolbox_icon {
+  width: 18px;
+  height: 18px;
+  min-width: 18px;
+  min-height: 18px;
+  background: transparent;
+  border: none;
+  border-radius: 50%;
+  box-shadow: none;
+  flex-shrink: 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.zdp_dm_toolbox_icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.zdp_dm_toolbox_icon:hover {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.zdp_dm_toolbox_delete_icon:hover {
+  background: rgba(239, 68, 68, 0.1);
+}
+
+/* =============================================================================
+   New Column Popup
+   ============================================================================= */
+
+.zdp_dm_new_column_popup {
+  position: fixed;
+  background: #FFFFFF;
+  border-radius: 8px;
+  padding: 20px;
+  width: 320px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  z-index: 1001;
+  border: 1px solid #E5E7EB;
+}
+
+.zdp_dm_popup_header {
+  margin-bottom: 16px;
+}
+
+.zdp_dm_popup_title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.zdp_dm_popup_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.zdp_dm_popup_form_group {
+  display: flex;
+  flex-direction: column;
+}
+
+.zdp_dm_popup_label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.zdp_dm_popup_input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.zdp_dm_popup_select {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #D1D5DB;
+  border-radius: 4px;
+  font-size: 14px;
+  box-sizing: border-box;
+  background: #FFFFFF;
+}
+
+.zdp_dm_popup_button_group {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.zdp_dm_popup_button {
+  padding: 8px 16px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.zdp_dm_popup_button_cancel {
+  border: 1px solid #D1D5DB;
+  background: #FFFFFF;
+}
+
+.zdp_dm_popup_button_create {
+  border: none;
+  background: #0e62ad;
+  color: #FFFFFF;
+  font-weight: 500;
+}
+
+.zdp_dm_popup_arrow {
+  position: absolute;
+  right: -8px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 8px solid transparent;
+  border-bottom: 8px solid transparent;
+  border-left: 8px solid #FFFFFF;
+}
+
+/* =============================================================================
+   Error Popup (datatype mismatch)
+   ============================================================================= */
+
+.zdp_dm_popup_backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  backdrop-filter: blur(2px);
+}
+
+.zdp_dm_error_popup {
+  border: 2px solid #EF4444;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001;
+}
+
+.zdp_dm_error_popup .zdp_dm_popup_title {
+  color: #DC2626;
+}
+
+.zdp_dm_error_popup .zdp_dm_popup_arrow {
+  display: none;
+}
+
+.zdp_dm_popup_error_message {
+  font-size: 14px;
+  color: #374151;
+  line-height: 20px;
+  margin-bottom: 12px;
+}
+
+.zdp_dm_popup_error_details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+  background: #FEF2F2;
+  border-radius: 4px;
+  border: 1px solid #FEE2E2;
+}
+
+.zdp_dm_popup_error_column_info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.zdp_dm_popup_error_value {
+  font-size: 13px;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* =============================================================================
+   Info Popup (hover tooltip on intermediate icon)
+   ============================================================================= */
+
+.zdp_dm_info_popup,
+.zdp_dm_info_hover_popup,
+.zdp_dm_custom_hover_popup {
+  pointer-events: auto;
+  background: #212b36;
+  border-radius: 3px;
+  box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.15), 0px 2px 4px rgba(0, 0, 0, 0.1);
+  border: none;
+  opacity: 1;
+  padding: 10px 16px;
+}
+
+.zdp_dm_info_popup_content {
+  display: flex;
+  flex-direction: column;
+  background: #212b36;
+  color: #FFFFFF;
+  font-size: 10px;
+  line-height: normal;
+}
+
+.zdp_dm_info_popup_arrow {
+  font-size: 13px;
+  color: #FFFFFF;
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0 4px;
+}
+
+.zdp_dm_info_popup_details {
+  display: flex;
+  flex-direction: row;
+  gap: 12px;
+  background: #212b36;
+  align-items: center;
+}
+
+.zdp_dm_info_popup_column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.zdp_dm_info_popup_row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 10px;
+  line-height: normal;
+}
+
+.zdp_dm_info_popup_label {
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+  font-size: 10px;
+}
+
+.zdp_dm_info_popup_value {
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 13px;
+  word-break: break-word;
+}
+
+.zdp_dm_arrow_icon {
+  width: 10px;
+  height: 10px;
+  margin-left: 2px;
+  color: #FFFFFF;
+}
+
+/* Intermediate icon internal SVG — ensure white arrow is visible on dark bg */
+.zdp_dm_intermediate_icon .zdp_dm_icon_wrapper svg {
+  color: #FFFFFF;
+  fill: none;
+  stroke: #FFFFFF;
+}

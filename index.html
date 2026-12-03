@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-za-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zoho Analytics</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <!-- Apply saved appearance before CSS paint to avoid theme flash -->
+  <script>
+    (function () {
+      try {
+        var a = localStorage.getItem('za-appearance') || 'dark';
+        var theme = a === 'auto'
+          ? (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'light')
+          : a;
+        if (theme !== 'dark' && theme !== 'light' && theme !== 'night') theme = 'dark';
+        document.documentElement.setAttribute('data-za-theme', theme);
+        document.documentElement.style.colorScheme = theme === 'night' ? 'dark' : 'light';
+      } catch (e) { /* ignore */ }
+    })();
+  </script>
+
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet" />
+  <!-- Product Home list uses Lato (inspector) -->
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- CSS (order matters: fonts → tokens → themes → base → components) -->
+  <link rel="stylesheet" href="css/za-design-system/font.css" />
+  <link rel="stylesheet" href="css/za-design-system/colors.css" />
+  <link rel="stylesheet" href="css/za-design-system/themes.css" />
+  <link rel="stylesheet" href="css/za-design-system/spacing.css" />
+  <link rel="stylesheet" href="css/za-design-system/typography.css" />
+  <link rel="stylesheet" href="css/za-design-system/input.css" />
+  <link rel="stylesheet" href="css/za-design-system/toggle.css" />
+  <link rel="stylesheet" href="css/za-design-system/checkbox.css" />
+  <link rel="stylesheet" href="css/za-design-system/radio.css" />
+  <link rel="stylesheet" href="css/za-design-system/button.css" />
+  <link rel="stylesheet" href="css/za-design-system/slider.css" />
+  <link rel="stylesheet" href="css/za-design-system/note.css" />
+  <link rel="stylesheet" href="css/za-design-system/link.css" />
+  <link rel="stylesheet" href="css/za-design-system/color-picker.css" />
+  <link rel="stylesheet" href="css/za-design-system/segmented-control.css" />
+  <link rel="stylesheet" href="css/za-design-system/theme-picker.css" />
+  <link rel="stylesheet" href="css/za-design-system/notification.css" />
+  <link rel="stylesheet" href="css/za-design-system/tooltip.css" />
+  <link rel="stylesheet" href="css/za-design-system/alert.css" />
+  <link rel="stylesheet" href="css/za-design-system/right-pane.css" />
+  <link rel="stylesheet" href="css/za-design-system/side-pane.css" />
+  <link rel="stylesheet" href="css/za-design-system/filter-pane.css" />
+  <link rel="stylesheet" href="css/za-design-system/dialog.css" />
+  <link rel="stylesheet" href="css/za-design-system/feedback.css" />
+  <link rel="stylesheet" href="css/za-design-system/tabs.css" />
+  <link rel="stylesheet" href="css/za-design-system/card.css" />
+  <link rel="stylesheet" href="css/za-design-system/wizard.css" />
+  <link rel="stylesheet" href="css/za-design-system/widget.css" />
+  <link rel="stylesheet" href="css/za-design-system/pie-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/line-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/combo-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/scatter-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/treemap-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/bubble-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/sankey-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/sunburst-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/funnel-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/area-chart.css" />
+  <link rel="stylesheet" href="css/za-design-system/status.css" />
+  <link rel="stylesheet" href="css/za-design-system/tag.css" />
+  <link rel="stylesheet" href="css/za-design-system/token-field.css" />
+  <link rel="stylesheet" href="css/za-design-system/table.css" />
+  <link rel="stylesheet" href="css/za-design-system/list-view.css" />
+  <link rel="stylesheet" href="css/za-design-system/popup-menu.css" />
+  <link rel="stylesheet" href="css/za-design-system/profile-menu.css" />
+  <link rel="stylesheet" href="css/za-design-system/ribbon.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/za-design-system/a11y.css" />
+  <link rel="stylesheet" href="css/topbar.css" />
+  <link rel="stylesheet" href="css/sidebar.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="ai-design-components/css/choose-organization.css" />
+  <!-- tabular-view -->
+  <link rel="stylesheet" href="css/tabular-view/tabular-view.css" />
+  <!-- summary-view -->
+  <link rel="stylesheet" href="css/summary-view/summary-view.css" />
+  <!-- query-table-view -->
+  <link rel="stylesheet" href="css/query-table-view/query-table-view.css" />
+  <!-- ontology -->
+  <link rel="stylesheet" href="css/ontology/ontology.css" />
+  <link rel="stylesheet" href="css/ontology/model-editor.css" />
+  <!-- field mapping (zdf field-mapper lib + host page) -->
+  <link rel="stylesheet" href="libs/field-mapper/field-mapper.css" />
+  <link rel="stylesheet" href="css/ontology/field-mapping.css" />
+  <link rel="stylesheet" href="css/pages/home.css" />
+  <link rel="stylesheet" href="css/pages/manage-organizations.css" />
+  <link rel="stylesheet" href="css/pages/explorer.css" />
+  <link rel="stylesheet" href="css/pages/explorer-share-view-pane.css" />
+  <link rel="stylesheet" href="css/pages/explorer-contacts-list.css" />
+  <link rel="stylesheet" href="css/pages/explorer-shared-details-pane.css" />
+  <link rel="stylesheet" href="css/pages/explorer-more-info-pane.css" />
+  <link rel="stylesheet" href="css/pages/explorer-dependency-details-pane.css" />
+  <link rel="stylesheet" href="css/pages/explorer-manage-share-details-pane.css" />
+  <link rel="stylesheet" href="css/pages/explorer-public-views-pane.css" />
+  <link rel="stylesheet" href="css/pages/dashboard.css" />
+  <!-- analytics bursting -->
+  <link rel="stylesheet" href="css/analytics-bursting/side-pane.css" />
+  <link rel="stylesheet" href="css/analytics-bursting/manage.css" />
+  <link rel="stylesheet" href="css/pages/reports.css" />
+  <link rel="stylesheet" href="css/pages/zia.css" />
+  <link rel="stylesheet" href="css/pages/import.css" />
+  <!-- data -->
+  <link rel="stylesheet" href="css/pages/data.css" />
+  <link rel="stylesheet" href="css/data/edit-design.css" />
+  <link rel="stylesheet" href="css/data/model-diagram.css" />
+  <link rel="stylesheet" href="css/pages/pivot-view.css" />
+  <link rel="stylesheet" href="css/pages/data-sources.css" />
+  <link rel="stylesheet" href="css/pages/code-studio.css" />
+  <link rel="stylesheet" href="css/pages/auto-ml.css" />
+  <link rel="stylesheet" href="css/pages/model-registry.css" />
+  <link rel="stylesheet" href="css/pages/org-settings.css" />
+  <link rel="stylesheet" href="css/pages/ai-design-components.css" />
+  <!-- AI Design Components (staged controls) -->
+  <link rel="stylesheet" href="ai-design-components/css/progress.css" />
+  <link rel="stylesheet" href="ai-design-components/css/upload-dropzone.css" />
+  <link rel="stylesheet" href="ai-design-components/css/segmented-control.css" />
+  <link rel="stylesheet" href="ai-design-components/css/type-card.css" />
+  <link rel="stylesheet" href="ai-design-components/css/calendar.css" />
+</head>
+<body>
+
+  <a class="za-skip-link" href="#mainContent">Skip to main content</a>
+
+  <!-- Shell mounts — markup comes from js/components/* -->
+  <div id="app-topbar"></div>
+
+  <div class="app-layout" id="appLayout">
+    <div id="app-sidebar" class="app-sidebar-host"></div>
+
+    <main class="main-content" id="mainContent" tabindex="-1">
+      <div class="page-shell" id="pageShell">
+        <!-- Page content injected here by router -->
+      </div>
+    </main>
+  </div>
+
+  <!-- zdf field-mapper lib (IIFE globals; shim must load first) -->
+  <script src="libs/field-mapper/zf-icons-shim.js"></script>
+  <script src="libs/field-mapper/enums.js"></script>
+  <script src="libs/field-mapper/version-history.js"></script>
+  <script src="libs/field-mapper/utils.js"></script>
+  <script src="libs/field-mapper/lyte-connect-helper.js"></script>
+  <script src="libs/field-mapper/main.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

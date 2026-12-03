@@ -1,0 +1,127 @@
+/* ============================================================
+   checkbox.css — Check box (Figma component set 2608:6618)
+   ------------------------------------------------------------
+   Variants:
+     Check   — No / Yes   (unticked / ticked)
+     Enable  — No / Yes   (Disabled / Enabled)
+
+   Built on a real <input type="checkbox"> — state, keyboard focus,
+   and forms all work without JS. Markup:
+
+     <label class="za-checkbox">
+       <input type="checkbox" class="za-checkbox__input" checked />
+       <span class="za-checkbox__box">
+         <svg class="za-checkbox__check" viewBox="0 0 8 8" aria-hidden="true">
+           <path d="M1 4L3 6L7 2" stroke="currentColor" stroke-width="1.4"
+                 stroke-linecap="round" stroke-linejoin="round" fill="none" />
+         </svg>
+       </span>
+       <span class="za-checkbox__label">Label text</span>
+     </label>
+
+   The label span is optional — omit it for an icon-only checkbox.
+   ============================================================ */
+
+.za-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  cursor: pointer;
+}
+
+.za-checkbox:has(.za-checkbox__input:disabled) { cursor: not-allowed; }
+
+/* Visually hidden but focusable/checkable — the box is the visible
+   control, styled off the input's checked/disabled state. */
+.za-checkbox__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Box (12×12, Figma padding 3px → 6px glyph) ──────────────
+   Check=No · Enable=Yes — default */
+.za-checkbox__box {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  border: 1px solid var(--za-color-neutral-t40);   /* #A0ADBF */
+  border-radius: var(--za-radius-xs);
+  background: transparent;
+  color: var(--za-color-white);
+  transition: background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.za-checkbox__input:hover ~ .za-checkbox__box {
+  border-color: var(--za-brand-primary);
+}
+
+/* Check=Yes · Enable=Yes */
+.za-checkbox__input:checked ~ .za-checkbox__box {
+  background: var(--za-brand-primary);             /* #2C66DD */
+  border-color: var(--za-brand-primary);
+}
+
+/* Check=No · Enable=No — border swaps to the fainter neutral tint,
+   then the whole box is faded to match Figma's opacity-50. */
+.za-checkbox__input:disabled:not(:checked) ~ .za-checkbox__box {
+  border-color: var(--za-color-neutral-t70);        /* #C6CED9 */
+}
+
+/* Check=Yes · Enable=No */
+.za-checkbox__input:checked:disabled ~ .za-checkbox__box {
+  background: var(--za-color-blue-t50);             /* #80A3EB */
+  border-color: var(--za-color-blue-t50);
+}
+
+.za-checkbox__input:disabled ~ .za-checkbox__box {
+  opacity: 0.5;
+}
+
+.za-checkbox__input:focus-visible ~ .za-checkbox__box {
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Check glyph ──────────────────────────────────────────── */
+.za-checkbox__check {
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+}
+
+.za-checkbox__input:checked ~ .za-checkbox__box .za-checkbox__check {
+  opacity: 1;
+}
+
+/* ── Label ────────────────────────────────────────────────── */
+.za-checkbox__label {
+  overflow: hidden;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-checkbox:has(.za-checkbox__input:disabled) .za-checkbox__label {
+  color: var(--za-text-disabled);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE — narrower grid than the 6-variant input gallery
+   (reuses .za-input-showcase* layout from input.css)
+   ---------------------------------------------------------- */
+.za-input-showcase__row--checkbox {
+  grid-template-columns: 72px repeat(2, minmax(140px, 1fr));
+}

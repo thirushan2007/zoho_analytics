@@ -1,0 +1,133 @@
+/* ============================================================
+   tabs.css — Horizontal tabs (Figma component set 2621:5369)
+   ------------------------------------------------------------
+   Tier:
+     Primary   — level-1, 16px  (.za-tabs--primary)
+     Secondary — level-2, 14px  (.za-tabs--secondary)
+
+   Options:
+     Bottom line — add .za-tabs--line
+     Tab count   — render as many .za-tabs__tab as needed (2–8+)
+
+   Markup:
+
+     <div class="za-tabs za-tabs--primary za-tabs--line" role="tablist">
+       <button type="button" class="za-tabs__tab is-selected" role="tab" aria-selected="true">
+         <span class="za-tabs__label">Heading 1</span>
+       </button>
+       <button type="button" class="za-tabs__tab" role="tab" aria-selected="false">
+         <span class="za-tabs__label">Heading 2</span>
+       </button>
+     </div>
+   ============================================================ */
+
+.za-tabs {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--za-space-24);
+  width: max-content;
+  max-width: 100%;
+  font-family: var(--za-font-sans);
+}
+
+.za-tabs--line {
+  border-bottom: 1px solid var(--za-border-3);
+}
+
+.za-tabs__tab {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-pad-xxs);
+  max-width: 500px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-primary);
+  cursor: pointer;
+  appearance: none;
+}
+
+.za-tabs__tab-main {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  max-width: 100%;
+  min-width: 0;
+}
+
+.za-tabs__label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-tabs__help {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  color: var(--za-text-secondary);
+  opacity: 0.85;
+}
+
+.za-tabs__help img {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.za-tabs__tab.is-selected .za-tabs__label {
+  font-weight: var(--za-weight-bold);
+}
+
+.za-tabs__tab:focus-visible {
+  outline: none;
+  border-radius: var(--za-radius-s);
+  box-shadow: var(--za-focus-ring);
+}
+
+/* Selected underline — Width L / #006AFF */
+.za-tabs__tab.is-selected::after {
+  content: '';
+  display: block;
+  width: 100%;
+  height: 0;
+  border-bottom: 2px solid var(--za-tabs-indicator);
+}
+
+/* Primary — 16px section */
+.za-tabs--primary .za-tabs__label {
+  font-size: var(--za-text-lg);
+}
+
+.za-tabs--primary .za-tabs__tab.is-selected .za-tabs__label {
+  max-width: 200px;
+}
+
+/* Secondary — 14px body */
+.za-tabs--secondary .za-tabs__label {
+  font-size: var(--za-text-base);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--tabs {
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: center;
+}
+
+.za-input-showcase__cell--tabs {
+  overflow-x: auto;
+  padding: 12px 0;
+}

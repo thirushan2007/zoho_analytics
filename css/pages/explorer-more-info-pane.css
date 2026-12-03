@@ -1,0 +1,181 @@
+/* ============================================================
+   more-info-pane.css — More information right pane
+   ------------------------------------------------------------
+   -- Page component (Explorer) · Shell: za-right-pane--s + .explorer-more-info-pane
+   ============================================================ */
+
+.explorer-more-info-pane.za-right-pane {
+  border-radius: var(--za-radius-l);
+}
+
+.explorer-more-info-pane .za-right-pane__header {
+  padding: var(--za-pad-m) var(--za-pad-l);
+  background: var(--za-bg-surface);
+}
+
+.explorer-more-info-pane .za-right-pane__title {
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+}
+
+.explorer-more-info-pane .za-right-pane__close {
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+}
+
+.explorer-more-info-pane .za-right-pane__close svg {
+  width: var(--za-space-12);
+  height: var(--za-space-12);
+}
+
+.explorer-more-info-pane .za-right-pane__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  background: var(--za-bg-subtle);
+}
+
+.explorer-more-info-pane__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-surface);
+  box-shadow: var(--za-shadow-s);
+}
+
+.explorer-more-info-pane__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  margin: 0;
+}
+
+.explorer-more-info-pane__row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: var(--za-gap-m);
+  align-items: start;
+}
+
+.explorer-more-info-pane__label {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+.explorer-more-info-pane__value {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.explorer-more-info-pane__text {
+  display: block;
+  min-width: 0;
+}
+
+.explorer-more-info-pane__blank {
+  display: block;
+  min-height: 1.2em;
+}
+
+.explorer-more-info-pane__url {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.explorer-more-info-pane__url-link {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.explorer-more-info-pane__copy {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  opacity: 0.75;
+}
+
+.explorer-more-info-pane__copy:hover {
+  opacity: 1;
+}
+
+.explorer-more-info-pane__copy img {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.explorer-more-info-pane__publish {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--za-gap-s);
+}
+
+.explorer-more-info-pane__publish-text {
+  color: var(--za-text-primary);
+}
+
+.explorer-more-info-pane__dependency {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--za-gap-s);
+}
+
+.explorer-more-info-pane__shared-title {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.explorer-more-info-pane__card--shared .explorer-more-info-pane__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m) var(--za-pad-s) var(--za-pad-s);
+  text-align: center;
+  min-height: 0;
+}
+
+.explorer-more-info-pane__empty-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 160px;
+  height: 140px;
+}
+
+.explorer-more-info-pane__empty-art .za-icon {
+  display: block;
+  width: 140px;
+  height: 140px;
+}
+
+.explorer-more-info-pane__empty-text {
+  margin: 0;
+  font-size: var(--za-text-md);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+

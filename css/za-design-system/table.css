@@ -1,0 +1,451 @@
+/* ============================================================
+   table.css — Table / List + Column Types
+   ------------------------------------------------------------
+   Table / List: 6642:9734 (Property 1 = Default)
+   Column Types: 6097:2508
+   Body cell State=Hover: 5723:8298 (blue-a20 fill)
+
+   Slots (Figma): Heading · Rows · Cell Group
+   Composes: Table header Cell, Table body Cell, Tag, Status,
+             Avatar, Checkbox, Toggle, Link, action icons
+
+   Markup (table):
+
+     <div class="za-table">
+       <div class="za-table__head">...</div>
+       <div class="za-table__body">...</div>
+     </div>
+
+   Markup (column type):
+
+     <div class="za-table-col">
+       <div class="za-table__th za-table__th--subtle">...</div>
+       <div class="za-table__td">...</div>
+     </div>
+   ============================================================ */
+
+.za-table {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  max-width: 913px;
+  font-family: var(--za-font-sans);
+  color: var(--za-text-primary);
+}
+
+.za-table__head,
+.za-table__body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.za-table__row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* Stretch header cells so empty action columns share one bottom rule */
+.za-table__head .za-table__row {
+  align-items: stretch;
+}
+
+/* ----------------------------------------------------------
+   Header cell
+   ---------------------------------------------------------- */
+.za-table__th {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-width: 0;
+  min-height: 32px;
+  max-height: 56px;
+  padding: var(--za-pad-m) var(--za-pad-s);
+  border-bottom: 1px solid var(--za-border-3);
+  background: var(--za-color-neutral-t95);
+}
+
+.za-table__th-inner {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-height: 20px;
+  min-width: 0;
+}
+
+.za-table__th-label {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.za-table__th-text {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Column sort — Name ↓ (live Variables / list header pattern) */
+.za-table__th-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: var(--za-radius-s);
+}
+
+.za-table__th-sort:focus {
+  outline: none;
+}
+
+.za-table__th-sort:focus-visible {
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-table__th-sort .za-table__th-text {
+  color: inherit;
+}
+
+/* Live Variables: sort glyph stays fixed beside the label */
+.za-table__sort-icon {
+  flex-shrink: 0;
+  color: var(--za-text-secondary);
+}
+
+.za-table__th-sort:hover .za-table__sort-icon,
+.za-table__th-sort:focus-visible .za-table__sort-icon,
+.za-table__th-sort[aria-pressed='true'] .za-table__sort-icon {
+  color: var(--za-text-primary);
+}
+
+.za-table__help {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.za-table__help img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ----------------------------------------------------------
+   Body cell
+   ---------------------------------------------------------- */
+.za-table__td {
+  box-sizing: border-box;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  gap: var(--za-gap-m);
+  height: 56px;
+  min-width: 0;
+  min-height: 32px;
+  max-height: 56px;
+  padding: var(--za-pad-m) var(--za-pad-s);
+  border-bottom: 1px solid var(--za-border-3);
+  background: var(--za-bg-canvas);
+}
+
+/* State=Hover — Figma 5723:8298 (#2C66DD @ 20%), applied on row */
+.za-table__row:hover .za-table__td,
+.za-table__row--hover .za-table__td {
+  background: var(--za-color-blue-a20);
+}
+
+.za-table__td--actions {
+  gap: var(--za-pad-m);
+}
+
+/* Hover-revealed row actions — label truncates; icons never overlay text */
+.za-table__td--hover-actions {
+  gap: var(--za-gap-m);
+}
+
+.za-table__row-lead,
+.za-table__row-trail {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--za-gap-s);
+}
+
+.za-table__row-lead,
+.za-table__row-trail {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.za-table__row:hover .za-table__row-lead,
+.za-table__row:hover .za-table__row-trail,
+.za-table__row:focus-within .za-table__row-lead,
+.za-table__row:focus-within .za-table__row-trail,
+.za-table__row.is-selected .za-table__row-lead,
+.za-table__row.is-selected .za-table__row-trail {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.za-table__td--hover-actions .za-table__cell-copy {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.za-table__td--hover-actions .za-table__title {
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-table__td--tags {
+  gap: var(--za-gap-m);
+  flex-wrap: nowrap;
+}
+
+.za-table__cell-copy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.za-table__title {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-medium);
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-table__desc {
+  margin: 0;
+  overflow: hidden;
+  width: 100%;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-table__avatar {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border: 0.6px solid var(--za-border-3);
+  border-radius: 24px;
+  object-fit: cover;
+  background: var(--za-card-bg-2);
+}
+
+.za-table__avatar--text {
+  display: grid;
+  place-items: center;
+  font-size: 10.8px;
+  font-weight: var(--za-weight-semibold);
+  line-height: 14.4px;
+  color: var(--za-text-placeholder);
+}
+
+.za-table__action {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.za-table__action img {
+  display: block;
+  max-width: 16px;
+  max-height: 16px;
+}
+
+.za-table__action--options img {
+  width: 3px;
+  height: 16px;
+}
+
+/* ----------------------------------------------------------
+   Column Types (Figma 6097:2508)
+   Vertical stacks: subtle header + Cell Group of body cells
+   ---------------------------------------------------------- */
+.za-table-cols {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+
+.za-table-col {
+  box-sizing: border-box;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 1px;
+  width: 217px;
+  font-family: var(--za-font-sans);
+  color: var(--za-text-primary);
+}
+
+.za-table-col--checkbox {
+  width: 36px;
+}
+
+.za-table-col--icons {
+  width: 40px;
+}
+
+.za-table-col--sno {
+  width: 88px;
+}
+
+.za-table-col--actions {
+  width: 160px;
+}
+
+.za-table-col .za-table__th,
+.za-table-col .za-table__td {
+  flex: 0 0 auto;
+  width: 100%;
+}
+
+.za-table__th--subtle {
+  background: var(--za-bg-subtle);
+}
+
+.za-table__td--center {
+  justify-content: center;
+}
+
+.za-table-col--sno .za-table__th,
+.za-table-col--sno .za-table__td,
+.za-table-col--checkbox .za-table__th,
+.za-table-col--checkbox .za-table__td,
+.za-table-col--icons .za-table__th,
+.za-table-col--icons .za-table__td {
+  justify-content: center;
+}
+
+.za-table-col--checkbox .za-table__th,
+.za-table-col--checkbox .za-table__td,
+.za-table-col--icons .za-table__th,
+.za-table-col--icons .za-table__td {
+  padding-left: var(--za-pad-s);
+  padding-right: var(--za-pad-s);
+}
+
+.za-table__title--success {
+  color: var(--za-status-success);
+}
+
+.za-table__dash-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.za-table__dash-icon span {
+  position: absolute;
+  box-sizing: border-box;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--za-text-primary);
+  border-radius: 1px;
+}
+
+.za-table__dash-icon span:nth-child(1) { top: 0.5px; left: 0.5px; }
+.za-table__dash-icon span:nth-child(2) { top: 0.5px; right: 0.5px; background: #F89898; }
+.za-table__dash-icon span:nth-child(3) { bottom: 0.5px; right: 0.5px; background: #FFD493; }
+.za-table__dash-icon span:nth-child(4) { bottom: 0.5px; left: 0.5px; background: #65D47D; }
+
+.za-table__glyph {
+  display: block;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+}
+
+.za-table__glyph img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.za-table__td--badges {
+  flex-wrap: wrap;
+  gap: var(--za-gap-m);
+}
+
+.za-table__td--badge-row {
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+}
+
+.za-table__td--center-content {
+  justify-content: center;
+}
+
+.za-table__td--stack {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 0;
+}
+
+.za-table__avatar--icon {
+  display: grid;
+  place-items: center;
+  color: var(--za-text-placeholder);
+  background: var(--za-card-bg-2);
+}
+
+.za-table__avatar--icon svg {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__cell--table {
+  padding: 12px 0 20px;
+  overflow-x: auto;
+}

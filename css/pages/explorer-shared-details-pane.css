@@ -1,0 +1,264 @@
+/* ============================================================
+   shared-details-pane.css — Existing Shared Details right pane
+   ------------------------------------------------------------
+   -- Page component (Explorer) · Shell: za-right-pane--m + .explorer-shared-details-pane
+
+   Shared 4-col grid (check · avatar · users · permissions)
+   keeps header / group / select-all / rows on one alignment.
+   ============================================================ */
+
+.explorer-shared-details-pane.za-right-pane {
+  --explorer-shared-details-check: 14px;
+  --explorer-shared-details-avatar: 24px;
+  --explorer-shared-details-perms: minmax(160px, 0.9fr);
+  --explorer-shared-details-grid:
+    var(--explorer-shared-details-check)
+    var(--explorer-shared-details-avatar)
+    minmax(0, 1fr)
+    var(--explorer-shared-details-perms);
+  --explorer-shared-details-gap: var(--za-gap-m);
+  border-radius: var(--za-radius-l);
+}
+
+.explorer-shared-details-pane .za-right-pane__header {
+  align-items: flex-start;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+}
+
+.explorer-shared-details-pane .za-right-pane__title {
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+}
+
+.explorer-shared-details-pane__header-tools {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--za-gap-m);
+  padding-top: var(--za-space-2);
+}
+
+.explorer-shared-details-pane__help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.explorer-shared-details-pane__help:hover {
+  color: var(--za-text-primary);
+}
+
+.explorer-shared-details-pane .za-right-pane__close {
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+}
+
+.explorer-shared-details-pane .za-right-pane__close svg {
+  width: var(--za-space-12);
+  height: var(--za-space-12);
+}
+
+.explorer-shared-details-pane .za-right-pane__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  background: var(--za-bg-surface);
+}
+
+.explorer-shared-details-pane__toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.explorer-shared-details-pane__search {
+  width: 220px;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+
+/* Shared column track — Users/Groups + dashboard title + Select All
+   share the same left edge; Permissions shares the right track. */
+.explorer-shared-details-pane__cols,
+.explorer-shared-details-pane__group-head,
+.explorer-shared-details-pane__row {
+  display: grid;
+  grid-template-columns: var(--explorer-shared-details-grid);
+  column-gap: var(--explorer-shared-details-gap);
+  align-items: center;
+  width: 100%;
+}
+
+.explorer-shared-details-pane__select-all {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.explorer-shared-details-pane__cols {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.explorer-shared-details-pane__col-users {
+  grid-column: 1 / 4;
+  min-width: 0;
+}
+
+.explorer-shared-details-pane__col-perms {
+  grid-column: 4;
+  min-width: 0;
+}
+
+.explorer-shared-details-pane__groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+}
+
+.explorer-shared-details-pane__group-head {
+  padding: var(--za-pad-xxs) 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--za-text-primary);
+  text-align: left;
+}
+
+.explorer-shared-details-pane__group-title {
+  grid-column: 1 / 4;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.explorer-shared-details-pane__group-icon {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--explorer-shared-details-avatar);
+  height: var(--explorer-shared-details-avatar);
+}
+
+.explorer-shared-details-pane__group-label {
+  min-width: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+}
+
+.explorer-shared-details-pane__chevron {
+  grid-column: 4;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--za-text-secondary);
+  transition: transform 120ms ease;
+}
+
+.explorer-shared-details-pane__group:not(.is-open) .explorer-shared-details-pane__chevron {
+  transform: rotate(-90deg);
+}
+
+.explorer-shared-details-pane__group:not(.is-open) .explorer-shared-details-pane__group-body {
+  display: none;
+}
+
+.explorer-shared-details-pane__group-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  padding-top: var(--za-gap-s);
+}
+
+.explorer-shared-details-pane__select-all-check .za-checkbox__label {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.explorer-shared-details-pane__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+}
+
+.explorer-shared-details-pane__row {
+  padding: var(--za-pad-xxs) 0;
+}
+
+.explorer-shared-details-pane__check {
+  justify-self: start;
+}
+
+.explorer-shared-details-pane__check .za-checkbox__label {
+  display: none;
+}
+
+.explorer-shared-details-pane__avatar {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--explorer-shared-details-avatar);
+  height: var(--explorer-shared-details-avatar);
+}
+
+.explorer-shared-details-pane__avatar .za-table__avatar {
+  width: var(--explorer-shared-details-avatar);
+  height: var(--explorer-shared-details-avatar);
+}
+
+.explorer-shared-details-pane__lock {
+  position: absolute;
+  right: -2px;
+  bottom: -2px;
+  width: 10px;
+  height: 10px;
+  pointer-events: none;
+}
+
+.explorer-shared-details-pane__identity {
+  min-width: 0;
+}
+
+.explorer-shared-details-pane__name {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.explorer-shared-details-pane__meta {
+  margin: 0;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-tight);
+  color: var(--za-text-secondary);
+}
+
+.explorer-shared-details-pane__perms {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+

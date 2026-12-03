@@ -1,0 +1,52 @@
+/* ============================================================
+   link.css — Link Text (Figma component set 2610:3298)
+   ------------------------------------------------------------
+   Variants:
+     Default — blue text, no underline
+     Hover   — blue text + solid underline  (:hover / :focus-visible)
+
+   Markup:
+
+     <a class="za-link" href="#">Link Text</a>
+     <button type="button" class="za-link">Link Text</button>
+   ============================================================ */
+
+.za-link {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);       /* 14px */
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-link);              /* #006AFF */
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.za-link:hover,
+.za-link:focus-visible,
+.za-link--hover {
+  text-decoration: underline;
+  text-decoration-skip-ink: none;
+  text-underline-position: from-font;
+  outline: none;
+}
+
+.za-link:disabled,
+.za-link[aria-disabled="true"] {
+  color: var(--za-link-disabled);     /* #66A6FF */
+  text-decoration: none;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--link {
+  grid-template-columns: 72px repeat(2, minmax(120px, 1fr));
+}

@@ -1,0 +1,94 @@
+/* ============================================================
+   theme-picker.css — Theme layout + color picker (view themes)
+   ============================================================ */
+
+.za-theme-layout-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--za-gap-m);
+}
+
+.za-theme-layout {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-44);
+  height: var(--za-space-44);
+  padding: var(--za-gap-xs);
+  border: 1px solid var(--za-border-2);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-canvas);
+  cursor: pointer;
+}
+
+.za-theme-layout.is-selected {
+  border-color: var(--za-brand-primary);
+  box-shadow: 0 0 0 1px var(--za-brand-primary);
+}
+
+.za-theme-layout:focus-visible {
+  box-shadow: var(--za-focus-ring);
+  outline: none;
+}
+
+.za-theme-layout__icon {
+  display: block;
+  width: var(--za-space-32);
+  height: var(--za-space-32);
+  color: var(--za-theme-layout-color, var(--za-text-primary));
+}
+
+.za-theme-color-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+.za-theme-color-picker__swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--za-gap-s);
+}
+
+.za-theme-color.za-color-picker {
+  width: var(--za-space-28);
+  height: var(--za-space-28);
+  min-width: var(--za-space-28);
+  min-height: var(--za-space-28);
+  max-width: var(--za-space-28);
+  max-height: var(--za-space-28);
+  padding: var(--za-space-2);
+  border-style: solid;
+}
+
+.za-theme-color.is-selected {
+  border-color: var(--za-brand-primary);
+}
+
+.za-theme-color.is-selected .za-color-picker__swatch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: center / 10px 8px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 8' fill='none'%3E%3Cpath d='M1 4L3.5 6.5L9 1' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+.za-theme-color .za-color-picker__swatch {
+  position: relative;
+}
+
+.za-theme-color-picker__custom {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+}
+
+.za-theme-color-picker__custom-label {
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-base);
+  color: var(--za-text-primary);
+}
+
+.za-theme-color-custom__picker.is-selected {
+  border-color: var(--za-brand-primary);
+}

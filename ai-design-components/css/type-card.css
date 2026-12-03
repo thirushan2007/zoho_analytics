@@ -1,0 +1,147 @@
+/* ============================================================
+   type-card.css — Source / type picker cards (radio + icon)
+   Used by AutoML, Code Studio, Model Registry register flows
+   ============================================================ */
+
+.za-type-card-grid {
+  display: grid;
+  gap: var(--za-pad-m);
+}
+
+.za-type-card-grid--cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Four-up source picker (Model Registry register) — same tile, shorter stack */
+.za-type-card-grid--dense .za-type-card {
+  min-height: 0;
+  padding: var(--za-pad-m);
+  gap: var(--za-gap-s);
+}
+
+.za-type-card-grid--dense .za-type-card__icon {
+  width: var(--za-space-48);
+  height: var(--za-space-48);
+}
+
+.za-type-card-grid--dense .za-type-card__icon .za-icon {
+  width: 40px;
+  height: 40px;
+}
+
+.za-type-card-grid--dense .za-type-card__title {
+  font-size: var(--za-text-md);
+}
+
+.za-type-card-grid--dense .za-type-card__desc {
+  font-size: var(--za-text-sm);
+}
+
+/* Type-picker dialog shell — AutoML New Analysis · Model Registry register */
+.za-dialog--type-picker {
+  height: auto;
+  min-height: 0;
+  max-height: min(90vh, 720px);
+}
+
+.za-dialog--type-picker .za-dialog__body {
+  overflow: visible;
+}
+
+.za-dialog--type-picker .za-dialog__close {
+  width: var(--za-space-28);
+  height: var(--za-space-28);
+  color: var(--za-text-secondary);
+}
+
+.za-dialog--type-picker .za-dialog__close svg {
+  width: 12px;
+  height: 12px;
+}
+
+.za-dialog--type-picker .za-dialog__footer {
+  justify-content: flex-end;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+  border-top: 1px solid var(--za-border-3);
+}
+
+.za-type-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-s);
+  min-height: 220px;
+  padding: var(--za-pad-l);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-l);
+  background: var(--za-bg-canvas);
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+}
+
+.za-type-card:hover {
+  border-color: var(--za-border-3);
+  background: var(--za-bg-hover);
+}
+
+.za-type-card.is-selected {
+  border-color: var(--za-brand-primary);
+  background: var(--za-bg-canvas);
+  box-shadow: 0 0 0 1px var(--za-brand-primary);
+}
+
+.za-type-card:focus-within {
+  outline: var(--za-focus-ring);
+  outline-offset: 2px;
+}
+
+.za-type-card__radio {
+  position: absolute;
+  top: var(--za-pad-m);
+  right: var(--za-pad-m);
+}
+
+.za-type-card__radio .za-radio__circle {
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+}
+
+.za-type-card__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-56);
+  height: var(--za-space-56);
+  color: var(--za-brand-primary);
+}
+
+.za-type-card__icon .za-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.za-type-card__title {
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-primary);
+}
+
+.za-type-card__desc {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+@media (max-width: 700px) {
+  .za-type-card-grid--cols-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .za-type-card {
+    min-height: 0;
+  }
+}

@@ -1,0 +1,31 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist.zip
+dist-ssr
+*.local
+
+# Generated table data — deterministic output of
+# scripts/generate-table-data.mjs + scripts/generate-finepick-data.mjs
+# (run on predev/prebuild; `npm run generate:data` · verify with
+# `npm run verify:data`)
+data/rows/
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

@@ -1,0 +1,182 @@
+/* ============================================================
+   themes.css — Appearance themes (Dark / Light / Night)
+   ------------------------------------------------------------
+   Primitives stay in colors.css. This file remaps semantics.
+
+   html[data-za-theme="dark"]  — dark rail + light content (default)
+   html[data-za-theme="light"] — light rail + light content (day)
+   html[data-za-theme="night"] — dark content surfaces (night)
+
+   Set via js/theme.js + Profile → Appearance.
+   ============================================================ */
+
+html {
+  color-scheme: light;
+}
+
+/* Default product chrome matches Dark appearance (already :root).
+   Keep an explicit selector so Auto / boot always resolve cleanly. */
+html[data-za-theme="dark"] {
+  color-scheme: light;
+}
+
+/* ── Light (day) — light sidebar + light content ──────────── */
+html[data-za-theme="light"] {
+  color-scheme: light;
+
+  --za-shell-sidebar:            var(--za-bg-canvas);
+  --za-shell-sidebar-border:     var(--za-border);
+  --za-shell-sidebar-text:       var(--za-text-secondary);
+  --za-shell-sidebar-hover:      var(--za-bg-hover);
+  --za-shell-sidebar-active-bg:  var(--za-brand-primary-soft);
+  --za-shell-sidebar-active-fg:  var(--za-brand-primary);
+  --za-shell-sidebar-switch:     var(--za-border-3);
+  --za-shell-subnav:             var(--za-bg-subtle);
+  --za-shell-topbar-tab-bg:      var(--za-bg-subtle);
+  --za-shell-topbar-tab-fg:      var(--za-text-primary);
+}
+
+/* ── Night — dark content + dark chrome ───────────────────── */
+html[data-za-theme="night"] {
+  color-scheme: dark;
+
+  /* Text */
+  --za-text-primary:     var(--za-color-neutral-t95);   /* #EBEFF3 */
+  --za-text-secondary:   var(--za-color-neutral-t50);   /* #ACB8C8 */
+  --za-text-note:        var(--za-color-neutral-t40);
+  --za-text-muted:       var(--za-color-neutral-t30);
+  --za-text-disabled:    var(--za-color-neutral-s40);
+  --za-text-placeholder: var(--za-color-neutral-t30);
+  --za-text-on-accent:   var(--za-color-white);
+
+  /* Backgrounds */
+  --za-bg-canvas:  var(--za-color-neutral-s90);         /* #181C21 */
+  --za-bg-page:    var(--za-color-neutral-s95);         /* #0C0E11 */
+  --za-bg-subtle:  var(--za-color-neutral-s80);         /* #252A32 */
+  --za-bg-raised:  var(--za-color-neutral-s70);         /* #313842 */
+  --za-bg-surface: var(--za-color-neutral-s90);
+  --za-bg-hover:   var(--za-color-neutral-s70);
+  /* Color.Dark.Hover */
+  --za-fill-hover: var(--za-color-white-20);
+
+  /* Strokes */
+  --za-border:       var(--za-color-neutral-s70);
+  --za-border-2:     var(--za-color-neutral-s60);
+  --za-border-3:     var(--za-color-neutral-s50);
+  --za-border-light: var(--za-color-neutral-s80);
+  --za-border-focus: var(--za-color-blue-t30);
+
+  /* Cards */
+  --za-card-bg:   var(--za-color-neutral-s90);
+  --za-card-bg-2: var(--za-color-neutral-s80);
+  --za-card-bg-3: var(--za-color-neutral-s95);
+  --za-card-bg-4: var(--za-color-neutral-s70);
+
+  /* Status soft fills */
+  --za-status-success-bg:  #0C884433;
+  --za-status-warning-bg:  #EBB62533;
+  --za-status-danger-bg:   #CC392933;
+  --za-status-info-bg:     #2C66DD33;
+
+  /* Brand soft */
+  --za-brand-primary-soft: #2C66DD33;
+
+  /* Shell — topbar locked to night surface (no Header Color chooser) */
+  --za-shell-topbar:            var(--za-color-neutral-s95); /* #0C0E11 */
+  --za-shell-topbar-tab-bg:     var(--za-color-neutral-s70);
+  --za-shell-topbar-tab-fg:     var(--za-text-primary);
+  --za-shell-sidebar:            var(--za-color-neutral-s95);
+  --za-shell-sidebar-border:     var(--za-color-neutral-s80);
+  --za-shell-sidebar-text:       var(--za-color-neutral-t90);
+  --za-shell-sidebar-hover:      rgba(255, 255, 255, 0.08);
+  --za-shell-sidebar-active-bg:  var(--za-color-blue);
+  --za-shell-sidebar-active-fg:  var(--za-color-white);
+  --za-shell-sidebar-switch:     var(--za-color-neutral-s50);
+  --za-shell-subnav:             var(--za-color-neutral-s90);
+
+  /* Buttons */
+  --za-button-primary-bg-disabled: var(--za-color-blue-s50);
+  --za-button-primary-fg-disabled: var(--za-color-neutral-t50);
+
+  --za-button-secondary-bg:          var(--za-color-neutral-s80);
+  --za-button-secondary-bg-hover:    var(--za-color-neutral-s70);
+  --za-button-secondary-bg-tap:      var(--za-color-neutral-s60);
+  --za-button-secondary-bg-disabled: var(--za-color-neutral-s90);
+  --za-button-secondary-border:      var(--za-color-neutral-s50);
+  --za-button-secondary-fg:          var(--za-text-primary);
+  --za-button-secondary-fg-disabled: var(--za-color-neutral-t30);
+
+  /* Notes */
+  --za-note-default-bg:     var(--za-bg-subtle);
+  --za-note-default-border: var(--za-border-3);
+  --za-note-default-icon:   var(--za-text-primary);
+  --za-note-success-bg:     var(--za-status-success-bg);
+  --za-note-error-bg:       var(--za-status-danger-bg);
+  --za-note-success-heading: var(--za-color-green-t50);
+  --za-note-error-heading:   var(--za-color-red-t50);
+
+  /* Toasts / alert / panes / dialogs / menus */
+  --za-notification-bg:      var(--za-bg-surface);
+  --za-notification-text:    var(--za-text-primary);
+  --za-notification-divider: var(--za-border-2);
+  --za-notification-shadow:  0 2px 12px rgba(0, 0, 0, 0.35);
+
+  --za-alert-bg:     var(--za-bg-surface);
+  --za-alert-shadow: 1px 0 40px rgba(0, 0, 0, 0.45);
+
+  --za-right-pane-bg:     var(--za-bg-canvas);
+  --za-right-pane-shadow: 1px 0 40px rgba(0, 0, 0, 0.45);
+
+  --za-feedback-question-bg:     var(--za-color-yellow-a20);
+  --za-feedback-question-border: var(--za-color-yellow-s30);
+  --za-feedback-contact-bg:      var(--za-bg-subtle);
+  --za-feedback-contact-border:  var(--za-border-2);
+
+  --za-dialog-bg:     var(--za-bg-canvas);
+  --za-dialog-shadow: 1px 0 80px rgba(0, 0, 0, 0.55);
+  --za-dialog-scrim:  rgba(0, 0, 0, 0.6);
+
+  --za-popup-menu-bg:     var(--za-bg-canvas);
+  --za-popup-menu-border: var(--za-border-3);
+  --za-popup-menu-shadow: 0 4px 24px rgba(0, 0, 0, 0.45);
+  --za-popup-menu-hover:  var(--za-brand-primary-a20);
+
+  --za-profile-menu-bg:       var(--za-bg-canvas);
+  --za-profile-menu-shadow:   0 8px 32px rgba(0, 0, 0, 0.5);
+  --za-profile-menu-refer-bg: #3a3428;
+  --za-profile-menu-refer-border: #8a7340;
+  --za-profile-menu-refer-text: var(--za-text-primary);
+
+  /* Tabs / cards / wizard */
+  --za-tabs-indicator: var(--za-link);
+  --za-card-item-bg:            var(--za-bg-canvas);
+  --za-card-item-border:        var(--za-border-2);
+  --za-card-item-border-active: var(--za-color-blue-t30);
+  --za-card-item-shadow:        0 2px 10px rgba(0, 0, 0, 0.35);
+  --za-card-item-shadow-hover:  0 2px 12px rgba(0, 0, 0, 0.45);
+
+  --za-wizard-badge-pending: var(--za-border-3);
+  --za-wizard-ring:          rgba(44, 102, 221, 0.28);
+
+  /* Widgets — muted fills on dark canvas */
+  --za-widget-teal-fill:        #063944;
+  --za-widget-purple-fill:      #2a1f38;
+  --za-widget-orange-fill:      #3a2214;
+  --za-widget-indigo-fill:      #1c1840;
+  --za-widget-laurel-fill:      #1a2e1a;
+  --za-widget-clay-fill:        #2e261c;
+  --za-widget-ceris-fill:       #3a1828;
+  --za-widget-cornflower-fill:  #182848;
+  --za-widget-neutral-fill:     var(--za-color-neutral-s80);
+
+  --za-tag-swatch-disabled: var(--za-color-neutral-s50);
+
+  /* Link / tooltip / elevation */
+  --za-link:          #4D94FF;
+  --za-link-disabled: #2C66DD99;
+  --za-tooltip-bg:    var(--za-color-neutral-s70);
+
+  --za-elevation-s: #00000040;
+  --za-elevation-m: #00000059;
+  --za-elevation-l: #00000073;
+}

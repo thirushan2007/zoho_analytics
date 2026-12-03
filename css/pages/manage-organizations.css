@@ -1,0 +1,1001 @@
+/* ============================================================
+   manage-organizations.css — Settings-style standalone page
+   Header chrome: Figma Datasource listing (3053:22469)
+   Layout chrome only — tokens + za-* for controls / table cells
+   ============================================================ */
+
+/* Hide Analytics workspace chrome entirely on this route */
+body.mo-route #app-topbar,
+body.mo-route .topbar,
+body.mo-route .app-sidebar-host,
+body.mo-route .sidebar-primary,
+body.mo-route .sidebar-panel {
+  display: none !important;
+}
+
+body.mo-route .app-layout {
+  padding-top: 0;
+}
+
+.main-content:has(.mo) {
+  padding: 0;
+  overflow: hidden;
+  background: var(--za-bg-canvas);
+}
+
+.main-content:has(.mo) .page-shell {
+  height: 100%;
+  min-height: unset;
+}
+
+.mo {
+  box-sizing: border-box;
+  height: 100vh;
+  overflow: auto;
+  background: var(--za-bg-canvas);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  color: var(--za-text-primary);
+}
+
+/* Embedded inside Manage Organizations dialog (#/home-v2) */
+.mo.mo--embedded {
+  height: auto;
+  max-height: none;
+  overflow: visible;
+  background: transparent;
+}
+
+.mo.mo--embedded .mo__container {
+  padding: 0;
+}
+
+/* Content area — mirrors ZRDBSettingsBodyContentInnerDiv (margin ~25/40, pad 10) */
+.mo__container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: var(--za-pad-xl) var(--za-pad-2xl) var(--za-pad-2xl);
+}
+
+/* Title block — Datasource listing Frame 54989 (22/28 + 14/20, gap 4) */
+.mo__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--za-gap-s);
+  margin-bottom: var(--za-gap-l);
+}
+
+.mo__title {
+  margin: 0;
+  font-size: var(--za-text-2xl);
+  font-weight: var(--za-weight-bold);
+  line-height: 28px;
+  color: var(--za-text-primary);
+}
+
+.mo__desc {
+  margin: 0;
+  max-width: 52rem;
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+/* Default-org callout — DS Note (6718:52737) stretched to content width */
+.mo__notice {
+  /* Match mo__intro margin-bottom so gap above = gap below the note */
+  margin-bottom: var(--za-gap-l);
+}
+
+.mo__notice[hidden] {
+  display: none !important;
+}
+
+.mo__notice .za-note {
+  width: 100%;
+  max-width: none;
+  padding-block: var(--za-pad-s);
+  padding-inline: var(--za-pad-s);
+}
+
+.mo__notice .za-note--plain .za-note__content {
+  width: 100%;
+}
+
+.mo__notice .za-note--plain .za-note__header {
+  align-items: center;
+}
+
+.mo__notice .za-note__title {
+  white-space: normal;
+}
+
+.mo__notice .za-note__text {
+  margin: 0;
+  font-size: var(--za-text-13);
+  line-height: 16px;
+  color: var(--za-text-primary); /* #0C0E11 */
+}
+
+/* Toolbar: primary LEFT · search RIGHT */
+.mo__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  min-height: 32px;
+  margin-bottom: var(--za-gap-m); /* 8px — Search sits immediately above headings */
+}
+
+.mo__toolbar-left,
+.mo__toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.mo__toolbar-right {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.mo__search {
+  width: 246px;
+  max-width: 100%;
+}
+
+/* Table — Explorer list-view pattern (za-table) */
+.mo__list {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.mo .mo-list-table.za-table {
+  max-width: none;
+  font-family: var(--za-font-lato);
+  color: var(--za-org-table-cell-text);
+}
+
+/* Neutralize DS table blue hover — org-settings tables use grey fill */
+.mo-list-table .za-table__row:hover .za-table__td,
+.mo-list-table .za-table__row--hover .za-table__td {
+  background: transparent;
+}
+
+.mo-list-table .za-table__head .za-table__th {
+  /* Live limitTblHeader th — 49px, pad 10×5×10×10 */
+  height: var(--za-org-table-header-h);
+  min-height: var(--za-org-table-header-h);
+  max-height: var(--za-org-table-header-h);
+  padding: var(--za-org-table-head-pad);
+  border-bottom: none;
+  background: transparent;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: var(--za-org-table-header-size);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-org-table-header-lh);
+  color: var(--za-org-table-header-text);
+}
+
+.mo-list-table .za-table__head .za-table__row,
+.mo-list-table .za-table__body .za-table__row {
+  gap: 0;
+}
+
+/* Full-width dividers (columns stay fixed; line spans the container) */
+.mo-list-table .za-table__head .za-table__row {
+  border-bottom: 2px solid var(--za-org-table-divider);
+}
+
+.mo-list-table .za-table__body .za-table__row {
+  border-bottom: 1px solid var(--za-org-table-divider);
+}
+
+.mo-list-table .za-table__th-inner,
+.mo-list-table .za-table__th-label {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 0;
+}
+
+.mo-list-table .za-table__th-text {
+  /* Live limitTblHeader th — LatoBold stack / 15px / lh 27px / #000 */
+  text-align: left;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+.mo-list-table .za-table__row {
+  align-items: stretch;
+}
+
+.mo-list-table .za-table__td {
+  /* Live limitTblRow td — 50px, pad 5×5×5×10 */
+  flex: 1 1 0;
+  min-width: 0;
+  height: var(--za-org-table-row-h);
+  min-height: var(--za-org-table-row-h);
+  max-height: var(--za-org-table-row-h);
+  padding: var(--za-org-table-cell-pad);
+  border-bottom: none;
+  background: transparent;
+  justify-content: flex-start;
+  align-items: center;
+  text-align: left;
+  font-size: var(--za-org-table-cell-size);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-org-table-cell-lh);
+  color: var(--za-org-table-cell-text);
+  transition: background 0.3s ease-in-out;
+}
+
+.mo-list-table .mo-list__row:hover,
+.mo-list-table .mo-list__row:focus-within {
+  background: var(--za-color-blue-a20);
+  border-radius: var(--za-radius-s);
+}
+
+.mo-list-table .mo-list__row:hover .za-table__td,
+.mo-list-table .mo-list__row:focus-within .za-table__td {
+  background: transparent !important;
+}
+
+.mo-list-table .mo-list__row {
+  position: relative;
+  cursor: default;
+  outline: none;
+}
+
+.mo-list-table .mo-list__row:focus-visible {
+  outline: none;
+}
+
+/* Column proportions match Organizations dialog — Name / Owned / Role / Actions */
+.mo-list-table .za-table__th.mo-list__col--name,
+.mo-list-table .za-table__td.mo-list__col--name {
+  flex: 1.2 1 0;
+  width: auto;
+  max-width: none;
+  gap: var(--za-gap-m);
+}
+
+.mo-list-table .za-table__th.mo-list__col--owned,
+.mo-list-table .za-table__td.mo-list__col--owned {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+}
+
+.mo-list-table .za-table__th.mo-list__col--role,
+.mo-list-table .za-table__td.mo-list__col--role {
+  flex: 1 1 0;
+  width: auto;
+  max-width: none;
+}
+
+/* Dialog / narrow: let Name + Owned flex so Edit·Delete·Info + Default stay visible */
+.mo--embedded .mo-list-table .za-table__th.mo-list__col--name,
+.mo--embedded .mo-list-table .za-table__td.mo-list__col--name,
+.mo--embedded .mo-list-table .za-table__th.mo-list__col--owned,
+.mo--embedded .mo-list-table .za-table__td.mo-list__col--owned {
+  flex: 1 1 160px;
+  width: auto;
+  min-width: 140px;
+  max-width: 280px;
+}
+
+.mo-list-table .za-table__th.mo-list__col--actions,
+.mo-list-table .za-table__td.mo-list__col--actions {
+  flex: 0 0 320px;
+  width: 320px;
+  max-width: 320px;
+  margin-inline-start: auto;
+  justify-content: flex-end;
+  overflow: visible;
+}
+
+.mo-list__col--name .za-table__cell-copy {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.mo-list-table .za-table__title {
+  margin: 0;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-align: left;
+}
+
+.mo-list-table .za-table__title--regular {
+  font-family: inherit;
+  font-weight: inherit;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.mo-list__avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-semibold);
+  line-height: 1;
+  border: none;
+}
+
+.mo-list__avatar--blue {
+  background: var(--za-brand-primary-soft);
+  color: var(--za-brand-primary);
+}
+
+.mo-list__avatar--teal {
+  background: var(--za-status-info-bg, var(--za-bg-subtle));
+  color: var(--za-status-info, var(--za-brand-primary));
+}
+
+.mo-list__avatar--green {
+  background: var(--za-status-success-bg);
+  color: var(--za-status-success);
+}
+
+.mo-list__avatar--orange {
+  background: var(--za-status-warning-bg, var(--za-bg-subtle));
+  color: var(--za-status-warning, var(--za-text-secondary));
+}
+
+.mo-list__avatar--purple {
+  background: var(--za-bg-subtle);
+  color: var(--za-text-primary);
+}
+
+/* Trail: fixed icon slot + fixed badge slot so every row’s icons share one x-position.
+   Order: icons → DEFAULT tag. Tag stays on hover; icons reveal to its left. */
+.mo-list__trail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: 100%;
+  gap: var(--za-space-16);
+  overflow: visible;
+}
+
+.mo-list__trail .za-default-ribbon-badge--inline {
+  margin-inline-start: 0;
+}
+
+/* Keep Default badge in the trail — exact swallowtail shape (ref image 3),
+   locked for default / hover / selected (no geometry changes). */
+.mo-list__badge .za-default-ribbon-badge--inline {
+  position: relative;
+  top: auto;
+  right: auto;
+  inset-inline-end: auto;
+  box-sizing: content-box;
+  width: auto;
+  height: 14px;
+  padding: var(--za-space-1) var(--za-space-8) var(--za-space-1) var(--za-space-16);
+  border-radius: 0;
+  background: var(--za-brand-primary);
+  /* Inward V on the left — same silhouette as live ::before notch */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%);
+}
+
+.mo-list__badge .za-default-ribbon-badge--inline::before,
+.mo-list__row .za-default-ribbon-badge--inline::before {
+  content: none;
+  display: none;
+}
+
+/* Reserve max trail (Edit·Delete·Info·|·Star) so every row’s icons share one left edge */
+.mo-list__actions {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--za-gap-m); /* 8px between icons */
+  flex: 0 0 calc(4 * 20px + 1px + 4 * var(--za-gap-m));
+  width: calc(4 * 20px + 1px + 4 * var(--za-gap-m));
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mo-list__actions-divider {
+  flex: 0 0 auto;
+  width: 1px;
+  height: 14px;
+  background: var(--za-border-2);
+}
+
+/* Hover / selection wash washes out --za-border-2 — use a darker stroke */
+.mo-list__row:hover .mo-list__actions-divider,
+.mo-list__row:focus-within .mo-list__actions-divider {
+  background: var(--za-border-3);
+}
+
+.mo-org-picker__row:hover .mo-list__actions-divider,
+.mo-org-picker__row:focus-within .mo-list__actions-divider {
+  background: var(--za-text-secondary);
+}
+
+/* Reserve live `.defaultDB` width on all rows (57×16) — always visible */
+.mo-list__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 57px;
+  width: 57px;
+  min-height: 16px;
+  visibility: visible;
+  opacity: 1;
+}
+
+.mo-list__row:hover .mo-list__badge,
+.mo-list__row:focus-within .mo-list__badge {
+  display: inline-flex;
+  visibility: visible;
+  opacity: 1;
+}
+
+.mo-list__row:hover .mo-list__actions,
+.mo-list__row:focus-within .mo-list__actions {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mo-list__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  border-radius: var(--za-radius-xs);
+  transition: color 0.15s ease;
+}
+
+.mo-list__action:hover {
+  color: var(--za-text-primary);
+}
+
+.mo-list__action:focus-visible {
+  outline: 2px solid var(--za-brand-primary);
+  outline-offset: 1px;
+}
+
+/* ── Organization dialogs — layout chrome on DS za-dialog-backdrop ── */
+.mo-manage-dialog.mo-org-picker {
+  width: var(--za-dialog-width, 1000px);
+  max-width: min(1000px, calc(100vw - 48px));
+  /* Fixed taller height — list fills more of the dialog; search must not shrink it */
+  height: min(760px, calc(100vh - 48px));
+  max-height: min(760px, calc(100vh - 48px));
+  min-height: min(760px, calc(100vh - 48px));
+}
+
+.mo-manage-dialog-backdrop > .za-dialog.mo-org-picker {
+  max-height: min(760px, calc(100vh - 48px));
+}
+
+.mo-org-picker__body.za-dialog__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  /* Search sits directly above Name / Owned By / My Role */
+  gap: var(--za-gap-s); /* 4px */
+  min-height: 0;
+  padding: var(--za-pad-m);
+  overflow: hidden;
+}
+
+/* Create New (left) · Search (right) */
+.mo-org-picker__toolbar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  width: 100%;
+  min-height: 32px;
+}
+
+.mo-org-picker__toolbar-left,
+.mo-org-picker__toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.mo-org-picker__toolbar-right {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.mo-org-picker__search {
+  width: 246px;
+  max-width: 100%;
+}
+
+.mo-org-picker__table.za-table {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--za-bg-canvas);
+}
+
+.mo-org-picker__tbody.za-table__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  /* Keep first-row hover/selection top stroke inside the scrollport */
+  padding-block: 2px;
+}
+
+.mo-org-picker__empty {
+  margin: 0;
+  padding: var(--za-pad-l);
+  font-size: var(--za-text-md);
+  color: var(--za-text-secondary);
+}
+
+/* Column proportions — Name / Owned / Role / Actions */
+.mo-org-picker__table .za-table__th.mo-org-picker__col--name,
+.mo-org-picker__table .za-table__td.mo-org-picker__col--name {
+  flex: 1.2 1 0;
+}
+
+.mo-org-picker__table .za-table__th.mo-org-picker__col--owned,
+.mo-org-picker__table .za-table__td.mo-org-picker__col--owned,
+.mo-org-picker__table .za-table__th.mo-org-picker__col--role,
+.mo-org-picker__table .za-table__td.mo-org-picker__col--role {
+  flex: 1 1 0;
+}
+
+.mo-org-picker__table .za-table__th.mo-org-picker__col--actions,
+.mo-org-picker__table .za-table__td.mo-org-picker__col--actions {
+  flex: 0 0 320px;
+  width: 320px;
+  max-width: 320px;
+  justify-content: flex-end;
+}
+
+.mo-org-picker__table .za-table__td.mo-org-picker__col--name {
+  gap: var(--za-gap-m);
+}
+
+.mo-org-picker__table .za-table__title--regular {
+  font-weight: var(--za-weight-regular);
+  color: var(--za-text-secondary);
+}
+
+.mo-org-picker__row {
+  cursor: default;
+  outline: none;
+}
+
+/* Hover fill on the row (not cells) so the top isn’t cut by cell/thead hairlines */
+.mo-org-picker__row:hover,
+.mo-org-picker__row:focus-within {
+  background: var(--za-color-blue-a20);
+  border-radius: var(--za-radius-s);
+}
+
+.mo-org-picker__row:hover .za-table__td,
+.mo-org-picker__row:focus-within .za-table__td,
+.mo-org-picker__row:hover.za-table__row .za-table__td {
+  background: transparent;
+}
+
+/* Reuse standalone list trail; reveal on picker row hover */
+.mo-org-picker__row-end {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--za-gap-m);
+  width: 100%;
+  min-width: 0;
+}
+
+.mo-org-picker__access {
+  flex-shrink: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mo-org-picker__row:hover .mo-org-picker__access,
+.mo-org-picker__row:focus-within .mo-org-picker__access,
+.mo-list__row:hover .mo-org-picker__access,
+.mo-list__row:focus-within .mo-org-picker__access {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.mo-org-picker__row .mo-list__actions {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.mo-org-picker__row:hover .mo-list__actions,
+.mo-org-picker__row:focus-within .mo-list__actions {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Default badge — exact swallowtail (image 3), unchanged on hover/selection */
+.mo-org-picker__row .mo-list__badge,
+.mo-org-picker__row:hover .mo-list__badge,
+.mo-org-picker__row:focus-within .mo-list__badge {
+  display: inline-flex;
+  visibility: visible;
+  opacity: 1;
+}
+
+.mo-org-picker__row .za-default-ribbon-badge--inline {
+  position: relative;
+  top: auto;
+  right: auto;
+  inset-inline-end: auto;
+  box-sizing: content-box;
+  width: auto;
+  height: 14px;
+  padding: var(--za-space-1) var(--za-space-8) var(--za-space-1) var(--za-space-16);
+  border-radius: 0;
+  background: var(--za-brand-primary);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 10px 50%);
+}
+
+.mo-org-picker__row .za-default-ribbon-badge--inline::before,
+.mo-org-picker__row:hover .za-default-ribbon-badge--inline::before,
+.mo-org-picker__row:focus-within .za-default-ribbon-badge--inline::before {
+  content: none;
+  display: none;
+}
+
+/* Nested create/edit/alert above the manage picker (already dimmed) */
+.mo-manage-dialog-host .za-dialog-backdrop[data-mo-org-backdrop],
+.mo-manage-dialog-host .za-dialog-backdrop[data-za-alert-backdrop] {
+  z-index: calc(var(--za-z-modal) + 10);
+  background: transparent;
+}
+
+.mo-org-dialog {
+  height: auto;
+  min-height: 0;
+}
+
+.mo-org-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+}
+
+.mo-org-form__field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.mo-org-form .za-input-label {
+  margin-bottom: var(--za-gap-m);
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.mo-org-form__input,
+.mo-org-form .za-input-field {
+  width: 100%;
+}
+
+/* Live ZAOrgRenameDialog footer — Cancel + Save right-aligned */
+.mo-org-dialog .za-dialog__footer {
+  justify-content: flex-end;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+  min-height: unset;
+}
+
+.mo-empty {
+  margin: 0;
+  padding: var(--za-pad-xl);
+  text-align: center;
+  color: var(--za-text-secondary);
+  font-size: var(--za-text-md);
+}
+
+.za-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── View toggle (isolated — does not affect list table styles) ── */
+.mo__view-toggle {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  height: 30px;
+  border: 1px solid var(--za-border-2);
+  border-radius: 3px;
+  background: var(--za-bg-canvas);
+  overflow: hidden;
+}
+
+.mo__view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 100%;
+  margin: 0;
+  padding: 5px;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.mo__view-btn--grid {
+  border-inline-start: 1px solid var(--za-border-2);
+}
+
+.mo__view-btn:hover {
+  background: var(--za-bg-hover);
+}
+
+.mo__view-btn--active,
+.mo__view-btn--active:hover {
+  background: var(--za-brand-primary-soft);
+  color: var(--za-brand-primary);
+}
+
+/* ── Card view grid (isolated — list table rules above unchanged) ── */
+.mo__list.mo__list--grid {
+  display: block;
+  --za-home-card-w: 300px;
+}
+
+.mo__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px; /* match home .home-grid inter-card spacing */
+  align-items: flex-start;
+  justify-content: flex-start; /* left-to-right flow; partial rows stay left-aligned */
+  width: 100%;
+}
+
+.mo-card {
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+  width: var(--za-home-card-w);
+  height: var(--za-home-card-h);
+  min-width: var(--za-home-card-w);
+  max-width: var(--za-home-card-w);
+  min-height: var(--za-home-card-h);
+  max-height: var(--za-home-card-h);
+  padding: var(--za-pad-m);
+  border: 1px solid var(--za-home-card-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  box-shadow: none;
+  cursor: pointer;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+  overflow: hidden;
+}
+
+.mo-card:hover,
+.mo-card:focus-within {
+  border-color: var(--za-card-item-border-active);
+  box-shadow: var(--za-home-card-shadow-hover);
+}
+
+.mo-card:focus-visible {
+  outline: none;
+}
+
+/* Figma Default Ribbon Badge — corner clip matches card radius */
+.mo-card > .za-default-ribbon-badge {
+  z-index: 2;
+}
+
+.mo-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  min-height: 48px;
+}
+
+.mo-card__identity {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-m);
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.mo-card__avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-semibold);
+  line-height: 1;
+}
+
+.mo-card__avatar--blue {
+  background: var(--za-brand-primary-soft);
+  color: var(--za-brand-primary);
+}
+
+.mo-card__avatar--teal {
+  background: var(--za-status-info-bg, var(--za-bg-subtle));
+  color: var(--za-status-info, var(--za-brand-primary));
+}
+
+.mo-card__avatar--green {
+  background: var(--za-status-success-bg);
+  color: var(--za-status-success);
+}
+
+.mo-card__avatar--orange {
+  background: var(--za-status-warning-bg, var(--za-bg-subtle));
+  color: var(--za-status-warning, var(--za-text-secondary));
+}
+
+.mo-card__avatar--purple {
+  background: var(--za-bg-subtle);
+  color: var(--za-text-primary);
+}
+
+.mo-card__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-xs);
+  min-width: 0;
+  flex: 1 1 0;
+}
+
+.mo-card__name {
+  margin: 0;
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.mo-card__owned {
+  margin: 0;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: 16px;
+  color: var(--za-text-secondary);
+}
+
+.mo-card__more {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-28);
+  height: var(--za-space-28);
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-xs);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.mo-card__more:hover,
+.mo-card__more:focus-visible {
+  background: var(--za-brand-primary-soft);
+  color: var(--za-brand-primary);
+}
+
+.mo-card__more:focus-visible {
+  outline: 2px solid var(--za-brand-primary);
+  outline-offset: 1px;
+}
+
+.mo-card__divider {
+  width: 100%;
+  height: 1px;
+  background: var(--za-org-table-divider);
+}
+
+.mo-card__stats {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+}
+
+.mo-card__stat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  min-width: 0;
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+}
+
+.mo-card__stat-label {
+  flex-shrink: 0;
+  color: var(--za-text-secondary);
+}
+
+.mo-card__stat-value {
+  min-width: 0;
+  text-align: right;
+  color: var(--za-text-primary);
+}
+
+/* Card ⋮ menu — live `.za-menu-container[elname=moreActionsMenu]` (5px 0 shell, items 0 5px margin / 0 10px pad / 30px) */
+[data-mo-card-menu].popup-menu {
+  width: auto;
+  min-width: 206px;
+  padding: 5px 0;
+}
+
+[data-mo-card-menu] .popup-menu__options {
+  padding: 0;
+  gap: 0;
+}
+
+[data-mo-card-menu] .popup-menu__option {
+  min-height: 30px;
+  margin: 0 5px;
+  padding: 0 10px;
+}
+
+[data-mo-card-menu] .popup-menu__option--line {
+  min-height: 0;
+  margin: 0 5px;
+  padding: var(--za-pad-xs) 10px;
+}

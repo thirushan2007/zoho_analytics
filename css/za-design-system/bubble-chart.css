@@ -1,0 +1,69 @@
+/* ============================================================
+   bubble-chart.css — Bubble / Geo Pie Chart (Figma 8530:40036)
+   ============================================================ */
+
+.za-bubble-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 670px;
+  max-width: 100%;
+  height: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--za-font-sans);
+}
+
+.za-bubble-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.za-bubble-chart__bubble {
+  fill: var(--za-bubble-chart-fill);
+  fill-opacity: var(--za-bubble-chart-fill-opacity);
+  stroke: var(--za-bubble-chart-stroke);
+  stroke-width: var(--za-bubble-chart-stroke-width);
+}
+
+.za-bubble-chart__label {
+  fill: var(--za-bubble-chart-label);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-snug);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+.za-bubble-chart__segment--1 {
+  fill: var(--za-pie-segment-green);
+}
+
+.za-bubble-chart__segment--2 {
+  fill: var(--za-pie-segment-purple);
+}
+
+.za-bubble-chart__segment--3 {
+  fill: var(--za-pie-segment-orange);
+}
+
+.za-bubble-chart__segment--4 {
+  fill: var(--za-pie-segment-blue);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--bubble-chart {
+  grid-template-columns: 140px minmax(670px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--bubble-chart {
+  padding: 10px 0 14px;
+}

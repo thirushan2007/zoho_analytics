@@ -1,0 +1,15 @@
+---
+description: Use icon() and SVG sprites — no external use href for Safari
+globs: js/icons.js,images/icons/**
+alwaysApply: false
+---
+
+# Icons & sprites
+
+- Prefer `icon(id, { size, title? })` from `js/icons.js` for product chrome.
+- Sprites live in `images/icons/*.svg` and are inlined by `loadSprites()` (Safari cannot use external `<use href="file.svg#id">`).
+- `SPRITES` order is precedence — first symbol id wins on collisions.
+- New sprite file → append to `SPRITES` in `js/icons.js`.
+- Omit `title` for decorative icons (default `aria-hidden`); pass `title` when the icon is the accessible name.
+
+Guide: [docs/icons.md](../../docs/icons.md)

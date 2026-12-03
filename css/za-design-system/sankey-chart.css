@@ -1,0 +1,70 @@
+/* ============================================================
+   sankey-chart.css — Sankey chart (Figma 8530:39794)
+   ============================================================ */
+
+.za-sankey-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 670px;
+  max-width: 100%;
+  height: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.za-sankey-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.za-sankey-chart__flow--blue {
+  fill: var(--za-sankey-chart-blue);
+  fill-opacity: var(--za-sankey-chart-flow-opacity);
+}
+
+.za-sankey-chart__flow--orange {
+  fill: var(--za-sankey-chart-orange);
+  fill-opacity: var(--za-sankey-chart-flow-opacity);
+}
+
+.za-sankey-chart__flow--purple {
+  fill: var(--za-sankey-chart-purple);
+  fill-opacity: var(--za-sankey-chart-flow-opacity);
+}
+
+.za-sankey-chart__node--blue {
+  fill: var(--za-sankey-chart-blue);
+}
+
+.za-sankey-chart__node--orange {
+  fill: var(--za-sankey-chart-orange);
+}
+
+.za-sankey-chart__node--purple {
+  fill: var(--za-sankey-chart-purple);
+}
+
+.za-sankey-chart__node--target-tan {
+  fill: var(--za-sankey-chart-target-tan);
+}
+
+.za-sankey-chart__node--target-lavender {
+  fill: var(--za-sankey-chart-target-lavender);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--sankey-chart {
+  grid-template-columns: 140px minmax(670px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--sankey-chart {
+  padding: 10px 0 14px;
+}

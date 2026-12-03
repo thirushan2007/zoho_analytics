@@ -1,0 +1,6223 @@
+{
+  "sourceSystems": [
+    {
+      "id": "crm",
+      "label": "Zoho CRM",
+      "tableCount": 5,
+      "tables": [
+        {
+          "name": "CRM_Accounts",
+          "columnCount": 8,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Account_Name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Industry",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Account_Type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Owner",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Billing_City",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Credit_Terms",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "Modified_Time",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "b2b_account"
+          ],
+          "existingAppMatch": {
+            "sameSystem": [
+              "crm:crm_accounts"
+            ],
+            "nameCollision": [
+              "helpdesk:helpdesk_accounts"
+            ]
+          }
+        },
+        {
+          "name": "CRM_Contacts",
+          "columnCount": 10,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Account_Name",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "First_Name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Last_Name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Email",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Phone",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Loyalty_ID",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Loyalty_Tier",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Home_Store",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Created_Time",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "customer",
+            "customer_identity_map"
+          ],
+          "existingAppMatch": {
+            "sameSystem": [
+              "crm:crm_contacts"
+            ],
+            "nameCollision": [
+              "helpdesk:helpdesk_contacts"
+            ]
+          }
+        },
+        {
+          "name": "CRM_Deals",
+          "columnCount": 8,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Deal_Name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Account_Name",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "Contact_Name",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "Stage",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Amount",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "Closing_Date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "Owner",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [],
+          "existingAppMatch": {
+            "sameSystem": [
+              "crm:crm_deals"
+            ],
+            "nameCollision": []
+          }
+        },
+        {
+          "name": "CRM_Sales_Orders",
+          "columnCount": 7,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "SO_Number",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Account_Name",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "Deal_Name",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "Status",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Grand_Total",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "Due_Date",
+              "type": "Date",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "pos_transaction"
+          ],
+          "existingAppMatch": {
+            "sameSystem": [
+              "crm:crm_sales_orders"
+            ],
+            "nameCollision": []
+          }
+        },
+        {
+          "name": "CRM_Club_Memberships",
+          "columnCount": 8,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Contact",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "Membership_Type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Start_Date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "Expiry_Date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "Renewed_On",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "Status",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "Fee",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "club_membership"
+          ],
+          "existingAppMatch": null
+        }
+      ]
+    },
+    {
+      "id": "hs",
+      "label": "HubSpot",
+      "tableCount": 5,
+      "tables": [
+        {
+          "name": "HS_contacts",
+          "columnCount": 10,
+          "pk": [
+            "vid"
+          ],
+          "columns": [
+            {
+              "name": "vid",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "email",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "firstname",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "lastname",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "phone",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "loyalty_id",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "associatedcompanyid",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lifecyclestage",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "hs_email_optout",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "createdate",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "customer_identity_map"
+          ],
+          "existingAppMatch": {
+            "sameSystem": [],
+            "nameCollision": [
+              "crm:crm_contacts",
+              "helpdesk:helpdesk_contacts"
+            ]
+          }
+        },
+        {
+          "name": "HS_companies",
+          "columnCount": 4,
+          "pk": [
+            "companyId"
+          ],
+          "columns": [
+            {
+              "name": "companyId",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "domain",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "industry",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [],
+          "existingAppMatch": null
+        },
+        {
+          "name": "HS_campaigns",
+          "columnCount": 7,
+          "pk": [
+            "campaignId"
+          ],
+          "columns": [
+            {
+              "name": "campaignId",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "startDate",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "endDate",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "budget",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "promo_code",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "campaign"
+          ],
+          "existingAppMatch": {
+            "sameSystem": [],
+            "nameCollision": [
+              "crm:crm_campaigns"
+            ]
+          }
+        },
+        {
+          "name": "HS_marketing_emails",
+          "columnCount": 6,
+          "pk": [
+            "emailId"
+          ],
+          "columns": [
+            {
+              "name": "emailId",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "campaignId",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "subject",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "channel",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "publishDate",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "campaign"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "HS_email_events",
+          "columnCount": 5,
+          "pk": [
+            "eventId"
+          ],
+          "columns": [
+            {
+              "name": "eventId",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "emailId",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "recipient_vid",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "created",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "campaign_touch"
+          ],
+          "existingAppMatch": null
+        }
+      ]
+    },
+    {
+      "id": "desk",
+      "label": "Zoho Desk",
+      "tableCount": 5,
+      "tables": [
+        {
+          "name": "DESK_Tickets",
+          "columnCount": 17,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "ticketNumber",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "contactId",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "departmentId",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "assigneeId",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "channel",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "category",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "subCategory",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "priority",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "status",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "createdTime",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "closedTime",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "dueDate",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "cf_store_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "cf_sku",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "cf_lot_number",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "cf_refund_amount",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "support_ticket"
+          ],
+          "existingAppMatch": {
+            "sameSystem": [
+              "helpdesk:helpdesk_tickets"
+            ],
+            "nameCollision": []
+          }
+        },
+        {
+          "name": "DESK_Contacts",
+          "columnCount": 5,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "email",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "phone",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "crm_contact_id",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "accountId",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "customer_identity_map"
+          ],
+          "existingAppMatch": {
+            "sameSystem": [
+              "helpdesk:helpdesk_contacts"
+            ],
+            "nameCollision": [
+              "crm:crm_contacts"
+            ]
+          }
+        },
+        {
+          "name": "DESK_Agents",
+          "columnCount": 4,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "emailId",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "role",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [],
+          "existingAppMatch": {
+            "sameSystem": [
+              "helpdesk:helpdesk_agents"
+            ],
+            "nameCollision": []
+          }
+        },
+        {
+          "name": "DESK_Departments",
+          "columnCount": 2,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "name",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [],
+          "existingAppMatch": {
+            "sameSystem": [
+              "helpdesk:helpdesk_departments"
+            ],
+            "nameCollision": []
+          }
+        },
+        {
+          "name": "DESK_Customer_Happiness",
+          "columnCount": 5,
+          "pk": [
+            "id"
+          ],
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "ticketId",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "rating",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "feedback",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "createdTime",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "support_ticket"
+          ],
+          "existingAppMatch": null
+        }
+      ]
+    },
+    {
+      "id": "sapmm",
+      "label": "SAP inventory and purchasing",
+      "tableCount": 17,
+      "tables": [
+        {
+          "name": "SAP_T001W",
+          "columnCount": 6,
+          "pk": [
+            "WERKS"
+          ],
+          "columns": [
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "NAME1",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "VLFKZ",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "REGIO",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "LAND1",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "ORT01",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "dim_market",
+            "dim_location"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_LFA1",
+          "columnCount": 5,
+          "pk": [
+            "LIFNR"
+          ],
+          "columns": [
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "NAME1",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "LAND1",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "KTOKK",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "ZTERM",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "dim_supplier"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_MARA",
+          "columnCount": 7,
+          "pk": [
+            "MATNR"
+          ],
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "MATKL",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "PRDHA",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "MEINS",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "EAN11",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "XCHPF",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "MHDHB",
+              "type": "Number",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "dim_product_hierarchy",
+            "dim_item"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_MAKT",
+          "columnCount": 3,
+          "pk": [],
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "SPRAS",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "MAKTX",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "dim_item"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_MCH1",
+          "columnCount": 7,
+          "pk": [
+            "CHARG"
+          ],
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "LICHA",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "HSDAT",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "VFDAT",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "HERKL",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "lot"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_BATCH_CLASS",
+          "columnCount": 4,
+          "pk": [],
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "ATNAM",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "ATWRT",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "dim_grade",
+            "qa_inspection",
+            "lot"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_MCHB",
+          "columnCount": 7,
+          "pk": [],
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "LGORT",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "CLABS",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "CINSM",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "CSPEM",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "inventory_daily"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_EINA",
+          "columnCount": 5,
+          "pk": [
+            "INFNR"
+          ],
+          "columns": [
+            {
+              "name": "INFNR",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "IDNLF",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "MEINS",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "ref_vendor_item_xref",
+            "supplier_contract"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_EINE",
+          "columnCount": 6,
+          "pk": [],
+          "columns": [
+            {
+              "name": "INFNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "EKORG",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "NETPR",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "PEINH",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "APLFZ",
+              "type": "Number",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "supplier_contract"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_EKKO",
+          "columnCount": 6,
+          "pk": [
+            "EBELN"
+          ],
+          "columns": [
+            {
+              "name": "EBELN",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "BSART",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "RESWK",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "BEDAT",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "EKORG",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "purchase_order",
+            "store_order_line"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_EKPO",
+          "columnCount": 8,
+          "pk": [
+            "EBELN",
+            "EBELP"
+          ],
+          "columns": [
+            {
+              "name": "EBELN",
+              "type": "Text",
+              "key": "PKFK"
+            },
+            {
+              "name": "EBELP",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "MENGE",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "MEINS",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "NETPR",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "EKET_EINDT",
+              "type": "Date",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "purchase_order_line",
+            "store_order_line"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_LIKP",
+          "columnCount": 8,
+          "pk": [
+            "VBELN"
+          ],
+          "columns": [
+            {
+              "name": "VBELN",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "LFART",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "KUNNR",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "LFDAT",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "WADAT_IST",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "BOLNR",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "TRAID",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "asn_line",
+            "store_shipment"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_LIPS",
+          "columnCount": 9,
+          "pk": [
+            "VBELN",
+            "POSNR"
+          ],
+          "columns": [
+            {
+              "name": "VBELN",
+              "type": "Text",
+              "key": "PKFK"
+            },
+            {
+              "name": "POSNR",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "LFIMG",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "VRKME",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "VGBEL",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "VGPOS",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "asn_line",
+            "store_shipment"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_MATDOC",
+          "columnCount": 13,
+          "pk": [
+            "MBLNR",
+            "ZEILE"
+          ],
+          "columns": [
+            {
+              "name": "MBLNR",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "ZEILE",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "BWART",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "LGORT",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "MENGE",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "DMBTR",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "BUDAT",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "EBELN",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "VBELN_IM",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "USNAM",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "receipt_line",
+            "cycle_count",
+            "write_off"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_QALS",
+          "columnCount": 8,
+          "pk": [
+            "PRUEFLOS"
+          ],
+          "columns": [
+            {
+              "name": "PRUEFLOS",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "MBLNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "LOSMENGE",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "ENSTEHDAT",
+              "type": "Date",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "qa_inspection"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_QAVE",
+          "columnCount": 5,
+          "pk": [],
+          "columns": [
+            {
+              "name": "PRUEFLOS",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "VCODE",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "VAUSWAHLMG",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "VDATUM",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "VNAME",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "qa_inspection"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_EWM_ORDIM_C",
+          "columnCount": 12,
+          "pk": [
+            "TANUM"
+          ],
+          "columns": [
+            {
+              "name": "TANUM",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "LGNUM",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "PROCTY",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "VSOLA",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "NISTA",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "VLTYP",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "NLTYP",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "CONFIRMED_AT",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "CONFIRMED_BY",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "REFDOC",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "storage_zone",
+            "dc_pick"
+          ],
+          "existingAppMatch": null
+        }
+      ]
+    },
+    {
+      "id": "sapfi",
+      "label": "SAP finance",
+      "tableCount": 5,
+      "tables": [
+        {
+          "name": "SAP_RBKP",
+          "columnCount": 9,
+          "pk": [
+            "BELNR"
+          ],
+          "columns": [
+            {
+              "name": "BELNR",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "GJAHR",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "BLART",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "BLDAT",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "BUDAT",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "RMWWR",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "XRECH",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "ZFBDT",
+              "type": "Date",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "supplier_invoice_line",
+            "vendor_funding"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_RSEG",
+          "columnCount": 8,
+          "pk": [
+            "BELNR",
+            "BUZEI"
+          ],
+          "columns": [
+            {
+              "name": "BELNR",
+              "type": "Text",
+              "key": "PKFK"
+            },
+            {
+              "name": "BUZEI",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "EBELN",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "EBELP",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "MENGE",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "WRBTR",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "LFBNR",
+              "type": "Text",
+              "key": "FK"
+            }
+          ],
+          "landsIn": [
+            "supplier_invoice_line"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_ACDOCA",
+          "columnCount": 12,
+          "pk": [
+            "BELNR",
+            "DOCLN"
+          ],
+          "columns": [
+            {
+              "name": "BELNR",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "DOCLN",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "RLDNR",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "RBUKRS",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "GJAHR",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "RACCT",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "RCNTR",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "PRCTR",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "PS_POSID",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "BUDAT",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "HSL",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "pl_fact",
+            "capex_project"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_ACDOCP",
+          "columnCount": 7,
+          "pk": [
+            "PLAN_ID"
+          ],
+          "columns": [
+            {
+              "name": "PLAN_ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "CATEGORY",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "RACCT",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "PRCTR",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "FISCYEARPER",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "HSL",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "pl_fact"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SAP_SKA1",
+          "columnCount": 5,
+          "pk": [
+            "SAKNR"
+          ],
+          "columns": [
+            {
+              "name": "SAKNR",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "KTOPL",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "TXT50",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "XBILK",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "GVTYP",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "dim_gl_account"
+          ],
+          "existingAppMatch": null
+        }
+      ]
+    },
+    {
+      "id": "sf",
+      "label": "Snowflake POS",
+      "tableCount": 5,
+      "tables": [
+        {
+          "name": "SF_POS_TRANSACTION_HEADER",
+          "columnCount": 8,
+          "pk": [
+            "TXN_ID"
+          ],
+          "columns": [
+            {
+              "name": "TXN_ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "STORE_CODE",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "BUSINESS_DATE",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "TXN_TS",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "REGISTER_ID",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "LOYALTY_ID",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "CHANNEL",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "TOTAL_AMT",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "customer_identity_map",
+            "pos_transaction"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SF_POS_TRANSACTION_LINE",
+          "columnCount": 10,
+          "pk": [
+            "TXN_ID",
+            "LINE_NO"
+          ],
+          "columns": [
+            {
+              "name": "TXN_ID",
+              "type": "Text",
+              "key": "PKFK"
+            },
+            {
+              "name": "LINE_NO",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "UPC",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "PLU",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "QTY",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "WEIGHT_LB",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "UNIT_PRICE",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "DISCOUNT_AMT",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "PROMO_CODE",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "EXT_AMT",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "pos_transaction_line"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SF_POS_TENDER",
+          "columnCount": 4,
+          "pk": [],
+          "columns": [
+            {
+              "name": "TXN_ID",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "TENDER_SEQ",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "TENDER_TYPE",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "AMOUNT",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "pos_transaction"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SF_POS_PROMOTION",
+          "columnCount": 8,
+          "pk": [
+            "PROMO_CODE"
+          ],
+          "columns": [
+            {
+              "name": "PROMO_CODE",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "PROMO_NAME",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "PROMO_TYPE",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "DISCOUNT_PCT",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "START_DATE",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "END_DATE",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "VENDOR_FUNDED",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "VENDOR_ID",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "promotion"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "SF_STORE_TRAFFIC",
+          "columnCount": 6,
+          "pk": [],
+          "columns": [
+            {
+              "name": "STORE_CODE",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "BUSINESS_DATE",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "HOUR",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "ENTRIES",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "EXITS",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "SENSOR_ID",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "store_footfall"
+          ],
+          "existingAppMatch": null
+        }
+      ]
+    },
+    {
+      "id": "az",
+      "label": "Azure app and OMS",
+      "tableCount": 7,
+      "tables": [
+        {
+          "name": "AZ_APP_USERS",
+          "columnCount": 6,
+          "pk": [
+            "app_user_id"
+          ],
+          "columns": [
+            {
+              "name": "app_user_id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "loyalty_id",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "email_hash",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "phone_hash",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "signup_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "os",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "customer_identity_map"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "AZ_APP_SESSIONS",
+          "columnCount": 6,
+          "pk": [
+            "session_id"
+          ],
+          "columns": [
+            {
+              "name": "session_id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "app_user_id",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "start_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "end_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "store_checkin_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "device",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "app_event"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "AZ_APP_EVENTS",
+          "columnCount": 6,
+          "pk": [
+            "event_id"
+          ],
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "session_id",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "event_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "event_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "sku",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "payload_json",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "app_event"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "AZ_OMS_ORDERS",
+          "columnCount": 10,
+          "pk": [
+            "order_id"
+          ],
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "app_user_id",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "store_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "order_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "fulfillment_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "slot_start",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "slot_end",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "order_total",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "delivery_fee",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "status",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "online_order"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "AZ_OMS_ORDER_LINES",
+          "columnCount": 8,
+          "pk": [
+            "order_id",
+            "line_no"
+          ],
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "Text",
+              "key": "PKFK"
+            },
+            {
+              "name": "line_no",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "sku",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "qty_ordered",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "qty_picked",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "sub_sku",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "sub_accepted",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "picker_id",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "online_order_line"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "AZ_OMS_FULFILLMENT_EVENTS",
+          "columnCount": 4,
+          "pk": [
+            "event_id"
+          ],
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "order_id",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "event_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "event_ts",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "online_order"
+          ],
+          "existingAppMatch": null
+        },
+        {
+          "name": "AZ_SUPPLIER_ASN_FILES",
+          "columnCount": 5,
+          "pk": [
+            "file_row_id"
+          ],
+          "columns": [
+            {
+              "name": "file_row_id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "blob_path",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "supplier_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "raw_line",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "landed_at",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "landsIn": [
+            "raw_supplier_asn",
+            "asn_line"
+          ],
+          "existingAppMatch": null
+        }
+      ]
+    }
+  ],
+  "conformedAreas": [
+    {
+      "id": "core",
+      "label": "Core dimensions",
+      "tableCount": 8,
+      "tables": [
+        {
+          "name": "dim_date",
+          "columnCount": 8,
+          "pk": [
+            "date_key"
+          ],
+          "columns": [
+            {
+              "name": "date_key",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "cal_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "fiscal_year",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "fiscal_quarter",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "fiscal_month",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "fiscal_week",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "day_of_week",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "is_holiday",
+              "type": "Boolean",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "Generated calendar",
+          "isGap": false
+        },
+        {
+          "name": "dim_market",
+          "columnCount": 5,
+          "pk": [
+            "market_id"
+          ],
+          "columns": [
+            {
+              "name": "market_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "market_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "region_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "segment_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "regional_cfo_id",
+              "type": "Number",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_T001W (REGIO) + regional mapping",
+          "isGap": false
+        },
+        {
+          "name": "dim_location",
+          "columnCount": 12,
+          "pk": [
+            "location_id"
+          ],
+          "columns": [
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "location_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "location_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "market_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "open_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "is_comp",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "selling_sq_ft",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "dock_door_count",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "automation_level",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "latitude",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "longitude",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_T001W",
+          "isGap": false
+        },
+        {
+          "name": "dim_product_hierarchy",
+          "columnCount": 4,
+          "pk": [
+            "subcategory_id"
+          ],
+          "columns": [
+            {
+              "name": "subcategory_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "subcategory_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "category_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "department_name",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_MARA (MATKL, PRDHA)",
+          "isGap": false
+        },
+        {
+          "name": "dim_grade",
+          "columnCount": 5,
+          "pk": [
+            "grade_code"
+          ],
+          "columns": [
+            {
+              "name": "grade_code",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "grade_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "grade_rank",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "applies_to",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "description",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_BATCH_CLASS values + SME grade standard",
+          "isGap": false
+        },
+        {
+          "name": "dim_item",
+          "columnCount": 14,
+          "pk": [
+            "item_id"
+          ],
+          "columns": [
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "sku",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "gtin",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "plu",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "item_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "subcategory_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "variety",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "grade_code",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "size_count",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "pack_desc",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "uom",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "is_catch_weight",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "shelf_life_days",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "retail_price",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_MARA, SAP_MAKT",
+          "isGap": false
+        },
+        {
+          "name": "dim_supplier",
+          "columnCount": 6,
+          "pk": [
+            "supplier_id"
+          ],
+          "columns": [
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "supplier_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "supplier_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "country",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "supplier_tier",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "payment_terms_days",
+              "type": "Number",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_LFA1",
+          "isGap": false
+        },
+        {
+          "name": "dim_gl_account",
+          "columnCount": 5,
+          "pk": [
+            "gl_account_id"
+          ],
+          "columns": [
+            {
+              "name": "gl_account_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "account_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "statement",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "pl_line",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "is_four_wall",
+              "type": "Boolean",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_SKA1",
+          "isGap": false
+        }
+      ]
+    },
+    {
+      "id": "ref",
+      "label": "Reference and mapping",
+      "tableCount": 3,
+      "tables": [
+        {
+          "name": "ref_supplier_grade_map",
+          "columnCount": 7,
+          "pk": [
+            "map_id"
+          ],
+          "columns": [
+            {
+              "name": "map_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "supplier_grade_text",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "grade_code",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "standard_source",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "approved_by",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "effective_from",
+              "type": "Date",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SME-maintained mapping",
+          "isGap": false
+        },
+        {
+          "name": "ref_vendor_item_xref",
+          "columnCount": 7,
+          "pk": [
+            "xref_id"
+          ],
+          "columns": [
+            {
+              "name": "xref_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "vendor_item_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "case_pack_qty",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "effective_from",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "effective_to",
+              "type": "Date",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_EINA (IDNLF)",
+          "isGap": false
+        },
+        {
+          "name": "ref_item_synonym",
+          "columnCount": 5,
+          "pk": [
+            "synonym_id"
+          ],
+          "columns": [
+            {
+              "name": "synonym_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "synonym_text",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "canonical_term",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "attribute",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            }
+          ],
+          "sourcedFrom": "SME-maintained vocabulary",
+          "isGap": false
+        }
+      ]
+    },
+    {
+      "id": "supply",
+      "label": "Supply and inbound",
+      "tableCount": 10,
+      "tables": [
+        {
+          "name": "supplier_contract",
+          "columnCount": 8,
+          "pk": [
+            "contract_id"
+          ],
+          "columns": [
+            {
+              "name": "contract_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "contract_grade_code",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "contract_unit_price",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "lead_time_days",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "start_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "end_date",
+              "type": "Date",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_EINA, SAP_EINE",
+          "isGap": false
+        },
+        {
+          "name": "purchase_order",
+          "columnCount": 6,
+          "pk": [
+            "po_id"
+          ],
+          "columns": [
+            {
+              "name": "po_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "dest_location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "order_date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "promised_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "po_status",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_EKKO",
+          "isGap": false
+        },
+        {
+          "name": "purchase_order_line",
+          "columnCount": 7,
+          "pk": [
+            "po_line_id"
+          ],
+          "columns": [
+            {
+              "name": "po_line_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "po_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "contract_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "ordered_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "ordered_grade_code",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "unit_cost",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_EKPO",
+          "isGap": false
+        },
+        {
+          "name": "raw_supplier_asn",
+          "columnCount": 11,
+          "pk": [
+            "raw_row_id"
+          ],
+          "columns": [
+            {
+              "name": "raw_row_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "source_file",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "supplier_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "vendor_item_code",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "description_raw",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "grade_raw",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "qty_raw",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "weight_raw",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "ship_date_raw",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "po_ref",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "loaded_at",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "AZ_SUPPLIER_ASN_FILES",
+          "isGap": false
+        },
+        {
+          "name": "asn_line",
+          "columnCount": 11,
+          "pk": [
+            "asn_line_id"
+          ],
+          "columns": [
+            {
+              "name": "asn_line_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "asn_number",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "raw_row_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "po_line_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "trailer_visit_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "ship_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "shipped_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "shipped_weight_kg",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "declared_grade_code",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "lot_number",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_LIKP, SAP_LIPS, AZ_SUPPLIER_ASN_FILES",
+          "isGap": false
+        },
+        {
+          "name": "trailer_visit",
+          "columnCount": 10,
+          "pk": [
+            "trailer_visit_id"
+          ],
+          "columns": [
+            {
+              "name": "trailer_visit_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "carrier_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "direction",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "appointment_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "check_in_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "door_number",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "unload_start_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "unload_end_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "check_out_ts",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "GAP: yard data (SAP EWM yard or a yard app)",
+          "isGap": true
+        },
+        {
+          "name": "receipt_line",
+          "columnCount": 13,
+          "pk": [
+            "receipt_line_id"
+          ],
+          "columns": [
+            {
+              "name": "receipt_line_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "receipt_number",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "asn_line_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "trailer_visit_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "received_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "received_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "received_weight_kg",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "rejected_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "putaway_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "receiver_id",
+              "type": "Number",
+              "key": "FK"
+            }
+          ],
+          "sourcedFrom": "SAP_MATDOC (movement type 101)",
+          "isGap": false
+        },
+        {
+          "name": "qa_inspection",
+          "columnCount": 9,
+          "pk": [
+            "inspection_id"
+          ],
+          "columns": [
+            {
+              "name": "inspection_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "receipt_line_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "inspected_grade_code",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "ripeness_stage",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "temp_at_receipt_c",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "defect_pct",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "result",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "inspector_id",
+              "type": "Number",
+              "key": "FK"
+            }
+          ],
+          "sourcedFrom": "SAP_QALS, SAP_QAVE, SAP_BATCH_CLASS",
+          "isGap": false
+        },
+        {
+          "name": "receipt_exception",
+          "columnCount": 7,
+          "pk": [
+            "exception_id"
+          ],
+          "columns": [
+            {
+              "name": "exception_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "raw_row_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "exception_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "detail",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "status",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "resolved_by",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "resolved_ts",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "Generated by pipeline P1",
+          "isGap": false
+        },
+        {
+          "name": "lot",
+          "columnCount": 8,
+          "pk": [
+            "lot_id"
+          ],
+          "columns": [
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "lot_number",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "grade_code",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "pack_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "expiry_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "country_of_origin",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_MCH1, SAP_BATCH_CLASS",
+          "isGap": false
+        }
+      ]
+    },
+    {
+      "id": "inv",
+      "label": "Inventory",
+      "tableCount": 5,
+      "tables": [
+        {
+          "name": "storage_zone",
+          "columnCount": 5,
+          "pk": [
+            "zone_id"
+          ],
+          "columns": [
+            {
+              "name": "zone_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "zone_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "temp_class",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "capacity_positions",
+              "type": "Number",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_EWM_ORDIM_C (storage types)",
+          "isGap": false
+        },
+        {
+          "name": "inventory_daily",
+          "columnCount": 12,
+          "pk": [
+            "snapshot_id"
+          ],
+          "columns": [
+            {
+              "name": "snapshot_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "zone_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "on_hand_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "reserved_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "available_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "on_order_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "unit_cost",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "positions_used",
+              "type": "Number",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_MCHB (daily snapshot)",
+          "isGap": false
+        },
+        {
+          "name": "cycle_count",
+          "columnCount": 9,
+          "pk": [
+            "count_id"
+          ],
+          "columns": [
+            {
+              "name": "count_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "system_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "counted_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "variance_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "variance_cost",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_MATDOC (movement types 701/702)",
+          "isGap": false
+        },
+        {
+          "name": "write_off",
+          "columnCount": 9,
+          "pk": [
+            "write_off_id"
+          ],
+          "columns": [
+            {
+              "name": "write_off_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "cost_value",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "retail_value",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "cause",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_MATDOC (movement type 551)",
+          "isGap": false
+        },
+        {
+          "name": "shelf_observation",
+          "columnCount": 8,
+          "pk": [
+            "observation_id"
+          ],
+          "columns": [
+            {
+              "name": "observation_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "observed_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "on_shelf",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "system_on_hand",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "planogram_ok",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "source",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "GAP: shelf audits or a store associate app",
+          "isGap": true
+        }
+      ]
+    },
+    {
+      "id": "out",
+      "label": "DC outbound",
+      "tableCount": 3,
+      "tables": [
+        {
+          "name": "store_order_line",
+          "columnCount": 11,
+          "pk": [
+            "store_order_line_id"
+          ],
+          "columns": [
+            {
+              "name": "store_order_line_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "store_order_number",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "shipment_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "store_location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "dc_location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "order_date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "requested_delivery_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "ordered_cases",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "shipped_cases",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "cut_reason",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_EKKO, SAP_EKPO (stock transport orders)",
+          "isGap": false
+        },
+        {
+          "name": "dc_pick",
+          "columnCount": 10,
+          "pk": [
+            "pick_id"
+          ],
+          "columns": [
+            {
+              "name": "pick_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "store_order_line_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "zone_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "associate_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "pick_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "picked_cases",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "pick_error",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "fefo_ok",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "automated",
+              "type": "Boolean",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_EWM_ORDIM_C",
+          "isGap": false
+        },
+        {
+          "name": "store_shipment",
+          "columnCount": 10,
+          "pk": [
+            "shipment_id"
+          ],
+          "columns": [
+            {
+              "name": "shipment_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "trailer_visit_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "dc_location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "store_location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "planned_dispatch_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "actual_dispatch_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "delivered_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "cube_util_pct",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "perfect_order",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "failure_reason",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_LIKP, SAP_LIPS (outbound deliveries)",
+          "isGap": false
+        }
+      ]
+    },
+    {
+      "id": "com",
+      "label": "Store commerce",
+      "tableCount": 11,
+      "tables": [
+        {
+          "name": "customer",
+          "columnCount": 10,
+          "pk": [
+            "customer_id"
+          ],
+          "columns": [
+            {
+              "name": "customer_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "customer_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "loyalty_id",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "loyalty_tier",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "is_club_member",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "b2b_account_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "home_location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "email_hash",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "phone_hash",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "signup_date",
+              "type": "Date",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "CRM_Contacts",
+          "isGap": false
+        },
+        {
+          "name": "customer_identity_map",
+          "columnCount": 7,
+          "pk": [
+            "identity_id"
+          ],
+          "columns": [
+            {
+              "name": "identity_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "customer_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "source_system",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "source_key",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "match_method",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "match_confidence",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "matched_at",
+              "type": "DateTime",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "CRM_Contacts, HS_contacts, DESK_Contacts, AZ_APP_USERS, SF_POS_TRANSACTION_HEADER",
+          "isGap": false
+        },
+        {
+          "name": "b2b_account",
+          "columnCount": 6,
+          "pk": [
+            "b2b_account_id"
+          ],
+          "columns": [
+            {
+              "name": "b2b_account_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "account_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "industry",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "account_manager",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "credit_terms_days",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "crm_account_id",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "CRM_Accounts",
+          "isGap": false
+        },
+        {
+          "name": "club_membership",
+          "columnCount": 7,
+          "pk": [
+            "membership_id"
+          ],
+          "columns": [
+            {
+              "name": "membership_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "customer_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "start_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "expiry_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "renewed_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "status",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "annual_fee",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "CRM_Club_Memberships",
+          "isGap": false
+        },
+        {
+          "name": "pos_transaction",
+          "columnCount": 8,
+          "pk": [
+            "transaction_id"
+          ],
+          "columns": [
+            {
+              "name": "transaction_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "transaction_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "customer_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "channel",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "register_id",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "tender_type",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SF_POS_TRANSACTION_HEADER, SF_POS_TENDER, CRM_Sales_Orders (B2B channel)",
+          "isGap": false
+        },
+        {
+          "name": "pos_transaction_line",
+          "columnCount": 12,
+          "pk": [
+            "line_id"
+          ],
+          "columns": [
+            {
+              "name": "line_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "transaction_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_attribution",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "promo_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "weight_kg",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "unit_price",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "discount_amt",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "net_amount",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "cost_amount",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SF_POS_TRANSACTION_LINE (lot inferred)",
+          "isGap": false
+        },
+        {
+          "name": "store_footfall",
+          "columnCount": 6,
+          "pk": [
+            "footfall_id"
+          ],
+          "columns": [
+            {
+              "name": "footfall_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "hour",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "visitor_count",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "loyalty_checkins",
+              "type": "Number",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SF_STORE_TRAFFIC",
+          "isGap": false
+        },
+        {
+          "name": "app_event",
+          "columnCount": 8,
+          "pk": [
+            "event_id"
+          ],
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "customer_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "session_id",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "event_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "event_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "device",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "AZ_APP_SESSIONS, AZ_APP_EVENTS",
+          "isGap": false
+        },
+        {
+          "name": "promotion",
+          "columnCount": 8,
+          "pk": [
+            "promo_id"
+          ],
+          "columns": [
+            {
+              "name": "promo_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "promo_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "promo_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "discount_pct",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "start_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "end_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "vendor_funded",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "FK"
+            }
+          ],
+          "sourcedFrom": "SF_POS_PROMOTION",
+          "isGap": false
+        },
+        {
+          "name": "campaign",
+          "columnCount": 8,
+          "pk": [
+            "campaign_id"
+          ],
+          "columns": [
+            {
+              "name": "campaign_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "campaign_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "channel",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "promo_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "target_segment",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "start_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "end_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "budget",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "HS_campaigns, HS_marketing_emails",
+          "isGap": false
+        },
+        {
+          "name": "campaign_touch",
+          "columnCount": 7,
+          "pk": [
+            "touch_id"
+          ],
+          "columns": [
+            {
+              "name": "touch_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "campaign_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "customer_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "sent_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "opened",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "clicked",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "converted_transaction_id",
+              "type": "Number",
+              "key": "FK"
+            }
+          ],
+          "sourcedFrom": "HS_email_events",
+          "isGap": false
+        }
+      ]
+    },
+    {
+      "id": "sup",
+      "label": "Customer support",
+      "tableCount": 1,
+      "tables": [
+        {
+          "name": "support_ticket",
+          "columnCount": 16,
+          "pk": [
+            "ticket_id"
+          ],
+          "columns": [
+            {
+              "name": "ticket_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "desk_ticket_number",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "customer_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "created_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "channel",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "category",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "priority",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "status",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "first_response_mins",
+              "type": "Number",
+              "key": null
+            },
+            {
+              "name": "resolution_hrs",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "sla_breached",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "happiness_rating",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "refund_amount",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "DESK_Tickets, DESK_Customer_Happiness",
+          "isGap": false
+        }
+      ]
+    },
+    {
+      "id": "onl",
+      "label": "Online",
+      "tableCount": 2,
+      "tables": [
+        {
+          "name": "online_order",
+          "columnCount": 14,
+          "pk": [
+            "online_order_id"
+          ],
+          "columns": [
+            {
+              "name": "online_order_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "customer_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "fulfill_location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "order_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "fulfillment_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "slot_start_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "slot_end_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "ready_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "customer_arrival_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "handover_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "delivered_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "order_value",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "delivery_cost",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "status",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "AZ_OMS_ORDERS, AZ_OMS_FULFILLMENT_EVENTS",
+          "isGap": false
+        },
+        {
+          "name": "online_order_line",
+          "columnCount": 8,
+          "pk": [
+            "online_line_id"
+          ],
+          "columns": [
+            {
+              "name": "online_line_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "online_order_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "ordered_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "picked_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "substitute_item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "substitution_accepted",
+              "type": "Boolean",
+              "key": null
+            },
+            {
+              "name": "picker_id",
+              "type": "Number",
+              "key": "FK"
+            }
+          ],
+          "sourcedFrom": "AZ_OMS_ORDER_LINES",
+          "isGap": false
+        }
+      ]
+    },
+    {
+      "id": "wf",
+      "label": "Workforce",
+      "tableCount": 3,
+      "tables": [
+        {
+          "name": "associate",
+          "columnCount": 7,
+          "pk": [
+            "associate_id"
+          ],
+          "columns": [
+            {
+              "name": "associate_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "job_role",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "work_area",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "hire_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "termination_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "hourly_rate",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "GAP: HR system",
+          "isGap": true
+        },
+        {
+          "name": "shift_labor",
+          "columnCount": 12,
+          "pk": [
+            "shift_id"
+          ],
+          "columns": [
+            {
+              "name": "shift_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "associate_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "work_area",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "sched_start_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "sched_end_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "actual_start_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "actual_end_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "hours_worked",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "overtime_hours",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "labor_cost",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "GAP: workforce management system",
+          "isGap": true
+        },
+        {
+          "name": "safety_incident",
+          "columnCount": 7,
+          "pk": [
+            "incident_id"
+          ],
+          "columns": [
+            {
+              "name": "incident_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "associate_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "incident_ts",
+              "type": "DateTime",
+              "key": null
+            },
+            {
+              "name": "incident_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "severity",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "lost_time",
+              "type": "Boolean",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "GAP: HR or EHS system",
+          "isGap": true
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "label": "Finance",
+      "tableCount": 4,
+      "tables": [
+        {
+          "name": "pl_fact",
+          "columnCount": 7,
+          "pk": [
+            "pl_id"
+          ],
+          "columns": [
+            {
+              "name": "pl_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "date_key",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "gl_account_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "cost_center",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "scenario",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "amount",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_ACDOCA (actual), SAP_ACDOCP (plan)",
+          "isGap": false
+        },
+        {
+          "name": "supplier_invoice_line",
+          "columnCount": 12,
+          "pk": [
+            "invoice_line_id"
+          ],
+          "columns": [
+            {
+              "name": "invoice_line_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "invoice_number",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "po_line_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "receipt_line_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "item_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "invoice_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "due_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "paid_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "billed_qty",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "billed_grade_code",
+              "type": "Text",
+              "key": "FK"
+            },
+            {
+              "name": "billed_unit_price",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_RBKP, SAP_RSEG",
+          "isGap": false
+        },
+        {
+          "name": "vendor_funding",
+          "columnCount": 10,
+          "pk": [
+            "funding_id"
+          ],
+          "columns": [
+            {
+              "name": "funding_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "supplier_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "invoice_line_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "lot_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "funding_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "reason",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "amount",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "raised_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "recovered_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "status",
+              "type": "Text",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_RBKP debit memos + pipeline P6",
+          "isGap": false
+        },
+        {
+          "name": "capex_project",
+          "columnCount": 8,
+          "pk": [
+            "project_id"
+          ],
+          "columns": [
+            {
+              "name": "project_id",
+              "type": "Number",
+              "key": "PK"
+            },
+            {
+              "name": "location_id",
+              "type": "Number",
+              "key": "FK"
+            },
+            {
+              "name": "project_name",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "investment_type",
+              "type": "Text",
+              "key": null
+            },
+            {
+              "name": "plan_amount",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "actual_amount",
+              "type": "Decimal",
+              "key": null
+            },
+            {
+              "name": "start_date",
+              "type": "Date",
+              "key": null
+            },
+            {
+              "name": "expected_roi_pct",
+              "type": "Decimal",
+              "key": null
+            }
+          ],
+          "sourcedFrom": "SAP_ACDOCA (WBS element)",
+          "isGap": false
+        }
+      ]
+    },
+    {
+      "id": "trace",
+      "label": "Lot traceability",
+      "tableCount": 0,
+      "tables": []
+    }
+  ],
+  "joins": [
+    {
+      "parent": "CRM_Accounts",
+      "child": "CRM_Contacts",
+      "column": "Account_Name"
+    },
+    {
+      "parent": "CRM_Accounts",
+      "child": "CRM_Deals",
+      "column": "Account_Name"
+    },
+    {
+      "parent": "CRM_Contacts",
+      "child": "CRM_Deals",
+      "column": "Contact_Name"
+    },
+    {
+      "parent": "CRM_Accounts",
+      "child": "CRM_Sales_Orders",
+      "column": "Account_Name"
+    },
+    {
+      "parent": "CRM_Deals",
+      "child": "CRM_Sales_Orders",
+      "column": "Deal_Name"
+    },
+    {
+      "parent": "CRM_Contacts",
+      "child": "CRM_Club_Memberships",
+      "column": "Contact"
+    },
+    {
+      "parent": "DESK_Contacts",
+      "child": "DESK_Tickets",
+      "column": "contactId"
+    },
+    {
+      "parent": "DESK_Departments",
+      "child": "DESK_Tickets",
+      "column": "departmentId"
+    },
+    {
+      "parent": "DESK_Agents",
+      "child": "DESK_Tickets",
+      "column": "assigneeId"
+    },
+    {
+      "parent": "DESK_Tickets",
+      "child": "DESK_Customer_Happiness",
+      "column": "ticketId"
+    },
+    {
+      "parent": "CRM_Contacts",
+      "child": "DESK_Contacts",
+      "column": "crm_contact_id"
+    },
+    {
+      "parent": "HS_companies",
+      "child": "HS_contacts",
+      "column": "associatedcompanyid"
+    },
+    {
+      "parent": "HS_campaigns",
+      "child": "HS_marketing_emails",
+      "column": "campaignId"
+    },
+    {
+      "parent": "HS_marketing_emails",
+      "child": "HS_email_events",
+      "column": "emailId"
+    },
+    {
+      "parent": "HS_contacts",
+      "child": "HS_email_events",
+      "column": "recipient_vid"
+    },
+    {
+      "parent": "SAP_MARA",
+      "child": "SAP_MAKT",
+      "column": "MATNR"
+    },
+    {
+      "parent": "SAP_MARA",
+      "child": "SAP_MCH1",
+      "column": "MATNR"
+    },
+    {
+      "parent": "SAP_LFA1",
+      "child": "SAP_MCH1",
+      "column": "LIFNR"
+    },
+    {
+      "parent": "SAP_MCH1",
+      "child": "SAP_BATCH_CLASS",
+      "column": "CHARG"
+    },
+    {
+      "parent": "SAP_MCH1",
+      "child": "SAP_MCHB",
+      "column": "CHARG"
+    },
+    {
+      "parent": "SAP_T001W",
+      "child": "SAP_MCHB",
+      "column": "WERKS"
+    },
+    {
+      "parent": "SAP_MARA",
+      "child": "SAP_EINA",
+      "column": "MATNR"
+    },
+    {
+      "parent": "SAP_LFA1",
+      "child": "SAP_EINA",
+      "column": "LIFNR"
+    },
+    {
+      "parent": "SAP_EINA",
+      "child": "SAP_EINE",
+      "column": "INFNR"
+    },
+    {
+      "parent": "SAP_LFA1",
+      "child": "SAP_EKKO",
+      "column": "LIFNR"
+    },
+    {
+      "parent": "SAP_EKKO",
+      "child": "SAP_EKPO",
+      "column": "EBELN"
+    },
+    {
+      "parent": "SAP_MARA",
+      "child": "SAP_EKPO",
+      "column": "MATNR"
+    },
+    {
+      "parent": "SAP_T001W",
+      "child": "SAP_EKPO",
+      "column": "WERKS"
+    },
+    {
+      "parent": "SAP_LFA1",
+      "child": "SAP_LIKP",
+      "column": "LIFNR"
+    },
+    {
+      "parent": "SAP_LIKP",
+      "child": "SAP_LIPS",
+      "column": "VBELN"
+    },
+    {
+      "parent": "SAP_EKPO",
+      "child": "SAP_LIPS",
+      "column": "VGBEL"
+    },
+    {
+      "parent": "SAP_MCH1",
+      "child": "SAP_LIPS",
+      "column": "CHARG"
+    },
+    {
+      "parent": "SAP_T001W",
+      "child": "SAP_LIPS",
+      "column": "WERKS"
+    },
+    {
+      "parent": "SAP_EKPO",
+      "child": "SAP_MATDOC",
+      "column": "EBELN"
+    },
+    {
+      "parent": "SAP_LIKP",
+      "child": "SAP_MATDOC",
+      "column": "VBELN_IM"
+    },
+    {
+      "parent": "SAP_MCH1",
+      "child": "SAP_MATDOC",
+      "column": "CHARG"
+    },
+    {
+      "parent": "SAP_T001W",
+      "child": "SAP_MATDOC",
+      "column": "WERKS"
+    },
+    {
+      "parent": "SAP_MATDOC",
+      "child": "SAP_QALS",
+      "column": "MBLNR"
+    },
+    {
+      "parent": "SAP_MCH1",
+      "child": "SAP_QALS",
+      "column": "CHARG"
+    },
+    {
+      "parent": "SAP_QALS",
+      "child": "SAP_QAVE",
+      "column": "PRUEFLOS"
+    },
+    {
+      "parent": "SAP_MCH1",
+      "child": "SAP_EWM_ORDIM_C",
+      "column": "CHARG"
+    },
+    {
+      "parent": "SAP_LFA1",
+      "child": "SAP_RBKP",
+      "column": "LIFNR"
+    },
+    {
+      "parent": "SAP_RBKP",
+      "child": "SAP_RSEG",
+      "column": "BELNR"
+    },
+    {
+      "parent": "SAP_EKPO",
+      "child": "SAP_RSEG",
+      "column": "EBELN"
+    },
+    {
+      "parent": "SAP_MATDOC",
+      "child": "SAP_RSEG",
+      "column": "LFBNR"
+    },
+    {
+      "parent": "SAP_SKA1",
+      "child": "SAP_ACDOCA",
+      "column": "RACCT"
+    },
+    {
+      "parent": "SAP_T001W",
+      "child": "SAP_ACDOCA",
+      "column": "WERKS"
+    },
+    {
+      "parent": "SAP_SKA1",
+      "child": "SAP_ACDOCP",
+      "column": "RACCT"
+    },
+    {
+      "parent": "SAP_T001W",
+      "child": "SAP_ACDOCP",
+      "column": "WERKS"
+    },
+    {
+      "parent": "SF_POS_TRANSACTION_HEADER",
+      "child": "SF_POS_TRANSACTION_LINE",
+      "column": "TXN_ID"
+    },
+    {
+      "parent": "SF_POS_TRANSACTION_HEADER",
+      "child": "SF_POS_TENDER",
+      "column": "TXN_ID"
+    },
+    {
+      "parent": "SF_POS_PROMOTION",
+      "child": "SF_POS_TRANSACTION_LINE",
+      "column": "PROMO_CODE"
+    },
+    {
+      "parent": "AZ_APP_USERS",
+      "child": "AZ_APP_SESSIONS",
+      "column": "app_user_id"
+    },
+    {
+      "parent": "AZ_APP_SESSIONS",
+      "child": "AZ_APP_EVENTS",
+      "column": "session_id"
+    },
+    {
+      "parent": "AZ_APP_USERS",
+      "child": "AZ_OMS_ORDERS",
+      "column": "app_user_id"
+    },
+    {
+      "parent": "AZ_OMS_ORDERS",
+      "child": "AZ_OMS_ORDER_LINES",
+      "column": "order_id"
+    },
+    {
+      "parent": "AZ_OMS_ORDERS",
+      "child": "AZ_OMS_FULFILLMENT_EVENTS",
+      "column": "order_id"
+    },
+    {
+      "parent": "dim_market",
+      "child": "dim_location",
+      "column": "market_id"
+    },
+    {
+      "parent": "dim_product_hierarchy",
+      "child": "dim_item",
+      "column": "subcategory_id"
+    },
+    {
+      "parent": "dim_grade",
+      "child": "dim_item",
+      "column": "grade_code"
+    },
+    {
+      "parent": "dim_supplier",
+      "child": "ref_supplier_grade_map",
+      "column": "supplier_id"
+    },
+    {
+      "parent": "dim_grade",
+      "child": "ref_supplier_grade_map",
+      "column": "grade_code"
+    },
+    {
+      "parent": "dim_supplier",
+      "child": "ref_vendor_item_xref",
+      "column": "supplier_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "ref_vendor_item_xref",
+      "column": "item_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "ref_item_synonym",
+      "column": "item_id"
+    },
+    {
+      "parent": "dim_supplier",
+      "child": "supplier_contract",
+      "column": "supplier_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "supplier_contract",
+      "column": "item_id"
+    },
+    {
+      "parent": "dim_grade",
+      "child": "supplier_contract",
+      "column": "contract_grade_code"
+    },
+    {
+      "parent": "dim_supplier",
+      "child": "purchase_order",
+      "column": "supplier_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "purchase_order",
+      "column": "dest_location_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "purchase_order",
+      "column": "order_date_key"
+    },
+    {
+      "parent": "purchase_order",
+      "child": "purchase_order_line",
+      "column": "po_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "purchase_order_line",
+      "column": "item_id"
+    },
+    {
+      "parent": "supplier_contract",
+      "child": "purchase_order_line",
+      "column": "contract_id"
+    },
+    {
+      "parent": "dim_grade",
+      "child": "purchase_order_line",
+      "column": "ordered_grade_code"
+    },
+    {
+      "parent": "raw_supplier_asn",
+      "child": "asn_line",
+      "column": "raw_row_id"
+    },
+    {
+      "parent": "purchase_order_line",
+      "child": "asn_line",
+      "column": "po_line_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "asn_line",
+      "column": "item_id"
+    },
+    {
+      "parent": "trailer_visit",
+      "child": "asn_line",
+      "column": "trailer_visit_id"
+    },
+    {
+      "parent": "dim_grade",
+      "child": "asn_line",
+      "column": "declared_grade_code"
+    },
+    {
+      "parent": "dim_location",
+      "child": "trailer_visit",
+      "column": "location_id"
+    },
+    {
+      "parent": "asn_line",
+      "child": "receipt_line",
+      "column": "asn_line_id"
+    },
+    {
+      "parent": "trailer_visit",
+      "child": "receipt_line",
+      "column": "trailer_visit_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "receipt_line",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "receipt_line",
+      "column": "item_id"
+    },
+    {
+      "parent": "lot",
+      "child": "receipt_line",
+      "column": "lot_id"
+    },
+    {
+      "parent": "associate",
+      "child": "receipt_line",
+      "column": "receiver_id"
+    },
+    {
+      "parent": "receipt_line",
+      "child": "qa_inspection",
+      "column": "receipt_line_id"
+    },
+    {
+      "parent": "lot",
+      "child": "qa_inspection",
+      "column": "lot_id"
+    },
+    {
+      "parent": "dim_grade",
+      "child": "qa_inspection",
+      "column": "inspected_grade_code"
+    },
+    {
+      "parent": "associate",
+      "child": "qa_inspection",
+      "column": "inspector_id"
+    },
+    {
+      "parent": "raw_supplier_asn",
+      "child": "receipt_exception",
+      "column": "raw_row_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "lot",
+      "column": "item_id"
+    },
+    {
+      "parent": "dim_supplier",
+      "child": "lot",
+      "column": "supplier_id"
+    },
+    {
+      "parent": "dim_grade",
+      "child": "lot",
+      "column": "grade_code"
+    },
+    {
+      "parent": "dim_location",
+      "child": "storage_zone",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "inventory_daily",
+      "column": "date_key"
+    },
+    {
+      "parent": "dim_location",
+      "child": "inventory_daily",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "inventory_daily",
+      "column": "item_id"
+    },
+    {
+      "parent": "lot",
+      "child": "inventory_daily",
+      "column": "lot_id"
+    },
+    {
+      "parent": "storage_zone",
+      "child": "inventory_daily",
+      "column": "zone_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "cycle_count",
+      "column": "date_key"
+    },
+    {
+      "parent": "dim_location",
+      "child": "cycle_count",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "cycle_count",
+      "column": "item_id"
+    },
+    {
+      "parent": "lot",
+      "child": "cycle_count",
+      "column": "lot_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "write_off",
+      "column": "date_key"
+    },
+    {
+      "parent": "dim_location",
+      "child": "write_off",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "write_off",
+      "column": "item_id"
+    },
+    {
+      "parent": "lot",
+      "child": "write_off",
+      "column": "lot_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "shelf_observation",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "shelf_observation",
+      "column": "item_id"
+    },
+    {
+      "parent": "store_shipment",
+      "child": "store_order_line",
+      "column": "shipment_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "store_order_line",
+      "column": "store_location_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "store_order_line",
+      "column": "dc_location_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "store_order_line",
+      "column": "item_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "store_order_line",
+      "column": "order_date_key"
+    },
+    {
+      "parent": "store_order_line",
+      "child": "dc_pick",
+      "column": "store_order_line_id"
+    },
+    {
+      "parent": "lot",
+      "child": "dc_pick",
+      "column": "lot_id"
+    },
+    {
+      "parent": "storage_zone",
+      "child": "dc_pick",
+      "column": "zone_id"
+    },
+    {
+      "parent": "associate",
+      "child": "dc_pick",
+      "column": "associate_id"
+    },
+    {
+      "parent": "trailer_visit",
+      "child": "store_shipment",
+      "column": "trailer_visit_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "store_shipment",
+      "column": "dc_location_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "store_shipment",
+      "column": "store_location_id"
+    },
+    {
+      "parent": "b2b_account",
+      "child": "customer",
+      "column": "b2b_account_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "customer",
+      "column": "home_location_id"
+    },
+    {
+      "parent": "customer",
+      "child": "customer_identity_map",
+      "column": "customer_id"
+    },
+    {
+      "parent": "customer",
+      "child": "club_membership",
+      "column": "customer_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "pos_transaction",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "pos_transaction",
+      "column": "date_key"
+    },
+    {
+      "parent": "customer",
+      "child": "pos_transaction",
+      "column": "customer_id"
+    },
+    {
+      "parent": "pos_transaction",
+      "child": "pos_transaction_line",
+      "column": "transaction_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "pos_transaction_line",
+      "column": "item_id"
+    },
+    {
+      "parent": "lot",
+      "child": "pos_transaction_line",
+      "column": "lot_id"
+    },
+    {
+      "parent": "promotion",
+      "child": "pos_transaction_line",
+      "column": "promo_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "store_footfall",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "store_footfall",
+      "column": "date_key"
+    },
+    {
+      "parent": "customer",
+      "child": "app_event",
+      "column": "customer_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "app_event",
+      "column": "item_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "app_event",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_supplier",
+      "child": "promotion",
+      "column": "supplier_id"
+    },
+    {
+      "parent": "promotion",
+      "child": "campaign",
+      "column": "promo_id"
+    },
+    {
+      "parent": "campaign",
+      "child": "campaign_touch",
+      "column": "campaign_id"
+    },
+    {
+      "parent": "customer",
+      "child": "campaign_touch",
+      "column": "customer_id"
+    },
+    {
+      "parent": "pos_transaction",
+      "child": "campaign_touch",
+      "column": "converted_transaction_id"
+    },
+    {
+      "parent": "customer",
+      "child": "support_ticket",
+      "column": "customer_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "support_ticket",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "support_ticket",
+      "column": "item_id"
+    },
+    {
+      "parent": "lot",
+      "child": "support_ticket",
+      "column": "lot_id"
+    },
+    {
+      "parent": "customer",
+      "child": "online_order",
+      "column": "customer_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "online_order",
+      "column": "fulfill_location_id"
+    },
+    {
+      "parent": "online_order",
+      "child": "online_order_line",
+      "column": "online_order_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "online_order_line",
+      "column": "item_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "online_order_line",
+      "column": "substitute_item_id"
+    },
+    {
+      "parent": "associate",
+      "child": "online_order_line",
+      "column": "picker_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "associate",
+      "column": "location_id"
+    },
+    {
+      "parent": "associate",
+      "child": "shift_labor",
+      "column": "associate_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "shift_labor",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "shift_labor",
+      "column": "date_key"
+    },
+    {
+      "parent": "dim_location",
+      "child": "safety_incident",
+      "column": "location_id"
+    },
+    {
+      "parent": "associate",
+      "child": "safety_incident",
+      "column": "associate_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "pl_fact",
+      "column": "location_id"
+    },
+    {
+      "parent": "dim_date",
+      "child": "pl_fact",
+      "column": "date_key"
+    },
+    {
+      "parent": "dim_gl_account",
+      "child": "pl_fact",
+      "column": "gl_account_id"
+    },
+    {
+      "parent": "dim_supplier",
+      "child": "supplier_invoice_line",
+      "column": "supplier_id"
+    },
+    {
+      "parent": "purchase_order_line",
+      "child": "supplier_invoice_line",
+      "column": "po_line_id"
+    },
+    {
+      "parent": "receipt_line",
+      "child": "supplier_invoice_line",
+      "column": "receipt_line_id"
+    },
+    {
+      "parent": "dim_item",
+      "child": "supplier_invoice_line",
+      "column": "item_id"
+    },
+    {
+      "parent": "dim_grade",
+      "child": "supplier_invoice_line",
+      "column": "billed_grade_code"
+    },
+    {
+      "parent": "dim_supplier",
+      "child": "vendor_funding",
+      "column": "supplier_id"
+    },
+    {
+      "parent": "supplier_invoice_line",
+      "child": "vendor_funding",
+      "column": "invoice_line_id"
+    },
+    {
+      "parent": "lot",
+      "child": "vendor_funding",
+      "column": "lot_id"
+    },
+    {
+      "parent": "dim_location",
+      "child": "capex_project",
+      "column": "location_id"
+    }
+  ],
+  "overlap": [
+    {
+      "finepick": "CRM_Accounts",
+      "app": {
+        "sameSystem": [
+          "crm:crm_accounts"
+        ],
+        "nameCollision": [
+          "helpdesk:helpdesk_accounts"
+        ]
+      }
+    },
+    {
+      "finepick": "CRM_Contacts",
+      "app": {
+        "sameSystem": [
+          "crm:crm_contacts"
+        ],
+        "nameCollision": [
+          "helpdesk:helpdesk_contacts"
+        ]
+      }
+    },
+    {
+      "finepick": "CRM_Deals",
+      "app": {
+        "sameSystem": [
+          "crm:crm_deals"
+        ],
+        "nameCollision": []
+      }
+    },
+    {
+      "finepick": "CRM_Sales_Orders",
+      "app": {
+        "sameSystem": [
+          "crm:crm_sales_orders"
+        ],
+        "nameCollision": []
+      }
+    },
+    {
+      "finepick": "HS_contacts",
+      "app": {
+        "sameSystem": [],
+        "nameCollision": [
+          "crm:crm_contacts",
+          "helpdesk:helpdesk_contacts"
+        ]
+      }
+    },
+    {
+      "finepick": "HS_campaigns",
+      "app": {
+        "sameSystem": [],
+        "nameCollision": [
+          "crm:crm_campaigns"
+        ]
+      }
+    },
+    {
+      "finepick": "DESK_Tickets",
+      "app": {
+        "sameSystem": [
+          "helpdesk:helpdesk_tickets"
+        ],
+        "nameCollision": []
+      }
+    },
+    {
+      "finepick": "DESK_Contacts",
+      "app": {
+        "sameSystem": [
+          "helpdesk:helpdesk_contacts"
+        ],
+        "nameCollision": [
+          "crm:crm_contacts"
+        ]
+      }
+    },
+    {
+      "finepick": "DESK_Agents",
+      "app": {
+        "sameSystem": [
+          "helpdesk:helpdesk_agents"
+        ],
+        "nameCollision": []
+      }
+    },
+    {
+      "finepick": "DESK_Departments",
+      "app": {
+        "sameSystem": [
+          "helpdesk:helpdesk_departments"
+        ],
+        "nameCollision": []
+      }
+    }
+  ]
+}

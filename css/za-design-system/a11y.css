@@ -1,0 +1,86 @@
+/* ============================================================
+   a11y.css — Shared accessibility (focus, skip link, motion)
+   Tokens: --za-focus-ring / --za-focus-ring-color in colors.css
+   ============================================================ */
+
+.za-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link — visually hidden until focused */
+.za-skip-link {
+  position: absolute;
+  top: var(--za-pad-s);
+  left: var(--za-pad-s);
+  z-index: 10000;
+  padding: var(--za-pad-xs) var(--za-pad-m);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-surface);
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-space-20);
+  text-decoration: none;
+  box-shadow: var(--za-focus-ring);
+  transform: translateY(-200%);
+}
+
+.za-skip-link:focus,
+.za-skip-link:focus-visible {
+  transform: none;
+  outline: none;
+}
+
+/* Keyboard focus ring — :where() keeps specificity 0 so
+   components can override (checkbox box, input border, etc.). */
+:where(
+  button,
+  a,
+  [role="button"],
+  [role="tab"],
+  [role="menuitem"],
+  [role="menuitemcheckbox"],
+  [role="switch"],
+  [role="option"]
+):focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+:where(button, a, [role="button"]):disabled:focus-visible,
+:where([aria-disabled="true"]):focus-visible {
+  box-shadow: none;
+}
+
+/* Icon-only close / dismiss — 24px hit + focus target (WCAG 2.5.8) */
+.za-dialog__close,
+.za-right-pane__close,
+.za-notification__close,
+.za-note__close,
+.za-right-pane__back {
+  box-sizing: border-box;
+  min-width: var(--za-space-24);
+  min-height: var(--za-space-24);
+  width: var(--za-space-24);
+  height: var(--za-space-24);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

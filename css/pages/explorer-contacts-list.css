@@ -1,0 +1,255 @@
+/* ============================================================
+   contacts-list.css — Contacts List inline panel (share pick)
+   ------------------------------------------------------------
+   Attaches to the right of .explorer-share-view-pane__main
+   ============================================================ */
+
+.explorer-contacts-list {
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  flex-shrink: 0;
+  width: 300px;
+  min-width: 280px;
+  max-width: 320px;
+  height: 100%;
+  border-left: 1px solid var(--za-border);
+  background: var(--za-bg-surface);
+  font-family: var(--za-font-sans);
+  overflow: hidden;
+}
+
+.explorer-contacts-list.is-open,
+.explorer-share-view-pane.is-contacts-open .explorer-contacts-list {
+  display: flex;
+}
+
+.explorer-contacts-list[hidden] {
+  display: none !important;
+}
+
+.explorer-contacts-list__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m);
+  border-bottom: 1px solid var(--za-border);
+}
+
+.explorer-contacts-list__title {
+  margin: 0;
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.explorer-contacts-list__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-primary);
+  cursor: pointer;
+}
+
+.explorer-contacts-list__close:hover {
+  opacity: 0.65;
+}
+
+.explorer-contacts-list__close svg {
+  display: block;
+  width: var(--za-space-12);
+  height: var(--za-space-12);
+}
+
+.explorer-contacts-list__toolbar {
+  flex-shrink: 0;
+  padding: var(--za-pad-m);
+  border-bottom: 1px solid var(--za-border);
+}
+
+.explorer-contacts-list__search {
+  width: 100%;
+}
+
+.explorer-contacts-list__body {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--za-pad-xs) 0;
+}
+
+.explorer-contacts-list__section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  width: 100%;
+  padding: var(--za-pad-s) var(--za-pad-m);
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--za-text-primary);
+  text-align: left;
+}
+
+.explorer-contacts-list__section-head:hover {
+  background: var(--za-bg-subtle);
+}
+
+.explorer-contacts-list__section-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-12);
+  color: var(--za-text-secondary);
+  transform: rotate(-90deg);
+  transition: transform 120ms ease;
+}
+
+.explorer-contacts-list__section.is-open .explorer-contacts-list__section-chevron {
+  transform: rotate(0deg);
+}
+
+.explorer-contacts-list__section-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+}
+
+.explorer-contacts-list__refresh {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.explorer-contacts-list__refresh:hover {
+  color: var(--za-text-primary);
+}
+
+.explorer-contacts-list__section:not(.is-open) .explorer-contacts-list__section-body {
+  display: none;
+}
+
+.explorer-contacts-list__section-body {
+  display: flex;
+  flex-direction: column;
+}
+
+.explorer-contacts-list__empty {
+  margin: 0;
+  padding: var(--za-pad-s) var(--za-pad-m) var(--za-pad-m) calc(var(--za-pad-m) + var(--za-space-12) + var(--za-gap-m));
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+.explorer-contacts-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-s) var(--za-pad-m);
+  border-top: 1px solid var(--za-border);
+}
+
+.explorer-contacts-list__row:hover {
+  background: var(--za-bg-subtle);
+}
+
+.explorer-contacts-list__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  overflow: hidden;
+  border: 1px solid var(--za-border-3);
+  border-radius: 50%;
+  background: var(--za-card-bg-2);
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-semibold);
+  line-height: 1;
+  color: var(--za-color-white);
+}
+
+.explorer-contacts-list__avatar--teal {
+  background: var(--za-widget-teal-stroke);
+  border-color: transparent;
+}
+
+.explorer-contacts-list__avatar--cornflower {
+  background: var(--za-widget-cornflower-stroke);
+  border-color: transparent;
+}
+
+.explorer-contacts-list__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.explorer-contacts-list__identity {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.explorer-contacts-list__name {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.explorer-contacts-list__email {
+  margin: 0;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-tight);
+  color: var(--za-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer-contacts-list__add {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-20);
+  height: var(--za-space-20);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.explorer-contacts-list__add:hover {
+  color: var(--za-brand-primary);
+}
+
+.explorer-contacts-list__add svg {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+

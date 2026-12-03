@@ -1,0 +1,203 @@
+/* ============================================================
+   dialog.css — Pop Up Default / Dialog (Figma 2610:3634)
+   ------------------------------------------------------------
+   Size via CSS variables (defaults: width 400px, height 240px):
+
+     --za-dialog-width
+     --za-dialog-height
+
+   Bounds: min-width 400 / max-width 1000.
+
+   Markup:
+
+     <div class="za-dialog-backdrop" hidden>
+       <div class="za-dialog" role="dialog" aria-modal="true" aria-labelledby="…">
+         <header class="za-dialog__header">
+           <div class="za-dialog__heading">
+             <h2 class="za-dialog__title">Popup heading</h2>
+             <p class="za-dialog__desc">Descrption Text</p>
+           </div>
+           <button type="button" class="za-dialog__close" aria-label="Close">x</button>
+         </header>
+         <div class="za-dialog__body"></div>
+         <footer class="za-dialog__footer"></footer>
+       </div>
+     </div>
+
+   Anchored (near trigger): add .za-dialog--anchored and set left/top in JS.
+   ============================================================ */
+
+/* ── Scrim / backdrop ─────────────────────────────────────── */
+.za-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--za-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: var(--za-pad-l);
+  background: var(--za-dialog-scrim);
+}
+
+.za-dialog-backdrop[hidden] {
+  display: none;
+}
+
+/* Anchored popups still dim the page, but do not center the dialog via flex */
+.za-dialog-backdrop--anchored {
+  display: block;
+  padding: 0;
+}
+
+.za-dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: var(--za-dialog-width, 400px);
+  max-width: min(1000px, 100%);
+  min-width: min(400px, 100%);
+  height: var(--za-dialog-height, 240px);
+  min-height: 240px;
+  border: 1px solid var(--za-border-3);
+  border-radius: var(--za-radius-l);
+  background: var(--za-dialog-bg);
+  box-shadow: var(--za-dialog-shadow);
+  font-family: var(--za-font-sans);
+  overflow: hidden;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.za-dialog__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--za-gap-m);                          /* 8px */
+  width: 100%;
+  padding: var(--za-pad-m) var(--za-pad-l);      /* 16px 24px */
+  border-bottom: 1px solid var(--za-border-3);
+  border-radius: var(--za-radius-l) var(--za-radius-l) 0 0;
+}
+
+.za-dialog__heading {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  gap: var(--za-gap-s);                          /* 4px */
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.za-dialog__title {
+  margin: 0;
+  width: 100%;
+  font-size: var(--za-text-lg);                  /* 16px */
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.za-dialog__desc {
+  margin: 0;
+  width: 100%;
+  font-size: var(--za-text-md);                  /* 14px */
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-secondary);               /* #3D4653 */
+}
+
+.za-dialog__close {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-primary);
+  cursor: pointer;
+}
+
+.za-dialog__close svg {
+  display: block;
+  width: 8px;
+  height: 8px;
+}
+
+.za-dialog__close:hover { opacity: 0.65; }
+
+/* ── Body (Pop-up slot) ───────────────────────────────────── */
+.za-dialog__body {
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  padding: var(--za-pad-l);                      /* 24px */
+  overflow: auto;
+}
+
+.za-dialog__body:empty {
+  min-height: 48px;                              /* keeps empty slot readable */
+}
+
+/* ── Footer (Action Buttons slot) ─────────────────────────── */
+.za-dialog__footer {
+  display: flex;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 64px;
+  padding: var(--za-pad-m) 0;                    /* 16px 0 */
+}
+
+.za-dialog__footer:empty {
+  display: none;
+  min-height: 0;
+  padding: 0;
+}
+
+/* Anchored near a trigger — page/JS sets left/top; height hugs content */
+.za-dialog--anchored {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: auto;
+  min-height: 0;
+  max-height: min(90vh, 720px);
+  margin: 0;
+}
+
+/* Centered modal that sizes to content */
+.za-dialog--hug {
+  height: auto;
+  min-height: 0;
+  max-height: min(90vh, 720px);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--dialog {
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: start;
+}
+
+.za-input-showcase__cell--dialog {
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+.za-dialog__body-text {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}

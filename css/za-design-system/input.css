@@ -1,0 +1,677 @@
+/* ============================================================
+   input.css — Zoho Analytics Input Component
+   Figma: Input (1512:1567)
+   ------------------------------------------------------------
+   Variants (Right Options):
+     text     — no right affix          (Show Right Option=NO)
+     select   — chevron arrow           (Right Options=Arrow)
+     search   — search icon             (Right Options=Icon search)
+     copy     — Copy action button      (Right Options=Copy)
+     stepper  — up/down arrows          (Right Options=Up Down Arrow)
+     line     — line-arrow chevron      (Right Options=Line Arrow)
+     large    — resizable textarea      (Large Inputs, Show Right Option=Yes/NO)
+
+   States: Default · Hover · Error · Disabled
+   Classes from design system docs:
+     .ZATextInput  .ZAErrorField  .ZAErrormsg
+   ============================================================ */
+
+/* ----------------------------------------------------------
+   1. FIELD WRAPPER
+   ---------------------------------------------------------- */
+.za-input-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 1px;
+  width: 160px;
+  min-width: 80px;
+  max-width: 100%;
+}
+
+.za-input-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  height: var(--za-control-h-md);
+  min-height: var(--za-control-h-md);
+  max-height: var(--za-control-h-md);
+  padding-right: 1px;
+  background: var(--za-bg-surface);
+  border: 1px solid var(--za-border-3);
+  border-radius: var(--za-radius-m);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+/* Hover / focus (Figma States=Hover) */
+.za-input-field__control:hover,
+.za-input-field__control:focus-within {
+  border-color: var(--za-brand-primary);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ----------------------------------------------------------
+   2. BASE TEXT INPUT  (.ZATextInput)
+   ---------------------------------------------------------- */
+.ZATextInput,
+.za-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 0 0 var(--za-pad-xs);
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ZATextInput::placeholder,
+.za-input::placeholder {
+  color: var(--za-text-placeholder);
+}
+
+/* Search — hide native clear (×); DS uses affix search icon only */
+.za-input-field--search .ZATextInput::-webkit-search-cancel-button,
+.za-input-field--search .za-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.za-input-field--search .ZATextInput::-ms-clear,
+.za-input-field--search .za-input::-ms-clear {
+  display: none;
+}
+
+/* Standalone input (no wrapper) — plain text field */
+.ZATextInput:not(.za-input-field .ZATextInput):not(.za-token-field .ZATextInput),
+.za-input:not(.za-input-field .za-input):not(.za-token-field .za-input) {
+  display: block;
+  height: var(--za-control-h-md);
+  min-height: var(--za-control-h-md);
+  padding: 0 var(--za-pad-xs);
+  background: var(--za-bg-surface);
+  border: 1px solid var(--za-border-3);
+  border-radius: var(--za-radius-m);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.ZATextInput:not(.za-input-field .ZATextInput):not(.za-token-field .ZATextInput):hover,
+.ZATextInput:not(.za-input-field .ZATextInput):not(.za-token-field .ZATextInput):focus,
+.za-input:not(.za-input-field .za-input):not(.za-token-field .za-input):hover,
+.za-input:not(.za-input-field .za-input):not(.za-token-field .za-input):focus {
+  border-color: var(--za-brand-primary);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* ----------------------------------------------------------
+   3. ERROR STATE  (.ZAErrorField + .ZAErrormsg)
+   ---------------------------------------------------------- */
+.ZAErrorField,
+.za-input-field--error .za-input-field__control,
+.za-input-field--error.za-input-field .ZATextInput:not(.za-input-field .ZATextInput) {
+  border-color: var(--za-status-danger);
+  box-shadow: none;
+}
+
+.ZAErrorField:hover,
+.ZAErrorField:focus,
+.za-input-field--error .za-input-field__control:hover,
+.za-input-field--error .za-input-field__control:focus-within {
+  border-color: var(--za-status-danger);
+  box-shadow: none;
+}
+
+.ZAErrormsg,
+.za-input-error {
+  display: block;
+  width: 100%;
+  margin: 0;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: 16px;
+  color: var(--za-status-danger);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----------------------------------------------------------
+   4. DISABLED STATE
+   ---------------------------------------------------------- */
+.ZATextInput:disabled,
+.za-input:disabled,
+.za-input-field--disabled .ZATextInput,
+.za-input-field--disabled .za-input {
+  color: var(--za-text-disabled);
+  cursor: not-allowed;
+}
+
+.ZATextInput:disabled:not(.za-input-field .ZATextInput),
+.za-input:disabled:not(.za-input-field .za-input),
+.za-input-field--disabled .za-input-field__control {
+  background: var(--za-bg-subtle);
+  border-color: var(--za-border-2);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.za-input-field--disabled .za-input-field__control:hover,
+.za-input-field--disabled .za-input-field__control:focus-within,
+.ZATextInput:disabled:hover,
+.ZATextInput:disabled:focus {
+  border-color: var(--za-border-2);
+  box-shadow: none;
+}
+
+.za-input-field--disabled .za-input-affix,
+.za-input-field--disabled .za-input-affix svg {
+  color: var(--za-text-disabled);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------
+   5. RIGHT AFFIX (shared)
+   ---------------------------------------------------------- */
+.za-input-affix {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  color: var(--za-text-primary);
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.za-input-field--select .za-input-affix:hover:not(:disabled),
+.za-input-field--search .za-input-affix:hover:not(:disabled),
+.za-input-field--line .za-input-affix:hover:not(:disabled),
+.za-input-affix:hover:not(:disabled) {
+  background-color: var(--za-brand-primary-a20);
+}
+
+.za-input-affix:hover:not(:disabled) {
+  border-left-color: var(--za-brand-primary);
+}
+
+.za-input-field--select .za-input-affix:hover:not(:disabled),
+.za-input-field--search .za-input-affix:hover:not(:disabled),
+.za-input-field--line .za-input-affix:hover:not(:disabled) {
+  border-left: none;
+}
+
+/* Error — keep divider borders red on stepper hover (not brand blue) */
+.za-input-field--error.za-input-field--stepper .za-input-field__control:hover .za-input-stepper,
+.za-input-field--error.za-input-field--stepper .za-input-field__control:focus-within .za-input-stepper {
+  border-left-color: var(--za-status-danger);
+}
+
+.za-input-field--error.za-input-field--stepper .za-input-field__control:hover .za-input-stepper__btn + .za-input-stepper__btn,
+.za-input-field--error.za-input-field--stepper .za-input-field__control:focus-within .za-input-stepper__btn + .za-input-stepper__btn,
+.za-input-field--error.za-input-field--stepper .za-input-stepper:has(.za-input-stepper__btn:hover) .za-input-stepper__btn + .za-input-stepper__btn {
+  border-top-color: var(--za-status-danger);
+}
+
+.za-input-field--select .za-input-affix svg,
+.za-input-field--line .za-input-affix svg,
+.za-input-stepper__btn svg {
+  display: block;
+  flex: none;
+  width: 8px;
+  height: 4px;
+  min-width: 8px;
+  min-height: 4px;
+  max-width: 8px;
+  max-height: 4px;
+}
+
+.za-input-affix .material-icons-outlined {
+  font-size: 16px;
+  line-height: 1;
+  color: inherit;
+}
+
+/* Affix variants — flush suffix column (no gap between input and arrow) */
+.za-input-field--select .za-input-field__control,
+.za-input-field--search .za-input-field__control,
+.za-input-field--line .za-input-field__control,
+.za-input-field--stepper .za-input-field__control {
+  gap: 0;
+  padding-right: 0;
+  overflow: hidden;
+}
+
+/* Prevent flex input from covering the suffix hit target */
+.za-input-field--select .za-input-field__control > .ZATextInput,
+.za-input-field--select .za-input-field__control > .za-input,
+.za-input-field--search .za-input-field__control > .ZATextInput,
+.za-input-field--search .za-input-field__control > .za-input,
+.za-input-field--line .za-input-field__control > .ZATextInput,
+.za-input-field--line .za-input-field__control > .za-input,
+.za-input-field--stepper .za-input-field__control > .ZATextInput,
+.za-input-field--stepper .za-input-field__control > .za-input {
+  flex: 1 1 0;
+  width: 0;
+  min-width: 0;
+}
+
+/* ----------------------------------------------------------
+   6. VARIANT — SELECT  (Right Options=Arrow)
+   ---------------------------------------------------------- */
+.za-input-field--select .za-input-affix {
+  box-sizing: border-box;
+  width: 28px;
+  min-width: 28px;
+  max-width: 28px;
+  padding: 0 var(--za-pad-xs);
+  align-self: stretch;
+  border-left: none;
+  border-top-right-radius: var(--za-radius-m);
+  border-bottom-right-radius: var(--za-radius-m);
+}
+
+/* ----------------------------------------------------------
+   7. VARIANT — LINE ARROW  (Right Options=Line Arrow)
+   ---------------------------------------------------------- */
+.za-input-field--line .za-input-affix {
+  box-sizing: border-box;
+  width: 28px;
+  min-width: 28px;
+  max-width: 28px;
+  padding: 0 var(--za-pad-xs);
+  align-self: stretch;
+  border-left: none;
+  border-top-right-radius: var(--za-radius-m);
+  border-bottom-right-radius: var(--za-radius-m);
+}
+
+/* ----------------------------------------------------------
+   8. VARIANT — SEARCH  (Right Options=Icon search)
+   Empty → search icon · has text → clear icon only
+   ---------------------------------------------------------- */
+
+/* Hide native type=search clear — stacks with ZA affix otherwise */
+.za-input-field--search .ZATextInput[type="search"]::-webkit-search-decoration,
+.za-input-field--search .ZATextInput[type="search"]::-webkit-search-cancel-button,
+.za-input-field--search .ZATextInput[type="search"]::-webkit-search-results-button,
+.za-input-field--search .ZATextInput[type="search"]::-webkit-search-results-decoration {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.za-input-field--search .za-input-affix {
+  box-sizing: border-box;
+  width: 30px;
+  min-width: 30px;
+  padding: 0 var(--za-pad-xs);
+  align-self: stretch;
+  border-left: none;
+  border-top-right-radius: var(--za-radius-m);
+  border-bottom-right-radius: var(--za-radius-m);
+}
+
+.za-input-field--error.za-input-field--search .za-input-affix {
+  border-left: none;
+}
+
+.za-input-field--disabled.za-input-field--search .za-input-affix {
+  border-left: none;
+}
+
+.za-input-field--search .za-input-affix .material-icons-outlined,
+.za-input-field--search .za-input-affix svg {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  min-height: 16px;
+  max-width: 16px;
+  max-height: 16px;
+  font-size: 16px;
+}
+
+.za-input-field--search .za-input-affix--clear svg {
+  width: 10px;
+  height: 10px;
+}
+
+.za-input-field--search .za-input-affix--clear {
+  color: var(--za-brand-primary);
+}
+
+/* One icon at a time */
+.za-input-field--search.has-value .za-input-affix--search,
+.za-input-field--search:not(.has-value) .za-input-affix--clear,
+.za-input-field--search .za-input-affix--search[hidden],
+.za-input-field--search .za-input-affix--clear[hidden] {
+  display: none;
+}
+
+/* ----------------------------------------------------------
+   9. VARIANT — COPY  (Right Options=Copy)
+   ---------------------------------------------------------- */
+.za-input-field--copy {
+  gap: 0;
+}
+
+.za-input-field--copy .za-input-field__control {
+  gap: 0;
+  padding-right: 0;
+  overflow: hidden;
+}
+
+.za-input-copy-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: 5px var(--za-pad-xs);
+  border: none;
+  border-left: 1px solid transparent;
+  background: var(--za-brand-primary);
+  color: var(--za-color-white);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.za-input-copy-btn:hover {
+  background: var(--za-color-blue-s30); /* accent-hover #1B49A6 */
+}
+
+.za-input-field--disabled .za-input-copy-btn,
+.za-input-copy-btn:disabled {
+  background: var(--za-color-blue-t50); /* blue-50 #80A3EB */
+  cursor: not-allowed;
+}
+
+.za-input-field--error .za-input-copy-btn {
+  background: var(--za-brand-primary);
+}
+
+/* ----------------------------------------------------------
+   10. VARIANT — STEPPER  (Right Options=Up Down Arrow)
+   ---------------------------------------------------------- */
+.za-input-field--stepper .za-input-stepper {
+  --za-stepper-affix-pad: calc(var(--za-pad-xs) - 2px); /* 6px — 2px tighter than line/select per side */
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  align-items: stretch;
+  justify-content: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  width: 24px;
+  min-width: 24px;
+  max-width: 24px;
+  height: 100%;
+  align-self: stretch;
+  border-left: 1px solid var(--za-border-3);
+  padding: 0 var(--za-stepper-affix-pad);
+  overflow: hidden;
+}
+
+
+.za-input-field--stepper input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.za-input-field--stepper input[type='number']::-webkit-outer-spin-button,
+.za-input-field--stepper input[type='number']::-webkit-inner-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.za-input-field--stepper .za-input-field__control:hover .za-input-stepper,
+.za-input-field--stepper .za-input-field__control:focus-within .za-input-stepper {
+  border-left-color: var(--za-brand-primary);
+}
+
+.za-input-field--error.za-input-field--stepper .za-input-stepper {
+  border-left-color: var(--za-status-danger);
+}
+
+.za-input-field--disabled.za-input-field--stepper .za-input-stepper {
+  border-left-color: var(--za-border-2);
+}
+
+.za-input-stepper__btn {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: calc(100% + 2 * var(--za-stepper-affix-pad));
+  min-height: 0;
+  margin-left: calc(-1 * var(--za-stepper-affix-pad));
+  margin-right: calc(-1 * var(--za-stepper-affix-pad));
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--za-text-primary);
+  cursor: pointer;
+  border-radius: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.za-input-stepper__btn + .za-input-stepper__btn {
+  border-top: 1px solid var(--za-border-3);
+}
+
+.za-input-field--stepper .za-input-field__control:hover .za-input-stepper__btn + .za-input-stepper__btn,
+.za-input-field--stepper .za-input-field__control:focus-within .za-input-stepper__btn + .za-input-stepper__btn,
+.za-input-field--stepper .za-input-stepper:has(.za-input-stepper__btn:hover) .za-input-stepper__btn + .za-input-stepper__btn {
+  border-top-color: var(--za-brand-primary);
+}
+
+.za-input-field--error.za-input-field--stepper .za-input-stepper__btn + .za-input-stepper__btn {
+  border-top-color: var(--za-status-danger);
+}
+
+.za-input-stepper__btn:first-child {
+  border-top-right-radius: var(--za-radius-m);
+}
+
+.za-input-stepper__btn:last-child {
+  border-bottom-right-radius: var(--za-radius-m);
+}
+
+.za-input-stepper__btn:hover:not(:disabled) {
+  background-color: var(--za-brand-primary-a20);
+}
+
+.za-input-stepper__btn:first-child:hover:not(:disabled) {
+  border-top-right-radius: var(--za-radius-m);
+}
+
+.za-input-stepper__btn:last-child:hover:not(:disabled) {
+  border-bottom-right-radius: var(--za-radius-m);
+}
+
+.za-input-field--disabled .za-input-stepper__btn {
+  color: var(--za-text-disabled);
+  pointer-events: none;
+}
+
+/* ----------------------------------------------------------
+   11. VARIANT — LARGE / TEXTAREA  (Large Inputs, 6300:12205)
+       Same field/control/error/disabled primitives as above —
+       taller box (min 62px) with top-anchored content and a
+       real, vertically-resizable <textarea>. Control height is
+       auto so the native resize grip can grow the field.
+   ---------------------------------------------------------- */
+.za-input-field--large,
+.za-input-showcase__cell .za-input-field.za-input-field--large {
+  width: 226px;
+  flex-shrink: 0;
+}
+
+.za-input-field--large .za-input-field__control {
+  align-items: stretch;
+  height: auto;
+  min-height: calc(62px + var(--za-gap-s)); /* +4px bottom inset for resize grip */
+  max-height: none;
+  padding: 0 var(--za-gap-s) var(--za-gap-s) 0;
+  overflow: visible;
+}
+
+/* Large-input hover uses a tighter drop-shadow than the standard field */
+.za-input-field--large .za-input-field__control:hover,
+.za-input-field--large .za-input-field__control:focus-within {
+  box-shadow: 0 2px 2px rgba(0, 0, 0, 0.08);
+}
+
+/* height:auto (not 100%) is required — a percentage height locked
+   to a fixed parent prevents the browser resize handle from working. */
+.za-input-field--large .ZATextInput {
+  flex: 1 1 auto;
+  align-self: stretch;
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  height: auto;
+  min-height: 60px;          /* 62px control − 1px borders */
+  padding: var(--za-pad-xs); /* 8px — matches Figma */
+  white-space: pre-wrap;
+  text-overflow: clip;
+  overflow: auto;
+  resize: vertical;
+  line-height: 20px;
+}
+
+/* ----------------------------------------------------------
+   12. LABEL (optional companion)
+   ---------------------------------------------------------- */
+.za-input-label {
+  display: block;
+  margin-bottom: 0;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-primary);
+}
+
+.za-input-label--bold {
+  font-weight: var(--za-weight-bold);
+}
+
+.za-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.za-field .za-input-label {
+  margin-bottom: 0;
+}
+
+.za-field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+/* ----------------------------------------------------------
+   13. SHOWCASE (dev gallery on Home)
+   ---------------------------------------------------------- */
+.za-input-showcase {
+  background: var(--za-bg-surface);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-l);
+  padding: var(--za-pad-l);
+  scroll-margin-top: calc(var(--za-topbar-h) + var(--za-pad-m));
+}
+
+.za-input-showcase + .za-input-showcase {
+  margin-top: var(--za-pad-l);
+}
+
+.za-input-showcase__toc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--za-pad-xs) var(--za-pad-m);
+}
+
+.za-input-showcase__header {
+  margin-bottom: var(--za-pad-l);
+}
+
+.za-input-showcase__title {
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-semibold);
+  color: var(--za-text-primary);
+  line-height: var(--za-leading-tight);
+}
+
+.za-input-showcase__desc {
+  margin-top: var(--za-gap-s);
+  font-size: var(--za-text-sm);
+  color: var(--za-text-secondary);
+  line-height: var(--za-leading-normal);
+}
+
+.za-input-showcase__grid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+}
+
+.za-input-showcase__row {
+  display: grid;
+  grid-template-columns: 72px repeat(6, minmax(140px, 1fr));
+  gap: var(--za-pad-m);
+  align-items: start;
+}
+
+.za-input-showcase__row--head {
+  margin-bottom: var(--za-gap-s);
+}
+
+.za-input-showcase__row-label,
+.za-input-showcase__col-label {
+  font-size: var(--za-text-xs);
+  font-weight: var(--za-weight-medium);
+  color: var(--za-text-muted);
+  line-height: var(--za-leading-normal);
+  padding-top: 8px;
+}
+
+.za-input-showcase__col-label {
+  text-align: left;
+}
+
+.za-input-showcase__cell .za-input-field {
+  width: 100%;
+}

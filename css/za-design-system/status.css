@@ -1,0 +1,99 @@
+/* ============================================================
+   status.css — Status pill (Figma component set 5414:947)
+   ------------------------------------------------------------
+   Status:
+     success | failed | info | progress | neutral
+
+   Options via markup:
+     Icon      — omit .za-status__icon
+     Show Text — omit .za-status__label
+
+   Markup:
+
+     <span class="za-status za-status--success">
+       <span class="za-status__icon" aria-hidden="true">
+         <img src="images/za-ds/status-check.svg" alt="" width="12" height="9" />
+       </span>
+       <span class="za-status__label">Success</span>
+     </span>
+   ============================================================ */
+
+.za-status {
+  --za-status-fill:   var(--za-status-success-bg);
+  --za-status-stroke: var(--za-status-success);
+
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-s);
+  max-height: 24px;
+  min-height: 20px;
+  padding: 4.5px var(--za-pad-xs);
+  border: 1.5px solid var(--za-status-stroke);
+  border-radius: var(--za-radius-full);
+  background: var(--za-status-fill);
+  font-family: var(--za-font-sans);
+  color: var(--za-text-primary);
+  white-space: nowrap;
+}
+
+.za-status--success {
+  --za-status-fill:   var(--za-status-success-bg);
+  --za-status-stroke: var(--za-status-success);
+}
+
+.za-status--failed {
+  --za-status-fill:   var(--za-status-danger-bg);
+  --za-status-stroke: var(--za-status-danger);
+}
+
+/* Figma Status=Info — yellow “Partial Success” (not semantic blue info) */
+.za-status--info {
+  --za-status-fill:   var(--za-color-yellow-t100);
+  --za-status-stroke: var(--za-color-yellow);
+}
+
+.za-status--progress {
+  --za-status-fill:   var(--za-status-info-bg);
+  --za-status-stroke: var(--za-status-info);
+}
+
+.za-status--neutral {
+  --za-status-fill:   var(--za-color-neutral-t100);
+  --za-status-stroke: var(--za-color-neutral-t95);
+}
+
+.za-status__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  overflow: hidden;
+}
+
+.za-status__icon img {
+  display: block;
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+}
+
+.za-status__label {
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-semibold);
+  line-height: normal;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--status {
+  grid-template-columns: 104px max-content;
+  align-items: center;
+}
+
+.za-input-showcase__cell--status {
+  padding: 8px 0;
+}

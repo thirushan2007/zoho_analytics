@@ -1,0 +1,19 @@
+---
+description: Page module contract — render/init, route register, feature-folder layout CSS
+globs: pages/**/*.js,css/pages/**/*.css,css/*/*.css,js/pages/**/*.js
+alwaysApply: false
+---
+
+# Page modules
+
+When editing route pages or page CSS:
+
+1. Export `render()` (HTML string) and usually `init()`; optional `destroy()` for cleanup.
+2. Register new routes in `js/main.js` with `register('/path', () => import('../pages/….js'))`.
+3. **New features:** create `css/<feature>/` and add layout CSS there — link from `index.html`. Do **not** add new files under `css/pages/` (legacy only). See [feature-css.mdc](./feature-css.mdc).
+4. Page CSS is **layout chrome only** — grids, split panes, scroll regions. All color/type/space/radius/shadow via `--za-*` tokens.
+5. Use DS helpers (`js/components/`) for controls. Never invent page-local buttons, inputs, tabs, badges, or menus.
+6. Menus: `createDropdownMenu` / `createPopupMenu` only.
+7. Update `docs/routes-inventory.md` when adding a route.
+
+Full checklist: [docs/add-page.md](../../docs/add-page.md) · architecture: [docs/architecture.md](../../docs/architecture.md)

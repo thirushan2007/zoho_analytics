@@ -1,0 +1,60 @@
+/* ============================================================
+   segmented-control.css — Segmented control (button group)
+   ============================================================ */
+
+.za-segmented {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--za-border-2);
+  border-radius: var(--za-radius-s);
+  overflow: hidden;
+}
+
+.za-segmented__option {
+  display: inline-flex;
+  margin: 0;
+  cursor: pointer;
+}
+
+.za-segmented__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.za-segmented__label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--za-space-32);
+  padding: var(--za-gap-xs) var(--za-gap-m);
+  border-right: 1px solid var(--za-border-2);
+  background: var(--za-bg-canvas);
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  line-height: var(--za-leading-snug);
+  user-select: none;
+}
+
+.za-segmented__option:last-child .za-segmented__label {
+  border-right: none;
+}
+
+.za-segmented__input:checked + .za-segmented__label {
+  background: var(--za-brand-primary);
+  color: var(--za-text-on-accent);
+}
+
+.za-segmented__input:focus-visible + .za-segmented__label {
+  box-shadow: inset var(--za-focus-ring);
+  z-index: 1;
+}
+
+.za-segmented__input:disabled + .za-segmented__label {
+  color: var(--za-text-disabled);
+  cursor: not-allowed;
+}

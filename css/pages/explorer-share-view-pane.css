@@ -1,0 +1,285 @@
+/* ============================================================
+   share-view-pane.css — Share view(s) right pane
+   ------------------------------------------------------------
+   -- Page component (Explorer) · Shell: za-right-pane--m + .explorer-share-view-pane
+   Inline contacts panel attaches to the right of __main
+   ============================================================ */
+
+.explorer-share-view-pane.za-right-pane {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  width: auto;
+  min-width: 800px;
+  max-width: none;
+  border-radius: var(--za-radius-l);
+  overflow: hidden;
+}
+
+.explorer-share-view-pane__main {
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 800px;
+  width: 800px;
+  min-width: 800px;
+  max-width: 800px;
+  height: 100%;
+  min-height: 0;
+  background: var(--za-bg-surface);
+}
+
+.explorer-share-view-pane__view {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
+.explorer-share-view-pane__view[hidden] {
+  display: none;
+}
+
+.explorer-share-view-pane .za-right-pane__header {
+  align-items: flex-start;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+}
+
+.explorer-share-view-pane .za-right-pane__title {
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+}
+
+.explorer-share-view-pane__header-tools {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--za-gap-m);
+  padding-top: var(--za-space-2);
+}
+
+.explorer-share-view-pane__help {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.explorer-share-view-pane__help:hover {
+  color: var(--za-text-primary);
+}
+
+.explorer-share-view-pane .za-right-pane__close {
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+}
+
+.explorer-share-view-pane .za-right-pane__close svg {
+  width: var(--za-space-12);
+  height: var(--za-space-12);
+}
+
+.explorer-share-view-pane .za-right-pane__body {
+  flex: 1 1 0;
+  min-height: 0;
+  background: var(--za-bg-surface);
+  overflow: auto;
+}
+
+.explorer-share-view-pane__form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  width: 100%;
+}
+
+.explorer-share-view-pane__label-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  width: 100%;
+}
+
+.explorer-share-view-pane__label-row .za-input-label {
+  margin: 0;
+}
+
+.explorer-share-view-pane__pick[aria-expanded='true'] {
+  font-weight: var(--za-weight-semibold);
+}
+
+.explorer-share-view-pane__recipients {
+  width: 100%;
+  flex-shrink: 1;
+}
+
+.explorer-share-view-pane__recipients .za-input-field__control {
+  min-height: 120px;
+}
+
+.explorer-share-view-pane__recipients .ZATextInput {
+  min-height: 118px;
+  resize: vertical;
+}
+
+.explorer-share-view-pane__perms {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0;
+  font-size: var(--za-text-md);
+  line-height: var(--za-leading-normal);
+}
+
+.explorer-share-view-pane__perms-summary {
+  color: var(--za-text-secondary);
+}
+
+/* ── Apply Permissions & Filters subview ───────────────────── */
+
+.explorer-share-view-pane__perms-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+}
+
+.explorer-share-view-pane__perms-tabs {
+  flex-shrink: 0;
+}
+
+.explorer-share-view-pane__perms-panels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  min-height: 0;
+}
+
+.explorer-share-view-pane__perms-panel[hidden] {
+  display: none;
+}
+
+.explorer-share-view-pane__perms-intro {
+  margin: 0 0 var(--za-gap-l);
+  font-size: var(--za-text-md);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.explorer-share-view-pane__perm-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+}
+
+.explorer-share-view-pane__perm-group + .explorer-share-view-pane__perm-group {
+  margin-top: var(--za-gap-l);
+}
+
+.explorer-share-view-pane__perm-group-title .za-checkbox__label {
+  font-weight: var(--za-weight-semibold);
+}
+
+.explorer-share-view-pane__perm-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--za-gap-m) var(--za-gap-l);
+  padding-left: var(--za-space-24);
+}
+
+.explorer-share-view-pane__perm-item {
+  min-width: 0;
+  align-items: flex-start;
+}
+
+.explorer-share-view-pane__perm-item .za-checkbox__label {
+  white-space: normal;
+  text-overflow: unset;
+  overflow: visible;
+  line-height: var(--za-leading-normal);
+}
+
+.explorer-share-view-pane__invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--za-gap-s);
+}
+
+.explorer-share-view-pane__invite-sep {
+  color: var(--za-text-secondary);
+}
+
+.explorer-share-view-pane__edit-msg[aria-expanded='true'] {
+  font-weight: var(--za-weight-semibold);
+}
+
+/* ── Edit Message (inline expandable) ──────────────────────── */
+
+.explorer-share-view-pane__msg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  width: 100%;
+}
+
+.explorer-share-view-pane__msg[hidden] {
+  display: none;
+}
+
+.explorer-share-view-pane__msg-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  width: 100%;
+}
+
+.explorer-share-view-pane__msg-field .explorer-share-view-pane__label-row {
+  align-items: center;
+}
+
+.explorer-share-view-pane__msg-subject {
+  width: 100%;
+}
+
+.explorer-share-view-pane__msg-body {
+  width: 100%;
+  flex-shrink: 1;
+}
+
+.explorer-share-view-pane__msg-body .za-input-field__control {
+  min-height: 160px;
+  width: 100%;
+}
+
+.explorer-share-view-pane__msg-body .ZATextInput {
+  min-height: 158px;
+  width: 100%;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+
+.explorer-share-view-pane__footer {
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+  border-top: 1px solid var(--za-border);
+}
+
+.explorer-share-view-pane__actions {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--za-gap-m);
+  margin-left: auto;
+}
+

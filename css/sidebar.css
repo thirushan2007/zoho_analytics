@@ -1,0 +1,718 @@
+/* ============================================================
+   sidebar.css — Side Nav Bar rail (Figma 7000:66031, Dark)
+   64px wide · #181C21 surface · white icons/labels
+   ============================================================ */
+
+.sidebar-primary {
+  position: relative;
+  z-index: 101;
+  flex-shrink: 0;
+  width: var(--za-sidebar-w);
+  min-width: var(--za-sidebar-w);
+  height: 100%;
+  background: var(--za-shell-sidebar);
+  border-right: 1px solid var(--za-shell-sidebar-border);
+  color: var(--za-shell-sidebar-text);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: var(--za-pad-s);
+  overflow: hidden;
+  transition: width 0.2s ease, min-width 0.2s ease;
+}
+
+.sidebar-primary-top,
+.sidebar-primary-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Only the nav list scrolls — the bottom cluster stays anchored */
+.sidebar-primary-top {
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none;
+}
+.sidebar-primary-top::-webkit-scrollbar { display: none; }
+
+/* ── "+" create button ────────────────────────────────────── */
+.sidebar-add-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  margin-bottom: var(--za-pad-s); /* match top / side inset around the + button */
+  border-radius: var(--za-radius-m);
+  background: var(--za-brand-primary);
+  color: var(--za-text-on-accent);
+  transition: background 0.15s;
+}
+.sidebar-add-btn:hover { background: var(--za-brand-primary-hover); }
+.sidebar-add-btn .za-icon { transition: transform 0.2s ease; }
+.sidebar-add-btn.is-open .za-icon { transform: rotate(45deg); }
+
+/* ── Nav items ────────────────────────────────────────────── */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  height: var(--za-sidebar-item-h);
+  padding: 0 var(--za-pad-xxxs);
+  color: var(--za-shell-sidebar-text);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.sidebar-nav-item:hover { background: var(--za-shell-sidebar-hover); }
+.sidebar-nav-item.active {
+  background: var(--za-shell-sidebar-active-bg);
+  color: var(--za-shell-sidebar-active-fg);
+}
+.sidebar-nav-item.active:hover { background: var(--za-shell-sidebar-active-bg); }
+
+.sidebar-nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+}
+
+.sidebar-nav-label {
+  font-size: var(--za-text-xs);
+  line-height: 14px;
+  text-align: center;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+/* ── Bottom cluster ───────────────────────────────────────── */
+.sidebar-primary-bottom {
+  flex-shrink: 0;
+  padding-bottom: var(--za-pad-xxs);
+}
+
+.sidebar-viewer,
+.sidebar-collapse-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  width: 100%;
+  height: var(--za-sidebar-item-h);
+  color: var(--za-shell-sidebar-text);
+  transition: background 0.15s;
+}
+.sidebar-viewer:hover,
+.sidebar-collapse-btn:hover { background: var(--za-shell-sidebar-hover); }
+
+.sidebar-viewer__label {
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+}
+
+/* Toggle switch (Figma 30×16) */
+.za-switch {
+  position: relative;
+  width: 30px;
+  height: 16px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-shell-sidebar-switch);
+  transition: background 0.2s ease;
+}
+.za-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-color-white);
+  transition: transform 0.2s ease;
+}
+[aria-checked='true'] .za-switch { background: var(--za-brand-primary); }
+[aria-checked='true'] .za-switch__thumb { transform: translateX(14px); }
+
+/* ── Collapsed rail: icons only ───────────────────────────── */
+.sidebar-primary.collapsed {
+  width: var(--za-sidebar-w-collapsed);
+  min-width: var(--za-sidebar-w-collapsed);
+}
+.sidebar-primary.collapsed .sidebar-nav-label,
+.sidebar-primary.collapsed .sidebar-viewer__label { display: none; }
+.sidebar-primary.collapsed .sidebar-nav-item,
+.sidebar-primary.collapsed .sidebar-viewer,
+.sidebar-primary.collapsed .sidebar-collapse-btn { height: 40px; }
+.sidebar-primary.collapsed .sidebar-collapse-btn .za-icon { transform: scaleX(-1); }
+
+/* ============================================================
+   Side panels — Create + module overlays over the current screen
+   ============================================================ */
+
+.sidebar-panel {
+  flex-shrink: 0;
+  max-width: 100%;
+  height: 100%;
+  margin-left: var(--za-pad-s);
+  background: var(--za-bg-subtle);
+  border-radius: var(--za-radius-m);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.sidebar-panel[hidden] { display: none; }
+
+/* Module flyout scrim — click-outside only (no blur / dim on main content) */
+.sidebar-module-backdrop {
+  position: fixed;
+  top: var(--za-topbar-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 99;
+  background: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease;
+}
+
+.sidebar-module-backdrop:not([hidden]) {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Shared overlay chrome for Create + module panels */
+.sidebar-panel--create,
+.sidebar-panel--module {
+  position: fixed;
+  left: var(--za-sidebar-w);
+  top: var(--za-topbar-h);
+  height: calc(100vh - var(--za-topbar-h));
+  margin-left: 0;
+  border-radius: 0;
+  border-right: 1px solid var(--za-border);
+  /* Right-only depth — negative spread stops top/bottom bleed onto the page beside the panel */
+  box-shadow: 4px 0 12px -6px rgba(24, 28, 33, 0.08);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-8px);
+  transition: opacity 0.18s ease, transform 0.18s ease, left 0.2s ease;
+  display: flex !important;
+  flex-direction: column;
+}
+
+.sidebar-panel--module {
+  z-index: 102;
+}
+
+.sidebar-panel--create.is-open,
+.sidebar-panel--module.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.sidebar-primary.collapsed ~ .sidebar-panel--create {
+  left: var(--za-sidebar-w-collapsed);
+}
+
+/* The Data panel is triggered from the Tables sub-tab — attach it to the
+   secondary sub-nav strip instead of the primary rail. */
+.sidebar-panel--module[data-path='/data'] {
+  left: calc(var(--za-sidebar-w) + var(--za-subnav-w));
+}
+
+.sidebar-primary.collapsed ~ .sidebar-panel--module[data-path='/data'] {
+  left: calc(var(--za-sidebar-w-collapsed) + var(--za-subnav-w));
+}
+
+/* Data panel opened over a non-Data screen (sub-nav strip hidden) — sit
+   flush against the primary rail, like the Reports/Dashboard overlays. */
+.sidebar-secondary.hidden ~ .sidebar-panel--module[data-path='/data'] {
+  left: var(--za-sidebar-w);
+}
+
+.sidebar-primary.collapsed ~ .sidebar-secondary.hidden ~ .sidebar-panel--module[data-path='/data'] {
+  left: var(--za-sidebar-w-collapsed);
+}
+
+/* Create panel — Figma 7000:64895 */
+.sidebar-panel--create {
+  width: var(--za-create-panel-w);
+  padding: var(--za-pad-l);
+  background: var(--za-bg-canvas);
+}
+
+/* Module panel — Reports / Dashboard / Data (floating flyout) */
+.sidebar-panel--module {
+  --module-panel-gutter-x: var(--za-pad-xs); /* 8px left of sidebar */
+  --module-panel-gutter-y: var(--za-gap-s);  /* 4px top · bottom */
+  width: var(--za-module-panel-w);
+  min-width: var(--za-module-panel-w-min);
+  max-width: var(--za-module-panel-w-max);
+  box-sizing: border-box;
+  top: calc(var(--za-topbar-h) + var(--module-panel-gutter-y));
+  left: calc(var(--za-sidebar-w) + var(--module-panel-gutter-x));
+  height: calc(100vh - var(--za-topbar-h) - (var(--module-panel-gutter-y) * 2));
+  margin-left: 0;
+  border-radius: var(--za-radius-m);
+  border: 1px solid var(--za-border);
+  border-right: 1px solid var(--za-border);
+  /* Flyout depth — visible on right + bottom (product popup) */
+  box-shadow:
+    0 4px 16px var(--za-elevation-m),
+    0 2px 6px var(--za-elevation-s);
+  padding: var(--za-pad-s);                  /* 12px inner inset — search + tree + footer */
+  background: var(--za-bg-canvas);
+  overflow: hidden;
+}
+
+.sidebar-primary.collapsed ~ .sidebar-panel--module {
+  left: calc(var(--za-sidebar-w-collapsed) + var(--module-panel-gutter-x));
+}
+
+.sidebar-panel--module .sidebar-panel__content {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding: 0;
+}
+
+/* Resize strip — full height on right edge, out of document flow */
+.sidebar-panel--module .sidebar-panel__resize {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.sidebar-panel__resize {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 8px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.sidebar-panel__resize:hover,
+.sidebar-panel__resize.is-dragging {
+  background: var(--za-brand-primary-a20);
+}
+
+/* Module flyout — resize stays invisible (no blue strip beside content) */
+.sidebar-panel--module .sidebar-panel__resize:hover,
+.sidebar-panel--module .sidebar-panel__resize.is-dragging {
+  background: transparent;
+}
+
+.sidebar-panel__resize:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--za-focus-ring-color);
+}
+
+.create-panel {
+  display: flex;
+  flex-direction: column;
+}
+
+.create-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-l);
+}
+.create-group + .create-group {
+  margin-top: var(--za-pad-l);
+  padding-top: var(--za-pad-l);
+  border-top: 1px solid var(--za-border);
+}
+
+.create-group__title {
+  font-size: var(--za-text-18);
+  font-weight: var(--za-weight-bold);
+  line-height: 24px;
+  color: var(--za-text-primary);
+}
+
+.create-item {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--za-pad-s);
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.create-item:hover {
+  background: var(--za-bg-hover);
+}
+
+.create-item:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.create-item__icon {
+  flex-shrink: 0;
+  padding: 3px var(--za-pad-xxs) var(--za-pad-xxs);
+}
+
+.create-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  min-width: 0;
+  padding: 0 var(--za-pad-s);
+}
+
+.create-item__title {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  transition: color 0.15s;
+}
+
+.create-item:hover .create-item__title {
+  color: var(--za-brand-primary);
+}
+
+.create-item__text {
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+/* ============================================================
+   Module panels — Reports (7000:64573) · Dashboard (7000:64779)
+                   Data (7000:64330)
+   ============================================================ */
+
+.module-panel {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--za-pad-l);
+}
+
+.module-panel__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+  gap: var(--za-pad-l);
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.module-panel__footer {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: var(--za-gap-m);
+  margin-top: auto;
+}
+
+/* ── Toolbar: search + favourites + folder ────────────────── */
+.panel-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  overflow: hidden; /* clip search-field hover shadow — must not bleed onto tree toggles */
+}
+
+.panel-search { flex: 1; width: auto; min-width: 0; }
+/* Figma specs a 6px radius here rather than the field default */
+.panel-search .za-input-field__control { border-radius: 6px; }
+
+.panel-toolbar__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--za-radius-s);
+  color: var(--za-text-primary);
+  transition: background 0.15s;
+}
+.panel-toolbar__btn:hover { background: var(--za-bg-hover); }
+
+.panel-toolbar__btn--view-by {
+  border: 1px solid var(--za-button-secondary-border);
+  border-radius: var(--za-radius-m);
+}
+
+.panel-toolbar__btn--view-by.panel-toolbar__btn--active,
+.panel-toolbar__btn--view-by[aria-expanded="true"] {
+  background: var(--za-brand-primary-soft);
+  color: var(--za-brand-primary);
+}
+
+/* ── Tree ─────────────────────────────────────────────────────
+   Columns are flush (no gaps); the breathing room comes from
+   fixed-width icon cells, matching Figma's 27 / 28 / label grid.
+   ------------------------------------------------------------- */
+.tree-group + .tree-group { margin-top: var(--za-gap-m); }
+
+.tree-group__header {
+  display: flex;
+  align-items: center;
+  height: 28px;
+}
+
+.tree-toggle,
+.tree-group__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  color: var(--za-text-primary);
+}
+.tree-toggle {
+  width: 27px;
+  padding: 0;
+  border: none;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+}
+
+.tree-toggle .za-icon,
+.tree-toggle svg {
+  display: block;
+  flex-shrink: 0;
+  width: 15px;
+  height: 15px;
+  box-shadow: none;
+  filter: none;
+}
+
+.tree-toggle:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.tree-toggle:focus-visible .za-icon {
+  outline: 2px solid var(--za-focus-ring-color);
+  outline-offset: 1px;
+  border-radius: 1px;
+}
+
+.tree-row__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--za-text-primary);
+}
+
+.tree-group__label {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.tree-group__list[hidden] { display: none; }
+
+.tree-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 40px;
+  padding-left: 28px;   /* indent column under the group header */
+  border-radius: var(--za-radius-s);
+  text-align: left;
+  transition: background 0.15s;
+}
+.tree-row:hover { background: var(--za-bg-hover); }
+
+.tree-row__label {
+  flex: 1;
+  min-width: 0;
+  padding: 0 10px;
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── Shortcut card (Data panel) ───────────────────────────── */
+.panel-shortcuts {
+  flex-shrink: 0;
+  padding: 10px;
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  border: 1px solid var(--za-border);
+}
+
+.panel-shortcut {
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+}
+
+/* Figma draws a rule across the padding box with 16px of air on each side */
+.panel-shortcut + .panel-shortcut {
+  position: relative;
+  margin-top: calc(var(--za-pad-m) * 2);
+}
+.panel-shortcut + .panel-shortcut::before {
+  content: '';
+  position: absolute;
+  top: calc(-1 * var(--za-pad-m));
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--za-color-grey-40);
+}
+
+.panel-shortcut__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+}
+
+.panel-shortcut__body {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 0 8px;
+}
+
+.panel-shortcut__title {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.panel-shortcut__text {
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-note);
+}
+
+/* ── Footer action ────────────────────────────────────────── */
+.panel-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  flex-shrink: 0;
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--za-space-28);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  border: 1px solid var(--za-border);
+  color: var(--za-link);
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  transition: background 0.15s;
+}
+.panel-cta:hover {
+  background: var(--za-bg-hover);
+}
+
+/* ── Secondary sidebar (sub-nav) ────────────────────────────
+   Dark strip (Figma #252527) next to the rail; item states reuse
+   the rail's shell tokens so themes stay coherent.             */
+.sidebar-secondary {
+  /* Above the module-panel backdrop (z-index 99) so sub-nav items stay
+     hoverable/clickable while a module panel is open; below the rail
+     (101) and the panel itself (102). */
+  position: relative;
+  z-index: 100;
+  flex-shrink: 0;
+  width: var(--za-subnav-w);
+  min-width: var(--za-subnav-w);
+  height: 100%;
+  background: var(--za-shell-subnav);
+  border-right: 1px solid var(--za-shell-sidebar-border);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+.sidebar-secondary::-webkit-scrollbar { display: none; }
+.sidebar-secondary.hidden { display: none; }
+
+.subnav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-xs) var(--za-pad-xxxs);
+  color: var(--za-shell-sidebar-text);
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.subnav-item:hover { background: var(--za-shell-sidebar-hover); }
+.subnav-item.active {
+  background: var(--za-shell-sidebar-active-bg);
+  color: var(--za-shell-sidebar-active-fg);
+}
+.subnav-item.active:hover { background: var(--za-shell-sidebar-active-bg); }
+.subnav-item[hidden] { display: none; }
+
+.subnav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 18px;
+}
+
+.subnav-label {
+  font-size: var(--za-text-sm);
+  line-height: 14px;
+  overflow-wrap: break-word;
+}

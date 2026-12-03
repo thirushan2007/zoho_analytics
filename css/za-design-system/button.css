@@ -1,0 +1,237 @@
+/* ============================================================
+   button.css — Button (Figma component set 2608:4683)
+   ------------------------------------------------------------
+   Variants:
+     Primary — Yes / No           (filled accent / outlined neutral)
+     Danger  — filled destructive (delete / irreversible actions)
+     State   — Default / Hover / Tap / Disabled
+               (Hover + Tap are real :hover / :active — only
+                Default + Disabled are shown statically below)
+     Type    — Default / Split button (adds a divider + caret
+               that opens a secondary action, e.g. a dropdown)
+
+   Markup (single button):
+
+     <button type="button" class="za-btn za-btn--primary">
+       <svg class="za-btn__icon">…</svg>
+       <span class="za-btn__label">CTA Button</span>
+     </button>
+
+   Markup (split button — two independently-clickable zones that
+   share one visual shell so Hover/Tap/Disabled apply together):
+
+     <div class="za-btn-split za-btn-split--primary">
+       <button type="button" class="za-btn-split__main">
+         <svg class="za-btn__icon">…</svg>
+         <span class="za-btn__label">CTA Button</span>
+       </button>
+       <button type="button" class="za-btn-split__toggle" aria-label="More options">
+         <svg class="za-btn__caret">…</svg>
+       </button>
+     </div>
+   ============================================================ */
+
+.za-btn {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  height: 32px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: var(--za-radius-m);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.za-btn:disabled { cursor: not-allowed; }
+
+.za-btn:focus-visible:not(:disabled) {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.za-btn__icon,
+.za-btn__caret {
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.za-btn__icon { width: 16px; height: 16px; }
+.za-btn__caret { width: 8px; height: 4px; }
+
+/* ── Primary (filled accent) ─────────────────────────────── */
+.za-btn--primary {
+  background: var(--za-button-primary-bg);
+  color: var(--za-button-primary-fg);
+}
+
+.za-btn--primary:hover:not(:disabled) { background: var(--za-button-primary-bg-hover); }
+.za-btn--primary:active:not(:disabled) { background: var(--za-button-primary-bg-tap); }
+.za-btn--primary[aria-expanded="true"]:not(:disabled) {
+  background: var(--za-button-primary-bg-hover);
+}
+
+.za-btn--primary:disabled {
+  background: var(--za-button-primary-bg-disabled);
+  color: var(--za-button-primary-fg-disabled);
+}
+
+/* ── Secondary (outlined neutral) ────────────────────────── */
+.za-btn--secondary {
+  background: var(--za-button-secondary-bg);
+  border: 1px solid var(--za-button-secondary-border);
+  color: var(--za-button-secondary-fg);
+}
+
+.za-btn--secondary:hover:not(:disabled) { background: var(--za-button-secondary-bg-hover); }
+.za-btn--secondary:active:not(:disabled) { background: var(--za-button-secondary-bg-tap); }
+.za-btn--secondary[aria-expanded="true"]:not(:disabled) {
+  background: var(--za-button-secondary-bg-hover);
+}
+
+.za-btn--secondary:disabled {
+  background: var(--za-button-secondary-bg-disabled);
+  color: var(--za-button-secondary-fg-disabled);
+}
+
+/* ── Danger (filled destructive) ─────────────────────────── */
+.za-btn--danger {
+  background: var(--za-button-danger-bg);
+  color: var(--za-button-danger-fg);
+}
+
+.za-btn--danger:hover:not(:disabled) { background: var(--za-button-danger-bg-hover); }
+.za-btn--danger:active:not(:disabled) { background: var(--za-button-danger-bg-tap); }
+
+.za-btn--danger:disabled {
+  background: var(--za-button-danger-bg-disabled);
+  color: var(--za-button-danger-fg-disabled);
+}
+
+/* ----------------------------------------------------------
+   SPLIT BUTTON — one shell, two buttons. The shell owns the
+   fill/border/color so Hover, Tap and Disabled read as a single
+   unit, matching how Figma renders the "Split button" type.
+   ---------------------------------------------------------- */
+.za-btn-split {
+  display: inline-flex;
+  box-sizing: border-box;
+  align-items: stretch;
+  height: 32px;
+  border-radius: var(--za-radius-m);
+  overflow: hidden;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.za-btn-split__main,
+.za-btn-split__toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.za-btn-split__main {
+  gap: var(--za-gap-m);
+  padding: 8px var(--za-pad-m) 8px var(--za-pad-s);
+  white-space: nowrap;
+}
+
+.za-btn-split__toggle {
+  flex-shrink: 0;
+  width: 32px;
+  padding: 0;
+}
+
+.za-btn-split__main:disabled,
+.za-btn-split__toggle:disabled { cursor: not-allowed; }
+
+/* Primary split */
+.za-btn-split--primary {
+  background: var(--za-button-primary-bg);
+  color: var(--za-button-primary-fg);
+}
+
+.za-btn-split--primary .za-btn-split__toggle {
+  border-left: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.za-btn-split--primary .za-btn-split__main:hover:not(:disabled) {
+  background: var(--za-button-primary-bg-hover);
+}
+
+.za-btn-split--primary .za-btn-split__toggle:hover:not(:disabled) {
+  background: var(--za-button-primary-bg-hover);
+}
+
+.za-btn-split--primary .za-btn-split__main:active:not(:disabled) {
+  background: var(--za-button-primary-bg-tap);
+}
+
+.za-btn-split--primary .za-btn-split__toggle:active:not(:disabled) {
+  background: var(--za-button-primary-bg-tap);
+}
+
+.za-btn-split--primary:has(:disabled) {
+  background: var(--za-button-primary-bg-disabled);
+  color: var(--za-button-primary-fg-disabled);
+}
+
+/* Secondary split */
+.za-btn-split--secondary {
+  background: var(--za-button-secondary-bg);
+  border: 1px solid var(--za-button-secondary-border);
+  color: var(--za-button-secondary-fg);
+}
+
+.za-btn-split--secondary .za-btn-split__toggle {
+  border-left: 1px solid var(--za-button-secondary-border);
+}
+
+.za-btn-split--secondary .za-btn-split__main:hover:not(:disabled) {
+  background: var(--za-button-secondary-bg-hover);
+}
+
+.za-btn-split--secondary .za-btn-split__toggle:hover:not(:disabled) {
+  background: var(--za-brand-primary-a20);
+}
+
+.za-btn-split--secondary .za-btn-split__main:active:not(:disabled) {
+  background: var(--za-button-secondary-bg-tap);
+}
+
+.za-btn-split--secondary .za-btn-split__toggle:active:not(:disabled) {
+  background: var(--za-brand-primary-a20);
+}
+
+.za-btn-split--secondary .za-btn-split__toggle[aria-expanded="true"] {
+  background: var(--za-button-secondary-bg-hover);
+}
+
+.za-btn-split--secondary:has(:disabled) {
+  background: var(--za-button-secondary-bg-disabled);
+  color: var(--za-button-secondary-fg-disabled);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE — narrower grid than the 6-variant input gallery
+   (reuses .za-input-showcase* layout from input.css)
+   ---------------------------------------------------------- */
+.za-input-showcase__row--button {
+  grid-template-columns: 96px repeat(2, minmax(140px, 1fr));
+}

@@ -1,0 +1,112 @@
+/* ============================================================
+   dependency-details-pane.css — Dependency Details right pane
+   -- Page component (Explorer) · Shell: za-right-pane--m + .explorer-dependency-details-pane
+   ============================================================ */
+
+.explorer-dependency-details-pane.za-right-pane {
+  width: 760px;
+  min-width: 760px;
+  max-width: 900px;
+  border-radius: var(--za-radius-l);
+}
+
+.explorer-dependency-details-pane .za-right-pane__header {
+  align-items: flex-start;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+  background: var(--za-bg-surface);
+}
+
+.explorer-dependency-details-pane .za-right-pane__title {
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-semibold);
+  line-height: var(--za-leading-normal);
+}
+
+.explorer-dependency-details-pane .za-right-pane__desc {
+  margin-top: var(--za-gap-s);
+}
+
+.explorer-dependency-details-pane .za-right-pane__close {
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  margin-top: var(--za-space-2);
+}
+
+.explorer-dependency-details-pane .za-right-pane__close svg {
+  width: var(--za-space-12);
+  height: var(--za-space-12);
+}
+
+.explorer-dependency-details-pane .za-right-pane__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  background: var(--za-bg-surface);
+  overflow: auto;
+}
+
+.explorer-dependency-details-pane__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  width: 100%;
+  min-height: 0;
+}
+
+.explorer-dependency-details-pane__tabs {
+  flex-shrink: 0;
+}
+
+.explorer-dependency-details-pane__panels {
+  min-height: 220px;
+}
+
+.explorer-dependency-details-pane__panel[hidden] {
+  display: none;
+}
+
+.explorer-dependency-details-pane__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--za-gap-l);
+  width: 100%;
+}
+
+.explorer-dependency-details-pane__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: var(--za-pad-l);
+}
+
+.explorer-dependency-details-pane__empty-text {
+  margin: 0;
+  font-size: var(--za-text-md);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+  text-align: center;
+}
+
+/* Dependency cards — page layout on za-card */
+.explorer-dependency-card {
+  width: 100%;
+  max-width: none;
+  min-height: 0;
+  max-height: none;
+  cursor: default;
+}
+
+.explorer-dependency-card .za-card__title {
+  font-weight: var(--za-weight-semibold);
+}
+
+.explorer-dependency-card .za-card__media {
+  height: 96px;
+  background: transparent;
+}
+
+.explorer-dependency-card .za-card__footer {
+  text-align: right;
+}

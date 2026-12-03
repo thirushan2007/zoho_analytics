@@ -1,0 +1,474 @@
+/* ============================================================
+   popup-menu.css — Pop up - Menu (Figma 5464:6386)
+                 + Menu Options (Figma 5548:6819)
+
+   Menu Options · Data variants:
+     Heading | Data | Data Hover | Search | Font | Line | Link | Link Hover
+
+   Shell variants:
+     .popup-menu--compact  — hug-width
+     .popup-menu--inset    — padded shell, rounded option rows
+                             (Share / Sort / View by / Card more)
+   ============================================================ */
+
+.popup-menu {
+  position: fixed;
+  z-index: var(--za-z-popup);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: max-content;
+  min-width: 168px;
+  max-width: calc(100vw - var(--za-pad-m));
+  padding: var(--za-pad-xs) 0;
+  overflow: hidden;
+  border: 1px solid var(--za-popup-menu-border, var(--za-border-3));
+  border-radius: var(--za-radius-m);
+  background: var(--za-popup-menu-bg, var(--za-bg-canvas));
+  box-shadow: var(--za-popup-menu-shadow, 0 4px 24px var(--za-elevation-m));
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  color: var(--za-text-primary);
+
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(var(--za-gap-s));
+  transition: opacity 0.15s ease, transform 0.15s ease, visibility 0.15s ease;
+}
+
+.popup-menu--static {
+  position: static;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+.popup-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* ── Menu options slot ────────────────────────────────────── */
+.popup-menu__options {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 280px;
+  padding: 0 var(--za-pad-xs) var(--za-pad-xs);
+  overflow-y: auto;
+}
+
+.popup-menu__list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Searchable menus — scroll long option lists */
+.popup-menu:has(.popup-menu__option--search) .popup-menu__list {
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+.popup-menu--inset:has(.popup-menu__option--search) .popup-menu__options {
+  max-height: none;
+  overflow: visible;
+}
+
+/* Compact / inset shells */
+.popup-menu--compact {
+  width: max-content;
+  min-width: 168px;
+}
+
+.popup-menu--inset {
+  width: max-content;
+  min-width: 200px;
+  padding: var(--za-gap-m) 0;
+}
+
+.popup-menu--inset .popup-menu__options {
+  max-height: none;
+  padding: 0 var(--za-gap-m);
+  overflow: visible;
+}
+
+.popup-menu--inset .popup-menu__option {
+  border-radius: var(--za-radius-s);
+}
+
+/* ── Shared option row ────────────────────────────────────── */
+.popup-menu__option {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--za-gap-m);
+  width: 100%;
+  min-height: var(--za-space-36);
+  padding: var(--za-pad-xs);
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-primary);
+  font: inherit;
+  text-align: left;
+  cursor: default;
+}
+
+.popup-menu__option--interactive {
+  cursor: pointer;
+}
+
+button.popup-menu__option {
+  font: inherit;
+  color: inherit;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.popup-menu__option--interactive:hover,
+.popup-menu__option--interactive:focus-visible,
+.popup-menu__option.is-hover,
+.popup-menu__option--data-hover {
+  background: var(--za-popup-menu-hover, var(--za-brand-primary-a20));
+  outline: none;
+}
+
+/* Heading — Data=Heading */
+.popup-menu__option--heading {
+  gap: 10px;
+  padding: var(--za-pad-xs) 5px var(--za-pad-xs) var(--za-pad-xs);
+  border-radius: var(--za-radius-m);
+  cursor: default;
+}
+
+.popup-menu__option--heading .popup-menu__label {
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.popup-menu__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 4px;
+  color: var(--za-text-primary);
+}
+
+.popup-menu__chevron--right {
+  width: 4px;
+  height: 8px;
+  margin-left: auto;
+}
+
+.popup-menu__chevron svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Data / Data Hover */
+.popup-menu__option--data,
+.popup-menu__option--data-hover {
+  justify-content: flex-start;
+}
+
+/* Selected (single-select pickers) — trailing check, no hover fill */
+.popup-menu__check {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  color: var(--za-popup-menu-selected, var(--za-brand-primary));
+}
+
+.popup-menu__check svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.popup-menu__option-body {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.popup-menu__dtype {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  color: inherit;
+}
+
+.popup-menu__dtype .za-icon {
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+}
+
+.popup-menu__label {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup-menu__secondary {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: 16px;
+  color: var(--za-text-secondary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup-menu__option .za-checkbox__box {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--za-radius-xs);
+}
+
+/* Search */
+.popup-menu__option--search {
+  border-radius: var(--za-radius-m);
+}
+
+.popup-menu__option--search .za-input-field {
+  width: 100%;
+}
+
+/* Font inputs */
+.popup-menu__option--font {
+  gap: var(--za-gap-m);
+  border-radius: var(--za-radius-m);
+}
+
+.popup-menu__option--font .za-input-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.popup-menu__option--font .za-color-picker {
+  flex-shrink: 0;
+}
+
+/* Line divider row */
+.popup-menu__option--line {
+  min-height: 0;
+  padding: var(--za-pad-xs);
+  pointer-events: none;
+}
+
+.popup-menu__option--line .popup-menu__rule {
+  display: block;
+  width: 100%;
+  height: 1px;
+  background: var(--za-border-3);
+}
+
+/* Link / Link Hover */
+.popup-menu__option--link {
+  justify-content: flex-start;
+  cursor: pointer;
+}
+
+.popup-menu__option--link .za-link,
+.popup-menu__option--link .popup-menu__link {
+  color: var(--za-link);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.popup-menu__option--link:hover,
+.popup-menu__option--link:focus-visible,
+.popup-menu__option--link.is-hover,
+.popup-menu__option--link-hover {
+  background: var(--za-popup-menu-hover, var(--za-brand-primary-a20));
+  outline: none;
+}
+
+/* Disabled */
+.popup-menu__option--disabled {
+  color: var(--za-text-muted);
+  cursor: default;
+  pointer-events: none;
+}
+
+.popup-menu__option--disabled .popup-menu__label,
+.popup-menu__option--disabled .popup-menu__chevron {
+  color: var(--za-text-muted);
+}
+
+/* Danger */
+.popup-menu__option--danger {
+  color: var(--za-status-danger);
+}
+
+.popup-menu__option--danger:hover,
+.popup-menu__option--danger:focus-visible {
+  background: var(--za-status-danger-bg);
+  color: var(--za-status-danger);
+}
+
+.popup-menu__row-actions {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--za-gap-xs);
+  margin-left: auto;
+}
+
+.popup-menu__row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-24);
+  height: var(--za-space-24);
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.popup-menu__row-action:hover,
+.popup-menu__row-action:focus-visible {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.popup-menu__row-action:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Legacy aliases (older markup / checkbox filter menus) ── */
+.popup-menu__heading {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: var(--za-space-36);
+  padding: var(--za-pad-xs);
+  border-radius: var(--za-radius-m);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.popup-menu__search-row {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-height: var(--za-space-48);
+  padding: var(--za-pad-xs) 0;
+}
+
+.popup-menu__search-row .za-input-field {
+  width: 100%;
+}
+
+.popup-menu__item {
+  box-sizing: border-box;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 100%;
+  min-height: var(--za-space-36);
+  padding: var(--za-pad-xs);
+  border-radius: var(--za-radius-s);
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.popup-menu__item:hover,
+.popup-menu__item:focus-within {
+  background: var(--za-popup-menu-hover, var(--za-brand-primary-a20));
+}
+
+.popup-menu__item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.popup-menu__divider {
+  flex-shrink: 0;
+  height: 1px;
+  margin: 0;
+  background: var(--za-border-3);
+}
+
+/* ── Footer actions ───────────────────────────────────────── */
+.popup-menu__actions {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  min-height: var(--za-space-48);
+  padding: 0 var(--za-pad-s) var(--za-pad-xxxs);
+}
+
+.popup-menu--inset .popup-menu__actions {
+  padding: 0 var(--za-gap-m);
+}
+
+/* ── Showcase layout ──────────────────────────────────────── */
+.za-input-showcase__cell--popup-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--za-pad-l);
+  align-items: flex-start;
+}
+
+.popup-menu-demo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+}
+
+.popup-menu-demo__label {
+  margin: 0;
+  font-size: var(--za-text-sm);
+  color: var(--za-text-secondary);
+}
+
+.popup-menu-demo__variants {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  width: 307px;
+  padding: var(--za-pad-xs);
+  border: 1px dashed var(--za-border-3);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-subtle);
+}

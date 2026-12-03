@@ -1,0 +1,207 @@
+/* ============================================================
+   token-field.css — Token / bubble input (email · contacts pick)
+   ------------------------------------------------------------
+   Live product: contact-textarea + .bubble chips with avatar,
+   label, and remove. Built as DS so pages never invent chips.
+
+   Markup:
+
+     <div class="za-token-field" role="group">
+       <div class="za-token-field__control">
+         <div class="za-token-field__list" data-token-list>
+           <span class="za-token" data-token-id="…">
+             <span class="za-token__avatar" aria-hidden="true">…</span>
+             <span class="za-token__label">Name</span>
+             <button type="button" class="za-token__remove" aria-label="Remove Name">…</button>
+           </span>
+         </div>
+         <input class="za-token-field__input ZATextInput" … />
+       </div>
+     </div>
+   ============================================================ */
+
+.za-token-field {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--za-font-sans);
+}
+
+.za-token-field__control {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: var(--za-gap-s);
+  min-height: var(--za-control-h-md);
+  padding: var(--za-pad-xs);
+  background: var(--za-bg-surface);
+  border: 1px solid var(--za-border-3);
+  border-radius: var(--za-radius-m);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.za-token-field__control:hover,
+.za-token-field__control:focus-within {
+  border-color: var(--za-brand-primary);
+  box-shadow: none;
+}
+
+.za-token-field--large .za-token-field__control {
+  min-height: 110px;
+}
+
+.za-token-field--error .za-token-field__control {
+  border-color: var(--za-status-danger);
+}
+
+.za-token-field--error .za-token-field__control:hover,
+.za-token-field--error .za-token-field__control:focus-within {
+  border-color: var(--za-status-danger);
+}
+
+.za-token-field--disabled {
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.za-token-field__list {
+  display: contents;
+}
+
+/* Beat standalone .ZATextInput:not(.za-input-field …) chrome from input.css */
+.za-token-field .za-token-field__input.ZATextInput,
+.za-token-field .za-token-field__input {
+  flex: 1 1 8rem;
+  min-width: 8rem;
+  width: auto;
+  height: auto;
+  min-height: var(--za-control-h-sm);
+  max-height: none;
+  padding: 0 var(--za-pad-xxs);
+  border: none;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  border-radius: 0;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.za-token-field .za-token-field__input.ZATextInput:hover,
+.za-token-field .za-token-field__input.ZATextInput:focus,
+.za-token-field .za-token-field__input:hover,
+.za-token-field .za-token-field__input:focus {
+  border: none;
+  box-shadow: none;
+  background: transparent;
+}
+
+.za-token-field .za-token-field__input.ZATextInput::placeholder,
+.za-token-field .za-token-field__input::placeholder {
+  color: var(--za-text-placeholder);
+}
+
+/* ── Token chip (live Add Users / Share bubble) ───────────── */
+.za-token {
+  box-sizing: border-box;
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--za-gap-s);
+  max-width: 100%;
+  min-height: var(--za-control-h-sm);
+  padding: var(--za-pad-xxs) var(--za-pad-xxs) var(--za-pad-xxs) var(--za-pad-xxs);
+  border: 1px solid var(--za-color-grey-10);
+  border-radius: var(--za-radius-m);
+  background: var(--za-color-grey-00);
+  color: var(--za-text-primary);
+}
+
+.za-token__avatar {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--za-space-24);
+  height: var(--za-space-24);
+  overflow: hidden;
+  border-radius: 50%;
+  background: var(--za-card-bg-2);
+  font-size: var(--za-text-xs);
+  font-weight: var(--za-weight-semibold);
+  line-height: 1;
+  color: var(--za-color-white);
+}
+
+.za-token__avatar--teal {
+  background: var(--za-widget-teal-stroke);
+}
+
+.za-token__avatar--cornflower {
+  background: var(--za-widget-cornflower-stroke);
+}
+
+.za-token__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.za-token__label {
+  min-width: 0;
+  max-width: 14rem;
+  overflow: hidden;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-token__remove {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  margin-inline-end: var(--za-gap-xs);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.za-token__remove:hover {
+  color: var(--za-text-primary);
+}
+
+.za-token__remove:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+  border-radius: var(--za-radius-s);
+}
+
+.za-token__remove svg {
+  display: block;
+  width: var(--za-space-12);
+  height: var(--za-space-12);
+}
+
+/* Showcase */
+.za-input-showcase__cell--token-field {
+  width: min(480px, 100%);
+}

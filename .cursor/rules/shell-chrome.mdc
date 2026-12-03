@@ -1,0 +1,15 @@
+---
+description: Preserve shell topbar/sidebar/panels and nav active patterns
+globs: js/components/topbar.js,js/components/sidebar.js,js/components/*-panel.js,js/components/profile-menu.js,js/components/module-panel-state.js,css/topbar.css,css/sidebar.css,css/layout.css
+alwaysApply: false
+---
+
+# Shell chrome
+
+- Topbar and sidebar are global — mount from `js/main.js`; do not re-implement inside page modules.
+- Sidebar `NAV_ITEMS` drive rail links and icons; keep `href` as `#/<path>` matching registered routes.
+- Module overlays (`dashboard-panel`, `reports-panel`, `data-panel`) open from the rail via `data-panel` without always replacing `#pageShell` — preserve that pattern when editing panels.
+- Router owns `.active` / `aria-current` on `.sidebar-nav-item` and Home tab disable behavior — do not invent a second nav-state system.
+- Profile / appearance stays on `profile-menu` + `js/theme.js` (`data-za-theme`).
+
+Architecture: [docs/architecture.md](../../docs/architecture.md)

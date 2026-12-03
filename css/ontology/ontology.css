@@ -1,0 +1,1227 @@
+/* ============================================================
+   ontology.css — Ontology feature layout
+   Models: Customer 360 graph canvas + legend + node details pane.
+   Layout chrome only — color/type/space via --za-* tokens.
+   ============================================================ */
+
+.ont-models {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+  height: 100%;
+}
+
+/* ── Canvas toolbar (fabric-flows pattern) ──────────────────
+   Single compact line: back, name, actions menu, search, undo/redo
+   on the left; preferences, version, publish, Add models right. */
+.ont-tb {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-m);
+  flex-shrink: 0;
+  min-height: 32px;
+}
+
+.ont-tb__left,
+.ont-tb__right {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.ont-tb__title {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-bold);
+  line-height: 24px;
+  color: var(--za-text-primary);
+}
+
+.ont-tb__name {
+  overflow: hidden;
+  max-width: 360px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Icon buttons — same chrome as the dashboard editor toolbar. */
+.ont-tb__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ont-tb__icon-btn:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ont-tb__icon-btn:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.ont-tb__icon-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.ont-tb__icon-btn:disabled:hover {
+  background: transparent;
+  color: var(--za-text-secondary);
+}
+
+.ont-tb__icon-btn--flip .za-icon { transform: scaleX(-1); }
+
+.ont-tb__group {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-xs);
+}
+
+.ont-tb__search {
+  width: 200px;
+  flex-shrink: 1;
+}
+
+/* The DS caret is a span wrapping an inline svg — the svg sits on the
+   text baseline and renders a few px low. Flex box recenters it.
+   (Scoped to this toolbar; the DS-level fix is to emit the svg as
+   .za-btn__caret directly, per button.css's documented markup.) */
+#ontAddMenuBtn .za-btn__caret { display: flex; }
+
+/* Toolbar-sized variant of the relationship rename input (below). */
+.ont-models__name-input {
+  width: 240px;
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-bold);
+  font-style: normal;
+  line-height: 22px;
+}
+
+/* Version badge next to the title — opens the history pane.
+   Button reset; the pills inside are DS status pills. */
+.ont-version-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  border-radius: var(--za-radius-s);
+}
+
+.ont-version-badge:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Draft highlights on the graph ──────────────────────────
+   Models added / updated by the include run: dashed outline +
+   a chip above the node. */
+.ont-node.is-new .ont-node__circle {
+  stroke: var(--za-status-success);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.ont-node.is-updated .ont-node__circle {
+  stroke: var(--za-status-warning);
+  stroke-width: 2;
+  stroke-dasharray: 5 4;
+}
+
+.ont-node__chip { pointer-events: none; }
+
+.ont-node__chip rect {
+  fill: var(--za-status-success-bg);
+  stroke: var(--za-status-success);
+  stroke-width: 1;
+}
+
+.ont-node__chip--is-updated rect {
+  fill: var(--za-status-warning-bg);
+  stroke: var(--za-status-warning);
+}
+
+.ont-node__chip text {
+  fill: var(--za-status-success);
+  font-size: 9px;
+  font-weight: var(--za-weight-bold);
+  letter-spacing: 0.4px;
+}
+
+.ont-node__chip--is-updated text { fill: var(--za-status-warning); }
+
+/* ── Changes list (publish dialog + version history) ──────── */
+.ont-changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ont-changes__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--za-gap-m);
+}
+
+.ont-changes__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--za-radius-full);
+  transform: translateY(-1px);
+}
+
+.ont-changes__dot--added { background: var(--za-status-success); }
+.ont-changes__dot--updated { background: var(--za-status-warning); }
+.ont-changes__dot--removed { background: var(--za-status-danger); }
+
+.ont-changes__text {
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+/* ── Publish dialog ───────────────────────────────────────── */
+.ont-publish {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-l);
+}
+
+.ont-publish__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+}
+
+.ont-publish__summary {
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+
+.ont-publish__summary .ZATextInput { min-height: 80px; }
+
+.ont-publish__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-s);
+}
+
+.ont-publish__error {
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-status-danger);
+}
+
+.ont-publish__count {
+  margin-left: auto;
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-text-muted);
+}
+
+.ont-publish__changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+}
+
+.ont-publish__heading {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+/* ── Version history pane ─────────────────────────────────── */
+.ont-ver {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+}
+
+.ont-ver-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  padding: var(--za-pad-m);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+}
+
+.ont-ver-card--draft {
+  border-color: var(--za-status-warning);
+  background: var(--za-status-warning-bg);
+}
+
+.ont-ver-card__head {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+.ont-ver-card__badge {
+  padding: 0 var(--za-pad-xxs);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-subtle);
+  color: var(--za-text-primary);
+  font-family: var(--za-font-mono, monospace);
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-semibold);
+  line-height: 20px;
+}
+
+.ont-ver-card__text {
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.ont-ver-card__meta {
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-text-muted);
+}
+
+.ont-ver-card__actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+}
+
+/* ── List view ──────────────────────────────────────────────
+   Fixed table layout: the name column keeps a constant width and
+   the description column absorbs the remaining space — the DS
+   caps .za-list-table__desc at 320px, which truncated the text
+   long before the column ran out of room. */
+.ont-list .za-list-table {
+  table-layout: fixed;
+}
+
+.ont-list .ont-list__th--name { width: 300px; }
+.ont-list .ont-list__th--tables { width: 128px; }
+.ont-list .ont-list__th--entities { width: 88px; }
+.ont-list .ont-list__th--created { width: 196px; }
+
+/* Name cell: name text + version badge on one line — the name
+   truncates with ellipsis, the badge never shrinks or wraps. */
+.ont-list-name {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.ont-list-name .za-list-table__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ont-list-name .ont-list-badges {
+  flex-shrink: 0;
+}
+
+/* Fixed layout gives the cell a definite width, so the description
+   fills the column and ellipsizes at the column edge. */
+.ont-list .za-list-table__desc {
+  max-width: 100%;
+}
+
+/* Version badges — shared by the list name cell + overview pane. */
+.ont-list-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  flex-wrap: wrap;
+}
+
+/* ── Create pane: already-included tables ─────────────────── */
+/* Folder select-all in the group header — sits between the collapse
+   toggle and the source icon so it lines up with the table
+   checkboxes in the rows below (toggle 27px ≈ row indent 28px). */
+.ont-create__check-all { flex-shrink: 0; }
+
+.ont-create__table--included .tree-row__label { color: var(--za-text-muted); }
+
+.ont-create__included {
+  flex-shrink: 0;
+  font-size: var(--za-text-sm);
+  font-style: italic;
+  color: var(--za-text-muted);
+}
+
+/* ── Graph canvas ─────────────────────────────────────────── */
+.ont-graph {
+  position: relative; /* anchors the floating controls pill */
+  flex-shrink: 0;
+  height: calc(100vh - var(--za-topbar-h) - (var(--za-page-pad-y) * 2) - 64px);
+  min-height: 420px;
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  overflow: hidden;
+}
+
+.ont-graph__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Pointer drags (node move / canvas pan) own the gesture. */
+  touch-action: none;
+}
+.ont-graph__svg.is-panning { cursor: grabbing; }
+
+/* ── Canvas controls pill ───────────────────────────────────
+   Floating dark pill, bottom-right: auto arrange, fit to
+   screen, reset to 100%. White icons on the shell's dark
+   surface token; zoom in/out is scroll-driven (graph.js). */
+.ont-graph-controls {
+  position: absolute;
+  right: var(--za-pad-m);
+  bottom: var(--za-pad-m);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-xs);
+  padding: var(--za-pad-xxs);
+  border: none;
+  border-radius: var(--za-radius-full);
+  background: var(--za-shell-sidebar);
+  box-shadow: var(--za-shadow-m);
+}
+
+.ont-graph-controls__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-full);
+  background: transparent;
+  color: var(--za-shell-sidebar-text);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ont-graph-controls__btn:hover {
+  background: var(--za-shell-sidebar-hover);
+}
+
+.ont-graph-controls__btn:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* Nodes — fill per source system (categorical widget tokens) */
+.ont-node { cursor: grab; }
+.ont-node.is-dragging { cursor: grabbing; }
+
+.ont-node__circle {
+  fill: var(--ont-node-fill, var(--za-widget-neutral-fill));
+  stroke: var(--za-border-2);
+  stroke-width: 1.5;
+  transition: stroke 0.15s, stroke-width 0.15s;
+}
+.ont-node--crm      { --ont-node-fill: var(--za-widget-cornflower-fill); }
+.ont-node--helpdesk { --ont-node-fill: var(--za-widget-orange-fill); }
+.ont-node--pm       { --ont-node-fill: var(--za-widget-laurel-fill); }
+/* FinePick sources */
+.ont-node--hs       { --ont-node-fill: var(--za-widget-purple-fill); }
+.ont-node--sapmm    { --ont-node-fill: var(--za-widget-indigo-fill); }
+.ont-node--sapfi    { --ont-node-fill: var(--za-widget-teal-fill); }
+.ont-node--sf       { --ont-node-fill: var(--za-widget-ceris-fill); }
+.ont-node--az       { --ont-node-fill: var(--za-widget-clay-fill); }
+
+.ont-node:hover .ont-node__circle { stroke: var(--za-border-3); }
+.ont-node.is-selected .ont-node__circle {
+  stroke: var(--za-brand-primary);
+  stroke-width: 2.5;
+}
+.ont-node:focus-visible { outline: none; }
+.ont-node:focus-visible .ont-node__circle {
+  stroke: var(--za-focus-ring-color);
+  stroke-width: 3;
+}
+
+.ont-node__label {
+  fill: var(--za-text-primary);
+  font-size: 13px;
+  font-weight: var(--za-weight-bold);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Edges + predicate labels */
+.ont-edge__line { stroke: var(--za-border-3); stroke-width: 1.5; }
+.ont-edge__arrow { fill: var(--za-border-3); }
+
+.ont-edge__label {
+  fill: var(--za-text-secondary);
+  font-size: 12px;
+  paint-order: stroke;
+  stroke: var(--za-bg-canvas);
+  stroke-width: 3px;
+  user-select: none;
+}
+
+/* ── Lineage highlight (hover / focus) ──────────────────────
+   Hovered node + 1-hop neighbors + connecting edges stay lit;
+   everything else fades back. */
+.ont-node,
+.ont-edge { transition: opacity 0.18s ease; }
+
+.ont-graph__svg.is-highlighting .ont-node:not(.is-lit),
+.ont-graph__svg.is-highlighting .ont-edge:not(.is-lit) { opacity: 0.2; }
+
+.ont-node.is-lit .ont-node__circle {
+  stroke: var(--za-brand-primary);
+  stroke-width: 2.5;
+}
+
+.ont-edge.is-lit .ont-edge__line {
+  stroke: var(--za-brand-primary);
+  stroke-width: 2;
+}
+.ont-edge.is-lit .ont-edge__arrow { fill: var(--za-brand-primary); }
+.ont-edge.is-lit .ont-edge__label {
+  fill: var(--za-text-primary);
+  font-weight: var(--za-weight-bold);
+}
+
+/* ── Toolbar search: dim non-matching nodes ───────────────── */
+.ont-graph__svg.is-searching .ont-node:not(.is-match),
+.ont-graph__svg.is-searching .ont-edge { opacity: 0.2; }
+
+.ont-node.is-match .ont-node__circle {
+  stroke: var(--za-brand-primary);
+  stroke-width: 2.5;
+}
+
+/* ── Preferences: hide edge labels ────────────────────────── */
+.ont-graph--hide-labels .ont-edge__label { display: none; }
+
+/* ── Node details pane ──────────────────────────────────────
+   The DS body is a raw slot — padding + compaction live here. */
+.ont-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-l);
+  padding: var(--za-pad-m) var(--za-pad-l);
+}
+
+.ont-panel__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-s);
+}
+
+.ont-panel__heading {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.ont-panel__empty {
+  font-size: var(--za-text-md);
+  color: var(--za-text-muted);
+}
+
+/* Overview metadata — tidy term / value grid */
+.ont-meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  margin: 0;
+}
+
+.ont-meta__row {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  align-items: center;
+  gap: var(--za-pad-m);
+}
+
+.ont-meta__term {
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+.ont-meta__value {
+  margin: 0;
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  text-align: left;
+}
+
+.ont-meta__code {
+  font-family: var(--za-font-mono, monospace);
+  font-size: var(--za-text-sm);
+  padding: 2px var(--za-pad-xxs);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-subtle);
+}
+
+/* Relationships list */
+.ont-rels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+}
+
+.ont-rels__item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--za-gap-m);
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.ont-rels__pred {
+  color: var(--za-text-secondary);
+  font-style: italic;
+}
+
+.ont-rels__arrow { color: var(--za-text-muted); }
+
+/* Connector line: From ── predicate [card] ──▶ To */
+.ont-rels__conn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.ont-rels__dash {
+  flex: 0 0 20px;
+  height: 1px;
+  background: var(--za-border-3);
+}
+
+/* Trailing dash + arrow read as one unit — no flex gap between them */
+.ont-rels__tail {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Schema / preview tables — column grids + compact rows
+   (DS default is a 56px listing row; details panes want density) */
+.ont-table { max-width: none; }
+
+.ont-table .za-table__row {
+  display: grid;
+  align-items: center;
+}
+.ont-table--schema .za-table__row {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.8fr);
+  /* Cells stretch to the row height so borders / hover fill the row;
+     each cell's own flex centers its content vertically. */
+  align-items: stretch;
+}
+
+/* Preview shows all schema columns — rows keep a per-column min width
+   and the table scrolls horizontally when they exceed the pane. */
+.ont-table--preview { overflow-x: auto; }
+
+.ont-table--preview .za-table__row {
+  grid-template-columns: repeat(var(--ont-preview-cols, 4), minmax(0, 1fr));
+  min-width: calc(var(--ont-preview-cols, 4) * 140px);
+}
+
+.ont-table .za-table__th {
+  min-height: 36px;
+  padding: var(--za-pad-xs) var(--za-pad-s);
+}
+
+/* Rows size to their content: the DS locks body cells to a fixed
+   56px (height + max-height) — single-source rows looked too tall,
+   and stacked source tags overflowed into the next row. height:auto
+   + no cap lets multi-tag rows grow; the 36px floor keeps
+   single-source rows compact. */
+.ont-table .za-table__td {
+  height: auto;
+  min-height: 36px;
+  max-height: none;
+  padding: var(--za-pad-xs) var(--za-pad-s);
+}
+
+.ont-table .za-table__td,
+.ont-table .za-table__th { min-width: 0; }
+
+/* Clamp the title to the cell width so truncation actually engages:
+   an unclamped nowrap title overflows the cell and shows through the
+   hovered row's translucent background, overlapping the next column.
+   Once ellipsis applies, the global truncate tooltip shows the full
+   value on hover (initTruncateTooltips). */
+.ont-table .za-table__title {
+  overflow: hidden;
+  width: 100%;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Field cell — data-type icon + column name */
+.ont-field {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.ont-field__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--za-text-md);
+  color: var(--za-text-primary);
+}
+
+/* PK / FK marker following the field name */
+.ont-field__key {
+  flex-shrink: 0;
+  padding: 0 var(--za-pad-xxs);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-subtle);
+  color: var(--za-text-secondary);
+  font-family: var(--za-font-mono, monospace);
+  font-size: var(--za-text-xs);
+  line-height: 16px;
+}
+
+/* Source fields — table.column tags */
+.ont-src__tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+/* Source-field tags are plain chips — no swatch color code */
+.ont-src-tag .za-tag__swatch { display: none; }
+
+/* Overview — source table tags */
+.ont-panel__tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+/* Section head with a trailing action (Data preview full screen) */
+.ont-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-s);
+}
+
+.ont-panel__expand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.ont-panel__expand:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ont-panel__expand:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.ont-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-pad-m);
+  height: 100%;
+  text-align: center;
+}
+
+.ont-empty__icon { line-height: 0; }
+
+.ont-empty__title {
+  font-size: var(--za-text-xl);
+  font-weight: var(--za-weight-bold);
+  line-height: 28px;
+  color: var(--za-text-primary);
+}
+
+.ont-empty__text {
+  max-width: 480px;
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+.ont-empty .za-btn { margin-top: var(--za-pad-s); }
+
+/* Empty canvas (From scratch) — same empty chrome inside .ont-graph */
+.ont-empty--canvas { padding: var(--za-pad-l); }
+
+.ont-empty__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+.ont-empty__actions .za-btn { margin-top: 0; }
+
+/* ── Create pane (config form) ────────────────────────────── */
+.ont-create {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-l);
+  padding: var(--za-pad-m) var(--za-pad-l);
+}
+
+.ont-create__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+}
+
+.ont-create__field[hidden] { display: none; }
+
+/* "Source tables" section header — larger than a field label. */
+.ont-create__tables-label {
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-semibold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+}
+
+.ont-create__mode,
+.ont-create__name { width: 240px; }
+
+/* Source groups reuse the sidebar tree chrome (.tree-group /
+   .tree-row from css/sidebar.css) so the config list matches the
+   Data → tables panel; spacing comes from .tree-group + .tree-group. */
+.ont-create__table { padding-right: var(--za-pad-s); }
+
+.ont-create__table .za-checkbox { flex: 0 0 auto; padding-right: var(--za-gap-s);}
+
+.ont-create__rows {
+  flex-shrink: 0;
+  font-size: var(--za-text-sm);
+  color: var(--za-text-muted);
+}
+
+/* DS --large variant drives the textarea chrome; we only widen it
+   to the pane and give the instruction area more room. */
+.ont-create__instruction {
+  width: 100%;
+  max-width: 100%;
+  flex-shrink: 1;
+}
+
+.ont-create__instruction .ZATextInput { min-height: 96px; }
+
+/* Attach button — floats at the bottom-right of the textarea. */
+.ont-create__instruction {
+  position: relative;
+}
+
+.ont-create__attach {
+  position: absolute;
+  right: var(--za-pad-s);
+  bottom: var(--za-pad-s);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ont-create__attach:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ont-create__attach:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* Attachment chips under the textarea. */
+.ont-create__attachments {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--za-gap-s);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ont-create__attachment {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-xs);
+  max-width: 100%;
+  padding: 2px var(--za-pad-xs) 2px var(--za-pad-s);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-subtle);
+  font-size: var(--za-text-sm);
+  line-height: 18px;
+  color: var(--za-text-primary);
+}
+
+.ont-create__attachment-icon {
+  flex-shrink: 0;
+  color: var(--za-text-secondary);
+}
+
+.ont-create__attachment-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ont-create__attachment-remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ont-create__attachment-remove:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ont-create__attachment-remove:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Generating state ─────────────────────────────────────── */
+.ont-generating {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-pad-m);
+  height: 100%;
+  text-align: center;
+}
+
+.ont-generating__icon {
+  line-height: 0;
+  color: var(--za-brand-primary);
+}
+
+.ont-generating__title {
+  font-size: var(--za-text-xl);
+  font-weight: var(--za-weight-bold);
+  line-height: 28px;
+  color: var(--za-text-primary);
+}
+
+.ont-generating__subtitle {
+  max-width: 520px;
+  font-size: var(--za-text-md);
+  font-style: italic;
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+.ont-generating__stages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  width: 360px;
+  margin-top: var(--za-pad-s);
+  text-align: left;
+}
+
+.ont-generating__stage {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-s);
+}
+
+.ont-generating__pill {
+  flex-shrink: 0;
+  width: 92px;
+  display: flex;
+  justify-content: flex-start;
+}
+
+.ont-generating__label {
+  font-size: var(--za-text-md);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+  transition: color 0.2s ease;
+}
+
+.ont-generating__stage.is-active .ont-generating__label {
+  color: var(--za-text-primary);
+  font-weight: var(--za-weight-semibold);
+}
+
+/* ── Field mapping (review & edit) ────────────────────────── */
+.ont-panel__note {
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-text-secondary);
+}
+
+.ont-map {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  max-width: 100%;
+  padding: 2px var(--za-pad-xxs);
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-primary);
+  font-family: var(--za-font-mono, monospace);
+  font-size: var(--za-text-sm);
+  cursor: pointer;
+}
+
+.ont-map:hover { background: var(--za-bg-hover); }
+
+.ont-map:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.ont-map__col {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ont-map__chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--za-text-secondary);
+}
+
+.ont-map.is-edited::before {
+  content: '';
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-brand-primary);
+}
+
+.ont-map.is-edited .ont-map__col {
+  color: var(--za-brand-primary);
+  font-weight: var(--za-weight-semibold);
+}
+
+/* ── Relationship rename ──────────────────────────────────── */
+.ont-rels__edit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.ont-rels__item:hover .ont-rels__edit,
+.ont-rels__item:focus-within .ont-rels__edit,
+.ont-meta__row:hover .ont-rels__edit--meta,
+.ont-meta__row:focus-within .ont-rels__edit--meta { opacity: 1; }
+
+.ont-rels__edit:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ont-rels__edit:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+  opacity: 1;
+}
+
+.ont-rels__input {
+  width: 160px;
+  padding: 2px var(--za-pad-xxs);
+  border: 1px solid var(--za-brand-primary);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-canvas);
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-style: italic;
+  line-height: 18px;
+}
+
+.ont-rels__input:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Edges as first-class objects ─────────────────────────── */
+.ont-edge { cursor: pointer; }
+
+.ont-edge__hit {
+  stroke: transparent;
+  stroke-width: 14;
+  fill: none;
+}
+
+.ont-edge__warn { pointer-events: none; }
+.ont-edge__warn-dot {
+  fill: var(--za-status-warning-bg);
+  stroke: var(--za-status-warning);
+  stroke-width: 1;
+}
+.ont-edge__warn-mark {
+  fill: var(--za-status-warning);
+  font-size: 9px;
+  font-weight: var(--za-weight-bold);
+}
+
+.ont-edge:focus-visible { outline: none; }
+.ont-edge:focus-visible .ont-edge__line {
+  stroke: var(--za-focus-ring-color);
+  stroke-width: 2.5;
+}
+
+.ont-edge.is-selected .ont-edge__line {
+  stroke: var(--za-brand-primary);
+  stroke-width: 2.5;
+}
+.ont-edge.is-selected .ont-edge__arrow { fill: var(--za-brand-primary); }
+.ont-edge.is-selected .ont-edge__label {
+  fill: var(--za-text-primary);
+  font-weight: var(--za-weight-bold);
+}
+
+/* Cardinality chip next to predicates in the node panel */
+.ont-rels__card {
+  padding: 0 var(--za-pad-xxs);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-subtle);
+  color: var(--za-text-secondary);
+  font-family: var(--za-font-mono, monospace);
+  font-size: var(--za-text-xs);
+  line-height: 16px;
+}
+
+/* Edit pencil inside the edge panel meta row — always visible */
+.ont-rels__edit--inline { opacity: 1; }
+
+.ont-meta__value {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+/* ── Edge panel: join keys editor ─────────────────────────── */
+.ont-join {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--za-gap-m);
+}
+
+.ont-join__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.ont-join__entity {
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-text-secondary);
+}
+
+.ont-join__eq {
+  padding-bottom: var(--za-pad-xxs);
+  color: var(--za-text-muted);
+}
+
+.ont-edge-panel__query-note { font-style: italic; }
+
+/* Non-modal overview pane: the overview right-pane doesn't grey out or
+   block the canvas — clicks pass through the backdrop to the graph; only
+   the docked pane intercepts. Page-scoped override of the DS backdrop. */
+.za-right-pane-backdrop--nonmodal {
+  background: transparent;
+  pointer-events: none;
+}
+
+.za-right-pane-backdrop--nonmodal .za-right-pane {
+  pointer-events: auto;
+}

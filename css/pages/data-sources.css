@@ -1,0 +1,277 @@
+/* ============================================================
+   data-sources.css — Manage data / Datasource list
+   Figma: Product-Revamp 8486:2
+   Layout/page chrome only — controls use ZA design-system.
+   ============================================================ */
+
+.main-content:has(.ds-page) {
+  padding: var(--za-pad-l) var(--za-pad-l);
+  overflow: auto;
+  background: var(--za-bg-page);
+}
+
+.ds-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+  margin: 0 auto;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-base);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-primary);
+}
+
+.ds-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+}
+
+.ds-title {
+  margin: 0;
+  font-size: var(--za-text-xl);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-leading-tight);
+  color: var(--za-text-primary);
+}
+
+.ds-subtitle {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  height: min(720px, calc(100vh - 160px));
+  min-height: 480px;
+  padding: var(--za-pad-s);
+  background: var(--za-bg-canvas);
+  border: 1px solid var(--za-border-light);
+  border-radius: var(--za-radius-l);
+  box-shadow: var(--za-shadow-m);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.ds-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-m);
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--za-bg-canvas);
+}
+
+.ds-toolbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-l);
+  margin-left: auto;
+}
+
+.ds-search {
+  width: 281px;
+  max-width: 100%;
+}
+
+.ds-table {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+  min-height: 0;
+  overflow: auto;
+}
+
+.ds-head {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) minmax(180px, 1fr) minmax(240px, 1.35fr) minmax(160px, 1fr) 114px;
+  gap: var(--za-gap-l);
+  align-items: center;
+  padding: var(--za-pad-s);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-subtle);
+  box-sizing: border-box;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.ds-head__cell {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-primary);
+}
+
+.ds-head__cell .za-icon {
+  color: var(--za-text-secondary);
+}
+
+.ds-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);
+}
+
+.ds-row {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.15fr) minmax(180px, 1fr) minmax(240px, 1.35fr) minmax(160px, 1fr) 114px;
+  gap: var(--za-gap-l);
+  align-items: center;
+  /* Figma row = 72px total (border-box); icon is 48px + pad-s */
+  height: 72px;
+  padding: 0 var(--za-pad-s);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: transparent;
+  box-sizing: border-box;
+  font-size: var(--za-text-base);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ds-row:hover {
+  background: var(--za-brand-primary-a20);
+}
+
+.ds-row:hover .ds-row__name,
+.ds-row:hover .ds-row__table,
+.ds-row:hover .ds-row__next,
+.ds-row:hover .ds-row__import {
+  color: var(--za-text-primary);
+}
+
+.ds-row__source {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-l);
+  min-width: 0;
+}
+
+.ds-source__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--za-space-48);
+  height: var(--za-space-48);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-canvas);
+  overflow: hidden;
+}
+
+.ds-row__name {
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-medium);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-row__table,
+.ds-row__next,
+.ds-row__action,
+.ds-row__import,
+.ds-na {
+  font-size: var(--za-text-base);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-secondary);
+}
+
+.ds-row__table,
+.ds-row__next,
+.ds-row__action {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ds-row__table {
+  font-weight: var(--za-weight-regular);
+}
+
+.ds-row__next {
+  font-weight: var(--za-weight-medium);
+}
+
+.ds-row__import {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-l);
+  min-width: 0;
+}
+
+.ds-row__import > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+
+.ds-row__action .za-link {
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-leading-snug);
+}
+
+.ds-empty {
+  margin: var(--za-pad-xl) 0;
+  text-align: center;
+  font-size: var(--za-text-md);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+@media (max-width: 1100px) {
+  .ds-head,
+  .ds-row {
+    grid-template-columns: minmax(180px, 1.2fr) minmax(140px, 1fr) minmax(200px, 1.2fr) minmax(140px, 0.9fr) 100px;
+  }
+
+  .ds-search {
+    width: 200px;
+  }
+}
+
+@media (max-width: 860px) {
+  .ds-card {
+    padding: var(--za-pad-s);
+  }
+
+  .ds-head {
+    display: none;
+  }
+
+  .ds-row {
+    grid-template-columns: 1fr;
+    gap: var(--za-gap-m);
+  }
+
+  .ds-toolbar__right {
+    width: 100%;
+  }
+
+  .ds-search {
+    flex: 1;
+    width: auto;
+  }
+}

@@ -1,0 +1,132 @@
+/* ============================================================
+   auto-ml.css — AutoML empty / landing state
+   Layout/page chrome only — controls use ZA design-system.
+   ============================================================ */
+
+.main-content:has(.aml-page) {
+  padding: 0;
+  overflow: hidden;
+  background: var(--za-bg-canvas);
+}
+
+.main-content:has(.aml-page) .page-shell {
+  height: 100%;
+  overflow: hidden;
+}
+
+.aml-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--za-bg-canvas);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-base);
+  color: var(--za-text-primary);
+}
+
+.aml-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-shrink: 0;
+  gap: var(--za-pad-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+}
+
+.aml-header__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.aml-title {
+  margin: 0;
+  font-size: var(--za-text-xl);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-leading-tight);
+  color: var(--za-text-primary);
+}
+
+.aml-subtitle {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+.aml-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--za-space-28);
+  height: var(--za-space-28);
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-m);
+  background: transparent;
+  color: var(--za-text-muted);
+  cursor: pointer;
+}
+
+.aml-close:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.aml-empty {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-pad-m);
+  min-height: 0;
+  padding: var(--za-pad-l);
+  text-align: center;
+}
+
+.aml-empty__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--za-pad-xs);
+}
+
+.aml-empty__art .za-icon {
+  width: 160px;
+  height: 160px;
+}
+
+.aml-empty__desc {
+  margin: 0;
+  max-width: 520px;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+}
+
+.aml-empty .za-btn {
+  margin-top: var(--za-pad-xs);
+}
+
+/* ── New Analysis dialog ──────────────────────────────────── */
+.aml-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--za-pad-l);
+  background: rgba(12, 14, 17, 0.45);
+  box-sizing: border-box;
+}
+
+.aml-dialog-backdrop[hidden] {
+  display: none;
+}

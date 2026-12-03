@@ -1,0 +1,528 @@
+/* ============================================================
+   zia.css — Ask Zia
+   Reference: https://datafabric.onslate.in/#/zia
+   ============================================================ */
+
+.main-content:has(.zia-page) {
+  padding: 0;
+  overflow: hidden;
+  background: var(--za-bg-canvas);
+}
+
+.main-content:has(.zia-page) .page-shell {
+  height: 100%;
+  overflow: hidden;
+}
+
+.zia-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--za-bg-canvas);
+  overflow-y: auto;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-base);
+}
+
+/* ── Top bar ──────────────────────────────────────────────── */
+.zia-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--za-border, #e8ecf1);
+}
+
+.zia-page-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: var(--za-weight-bold);
+  line-height: 24px;
+  color: var(--za-text-primary);
+}
+
+.zia-topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.zia-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.zia-icon-btn:hover {
+  background: var(--za-bg-page, #f5f7fa);
+  color: var(--za-text-primary);
+}
+
+/* ── Console ──────────────────────────────────────────────── */
+.zia-console {
+  display: flex;
+  flex: 1 1 0%;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 48px 32px 24px;
+  min-height: 0;
+}
+
+.zia-console--convo {
+  justify-content: flex-start;
+  padding-top: 24px;
+}
+
+.zia-landing {
+  width: 100%;
+}
+
+.zia-landing[hidden],
+.zia-hero[hidden],
+.zia-thread[hidden],
+.zia-icon-btn[hidden] {
+  display: none !important;
+}
+
+.zia-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.zia-hero-icon {
+  display: block;
+  width: 75px;
+  height: 75px;
+  margin-bottom: 16px;
+}
+
+.zia-hero-title {
+  margin: 0 0 8px;
+  font-size: 28px;
+  font-weight: var(--za-weight-bold);
+  line-height: 1.2;
+  color: var(--za-text-primary);
+}
+
+.zia-hero-greeting {
+  margin: 0;
+  font-size: var(--za-text-base);
+  line-height: 20px;
+  color: var(--za-text-secondary);
+}
+
+/* ── Prompt ───────────────────────────────────────────────── */
+.zia-prompt {
+  position: relative;
+  width: 100%;
+  padding: 16px 16px 14px 48px;
+  border: 1px solid var(--za-border, #d5dbe3);
+  border-radius: 16px;
+  background: var(--za-bg-canvas);
+  box-shadow: 0 10px 80px rgba(144, 158, 174, 0.35);
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.zia-prompt:focus-within {
+  border-color: transparent;
+  box-shadow: 0 10px 80px rgba(144, 158, 174, 0.55);
+}
+
+.zia-prompt-gradient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s;
+  border-radius: inherit;
+  overflow: hidden;
+}
+
+.zia-prompt:focus-within .zia-prompt-gradient {
+  opacity: 1;
+}
+
+.zia-prompt-gradient-bar {
+  position: absolute;
+  bottom: 0;
+  left: 15px;
+  right: 15px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    #e42527 0%,
+    #f9b21d 33%,
+    #049949 66%,
+    #236db4 100%
+  );
+  border-radius: 2px;
+}
+
+.zia-prompt-gradient-cap {
+  position: absolute;
+  bottom: -1px;
+  width: 17px;
+  height: 60px;
+  overflow: visible;
+}
+
+.zia-prompt-gradient-cap--left {
+  left: -1px;
+}
+
+.zia-prompt-gradient-cap--right {
+  right: -1px;
+}
+
+.zia-prompt-wand {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: inline-flex;
+  color: var(--za-brand-primary);
+}
+
+.zia-prompt-input {
+  display: block;
+  width: 100%;
+  min-height: 60px;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--za-text-base);
+  line-height: 1.5;
+  color: var(--za-text-primary);
+}
+
+.zia-prompt-input::placeholder {
+  color: var(--za-text-secondary);
+}
+
+.zia-prompt-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.zia-prompt-mic,
+.zia-prompt-send {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.zia-prompt-mic {
+  border-radius: 50%;
+  color: var(--za-text-secondary);
+}
+
+.zia-prompt-mic:hover {
+  background: var(--za-bg-page, #f5f7fa);
+  color: var(--za-text-primary);
+}
+
+.zia-prompt-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--za-border, #d5dbe3);
+}
+
+.zia-prompt-send {
+  border-radius: 8px;
+  color: var(--za-brand-primary);
+}
+
+.zia-prompt-send:hover {
+  background: var(--za-brand-primary-soft);
+}
+
+/* ── Conversation thread ──────────────────────────────────── */
+.zia-thread {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  margin-bottom: 20px;
+  max-height: none;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.zia-turn {
+  display: flex;
+  width: 100%;
+}
+
+.zia-turn--user {
+  justify-content: flex-end;
+}
+
+.zia-turn--zia {
+  justify-content: flex-start;
+  gap: 10px;
+}
+
+.zia-turn-avatar {
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  margin-top: 20px;
+}
+
+.zia-bubble {
+  max-width: 78%;
+  padding: 12px 16px;
+  border-radius: 16px;
+  font-size: var(--za-text-base);
+  line-height: 1.5;
+}
+
+.zia-bubble--user {
+  background: var(--za-brand-primary);
+  color: var(--za-color-white);
+  border-bottom-right-radius: 4px;
+}
+
+.zia-bubble--zia {
+  background: var(--za-bg-page, #f5f7fa);
+  color: var(--za-text-primary);
+  border: 1px solid var(--za-border, #e8ecf1);
+  border-bottom-left-radius: 4px;
+}
+
+.zia-ans-lead {
+  margin: 0 0 8px;
+  font-weight: var(--za-weight-medium, 500);
+}
+
+.zia-ans-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding-left: 18px;
+}
+
+.zia-ans-list li {
+  line-height: 1.5;
+}
+
+.zia-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zia-thinking-text {
+  color: var(--za-text-secondary);
+}
+
+.zia-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+
+.zia-dots i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--za-brand-primary);
+  opacity: 0.35;
+  animation: ziaBlink 1.2s ease-in-out infinite;
+}
+
+.zia-dots i:nth-child(2) { animation-delay: 0.2s; }
+.zia-dots i:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes ziaBlink {
+  0%, 80%, 100% { opacity: 0.35; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+
+.zia-console--convo .zia-prompt {
+  flex-shrink: 0;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.zia-tabs {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+  margin-top: 28px;
+  border-bottom: 1px solid var(--za-border, #e8ecf1);
+}
+
+.zia-tab {
+  position: relative;
+  padding: 10px 2px;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: var(--za-text-15);
+  font-weight: var(--za-weight-medium, 500);
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.zia-tab:hover {
+  color: var(--za-text-primary);
+}
+
+.zia-tab.is-active {
+  color: var(--za-brand-primary);
+}
+
+.zia-tab.is-active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #0f7bff, #fc3dc3);
+}
+
+.zia-tab-body {
+  width: 100%;
+  margin-top: 20px;
+}
+
+.zia-skills-grid[hidden],
+.zia-recents-grid[hidden] {
+  display: none;
+}
+
+/* ── Skills ───────────────────────────────────────────────── */
+.zia-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.zia-skill-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zia-skill-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zia-skill-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.zia-skill-icon--viz { color: var(--za-brand-primary); }
+.zia-skill-icon--actions { color: #a78bfa; }
+.zia-skill-icon--slideshow { color: #f59e0b; }
+.zia-skill-icon--help { color: #16a34a; }
+
+.zia-skill-title {
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-bold);
+  color: var(--za-text-primary);
+}
+
+.zia-skill-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.zia-skill-card,
+.zia-recent-card {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid var(--za-border, #d5dbe3);
+  border-radius: 12px;
+  background: var(--za-bg-canvas);
+  font-family: inherit;
+  font-size: var(--za-text-base);
+  line-height: 1.4;
+  color: var(--za-text-secondary);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+
+.zia-skill-card:hover,
+.zia-recent-card:hover {
+  border-color: var(--za-brand-primary);
+  background: var(--za-brand-primary-soft);
+  box-shadow: 0 1px 3px rgba(24, 28, 33, 0.08);
+}
+
+.zia-recents-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.zia-recent-card {
+  padding: 14px 16px;
+}
+
+/* ── Disclaimer ───────────────────────────────────────────── */
+.zia-disclaimer {
+  flex-shrink: 0;
+  margin: 0;
+  padding: 16px 32px 24px;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--za-text-secondary);
+}
+
+@media (max-width: 960px) {
+  .zia-skills-grid,
+  .zia-recents-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .zia-skills-grid,
+  .zia-recents-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .zia-console {
+    padding: 32px 16px 16px;
+  }
+}

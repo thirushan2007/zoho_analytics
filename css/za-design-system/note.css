@@ -1,0 +1,153 @@
+/* ============================================================
+   note.css — Note / callout (Figma component set 6718:52737)
+   ------------------------------------------------------------
+   Variants:
+     State         — Default / Success / Error
+     With heading  — True / False
+     Icon          — shown by default (omit .za-note__icon to hide)
+
+   Markup (with heading):
+
+     <div class="za-note za-note--default" role="note">
+       <div class="za-note__header">
+         <svg class="za-note__icon" …></svg>
+         <span class="za-note__title">Note</span>
+       </div>
+       <p class="za-note__text">Add you desired note here</p>
+     </div>
+
+   Markup (no heading) — icon + body share one row:
+
+     <div class="za-note za-note--default za-note--plain" role="note">
+       <div class="za-note__header">
+         <svg class="za-note__icon" …></svg>
+         <p class="za-note__text">Add you desired note here</p>
+       </div>
+     </div>
+   ============================================================ */
+
+.za-note {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);           /* 8px between header and body */
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--za-pad-s);       /* 12px */
+  border: 0.5px solid var(--za-note-default-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-note-default-bg);
+  font-family: var(--za-font-sans);
+}
+
+.za-note--plain { gap: 0; }
+
+.za-note--dismissible {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: var(--za-gap-m);
+}
+
+.za-note__content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.za-note--plain .za-note__content {
+  gap: 0;
+}
+
+.za-note__close {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.za-note__close svg {
+  width: 8px;
+  height: 8px;
+}
+
+.za-note__close:hover { opacity: 0.65; }
+
+/* Shrink-wrap to content when the layout calls for it (inline hints, chips). */
+.za-note--hug {
+  width: fit-content;
+  max-width: 100%;
+}
+
+.za-note--hug .za-note__title {
+  white-space: normal;
+}
+
+.za-note__header {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);           /* 8px icon → title/text */
+  min-width: 0;
+}
+
+.za-note--plain .za-note__header { align-items: flex-start; }
+
+.za-note__icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  color: var(--za-note-default-icon);
+}
+
+.za-note__title {
+  margin: 0;
+  font-size: var(--za-text-md);   /* 14px */
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  white-space: nowrap;
+}
+
+.za-note__text {
+  margin: 0;
+  min-width: 0;
+  font-size: var(--za-text-sm);   /* 12px */
+  font-weight: var(--za-weight-regular);
+  line-height: 16px;
+  color: var(--za-text-primary);
+  word-break: break-word;
+}
+
+/* ── Success ─────────────────────────────────────────────── */
+.za-note--success {
+  background: var(--za-note-success-bg);
+  border-color: var(--za-note-success-border);
+}
+
+.za-note--success .za-note__icon { color: var(--za-note-success-icon); }
+.za-note--success .za-note__title { color: var(--za-note-success-heading); }
+
+/* ── Error ───────────────────────────────────────────────── */
+.za-note--error {
+  background: var(--za-note-error-bg);
+  border-color: var(--za-note-error-border);
+}
+
+.za-note--error .za-note__icon { color: var(--za-note-error-icon); }
+.za-note--error .za-note__title { color: var(--za-note-error-heading); }
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--note {
+  grid-template-columns: 96px repeat(4, minmax(180px, 1fr));
+}

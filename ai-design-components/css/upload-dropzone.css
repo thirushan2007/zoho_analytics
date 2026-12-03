@@ -1,0 +1,87 @@
+/* ============================================================
+   upload-dropzone.css — Drag-and-drop file upload
+   ============================================================ */
+
+.za-upload-dropzone {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+  width: 100%;
+  font-family: var(--za-font-sans);
+}
+
+.za-upload-dropzone__zone {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  width: 100%;
+  min-height: 160px;
+  padding: var(--za-pad-l);
+  border: 1px dashed var(--za-brand-primary);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  cursor: pointer;
+}
+
+.za-upload-dropzone__zone:focus-visible {
+  outline: var(--za-focus-ring);
+  outline-offset: 2px;
+}
+
+.za-upload-dropzone__zone.is-dragover {
+  background: var(--za-brand-primary-soft);
+  border-color: var(--za-brand-primary-hover);
+}
+
+.za-upload-dropzone__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--za-brand-primary);
+}
+
+.za-upload-dropzone__icon .za-icon {
+  width: 48px;
+  height: 48px;
+}
+
+.za-upload-dropzone__hint {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-primary);
+}
+
+.za-upload-dropzone__btn.za-btn {
+  pointer-events: auto;
+}
+
+.za-upload-dropzone__meta {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-xs);
+}
+
+.za-upload-dropzone__meta-line {
+  margin: 0;
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+.za-upload-dropzone__input.za-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

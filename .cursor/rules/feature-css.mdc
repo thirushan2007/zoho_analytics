@@ -1,0 +1,46 @@
+---
+description: Feature CSS folders — new work uses css/<feature>/ not flat css/pages/
+globs: pages/**/*.js,css/**/*.css,js/pages/**/*.js,index.html
+alwaysApply: true
+---
+
+# Feature CSS folders (new work)
+
+For **new features**, organize layout CSS by feature name — not as another flat file in `css/pages/`.
+
+Full guide: [docs/add-page.md](../../docs/add-page.md) · [docs/architecture.md](../../docs/architecture.md)
+
+## Structure
+
+```
+css/
+  <feature>/           ← kebab-case feature name (auto-ml, org-settings, my-feature)
+    <feature>.css      ← main route / shell layout (or layout.css)
+    <pane>.css         ← sub-flows (panes, tabs, dialogs) — no repeated feature prefix in filename
+  pages/               ← legacy flat CSS only — do not add new files here
+  za-design-system/    ← DS controls — read yes, write no (see design-system-restrictions.mdc)
+```
+
+**Pair with JS:** `pages/<feature>.js` + optional `js/pages/<feature>/` for panes — mirror the same feature name in `css/<feature>/`.
+
+## Rules
+
+- **Layout only** — grids, flex, scroll regions, structural sizing. Tokens (`--za-*`) only; no control lookalikes.
+- **One folder per feature** — all CSS for that feature lives under `css/<feature>/`.
+- **Link from `index.html`** — group `<link>` tags under a comment per feature.
+- **Do not migrate** existing `css/pages/*` unless the user asks — legacy paths stay valid.
+
+## Example (new feature `metrics`)
+
+```
+pages/metrics.js
+css/metrics/metrics.css
+css/metrics/detail-pane.css
+js/pages/metrics/detail-pane.js   ← if needed
+```
+
+```html
+<!-- metrics -->
+<link rel="stylesheet" href="css/metrics/metrics.css" />
+<link rel="stylesheet" href="css/metrics/detail-pane.css" />
+```

@@ -1,0 +1,165 @@
+/* ============================================================
+   widget.css — Widget cards (Figma component set 7484:1114)
+   ------------------------------------------------------------
+   Types:
+     teal | purple | orange | indigo | laurel | clay | ceris |
+     cornflower | neutral
+
+   Options via markup:
+     Show Description — omit .za-widget__desc
+     Show icon        — omit .za-widget__icon
+     Show Link        — include .za-widget__link
+
+   Markup:
+
+     <div class="za-widget za-widget--teal">
+       <div class="za-widget__copy">
+         <p class="za-widget__title">123</p>
+         <p class="za-widget__desc">Card Name</p>
+       </div>
+       <div class="za-widget__icon" aria-hidden="true">...</div>
+     </div>
+   ============================================================ */
+
+.za-widget {
+  --za-widget-fill:   var(--za-widget-teal-fill);
+  --za-widget-stroke: var(--za-widget-teal-stroke);
+  --za-widget-shadow: var(--za-widget-teal-shadow);
+
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  width: 314px;
+  min-height: 64px;
+  max-height: 96px;
+  padding: 20px;
+  border: 1px solid var(--za-widget-stroke);
+  border-radius: var(--za-radius-m);
+  background: var(--za-widget-fill);
+  box-shadow: 0 4px 0 var(--za-widget-shadow);
+  font-family: var(--za-font-sans);
+}
+
+.za-widget--teal {
+  --za-widget-fill:   var(--za-widget-teal-fill);
+  --za-widget-stroke: var(--za-widget-teal-stroke);
+  --za-widget-shadow: var(--za-widget-teal-shadow);
+}
+
+.za-widget--purple {
+  --za-widget-fill:   var(--za-widget-purple-fill);
+  --za-widget-stroke: var(--za-widget-purple-stroke);
+  --za-widget-shadow: var(--za-widget-purple-shadow);
+}
+
+.za-widget--orange {
+  --za-widget-fill:   var(--za-widget-orange-fill);
+  --za-widget-stroke: var(--za-widget-orange-stroke);
+  --za-widget-shadow: var(--za-widget-orange-shadow);
+}
+
+.za-widget--indigo {
+  --za-widget-fill:   var(--za-widget-indigo-fill);
+  --za-widget-stroke: var(--za-widget-indigo-stroke);
+  --za-widget-shadow: var(--za-widget-indigo-shadow);
+}
+
+.za-widget--laurel {
+  --za-widget-fill:   var(--za-widget-laurel-fill);
+  --za-widget-stroke: var(--za-widget-laurel-stroke);
+  --za-widget-shadow: var(--za-widget-laurel-shadow);
+}
+
+.za-widget--clay {
+  --za-widget-fill:   var(--za-widget-clay-fill);
+  --za-widget-stroke: var(--za-widget-clay-stroke);
+  --za-widget-shadow: var(--za-widget-clay-shadow);
+}
+
+.za-widget--ceris {
+  --za-widget-fill:   var(--za-widget-ceris-fill);
+  --za-widget-stroke: var(--za-widget-ceris-stroke);
+  --za-widget-shadow: var(--za-widget-ceris-shadow);
+}
+
+.za-widget--cornflower {
+  --za-widget-fill:   var(--za-widget-cornflower-fill);
+  --za-widget-stroke: var(--za-widget-cornflower-stroke);
+  --za-widget-shadow: var(--za-widget-cornflower-shadow);
+}
+
+.za-widget--neutral {
+  --za-widget-fill:   var(--za-widget-neutral-fill);
+  --za-widget-stroke: var(--za-widget-neutral-stroke);
+  --za-widget-shadow: var(--za-widget-neutral-shadow);
+}
+
+.za-widget__copy {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  color: var(--za-text-primary);
+}
+
+.za-widget__title {
+  margin: 0;
+  font-size: var(--za-text-2xl);
+  font-weight: var(--za-weight-bold);
+  line-height: 28px;
+  white-space: nowrap;
+}
+
+.za-widget__desc {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.za-widget__link {
+  flex-shrink: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-link);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.za-widget__link:hover {
+  text-decoration: underline;
+}
+
+.za-widget__icon {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--za-bg-surface);
+}
+
+.za-widget__icon-glyph {
+  display: block;
+  width: 20px;
+  height: 20px;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--widget {
+  grid-template-columns: 104px minmax(314px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--widget {
+  padding: 10px 0 14px;
+}

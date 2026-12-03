@@ -1,0 +1,54 @@
+/* ============================================================
+   layout.css — App shell grid + main content area
+   Topbar is fixed and the rail is full-height, so .main-content
+   is the only scrolling region.
+   ============================================================ */
+
+.app-layout {
+  display: flex;
+  height: 100vh;
+  padding-top: var(--za-topbar-h);
+  overflow: hidden;
+}
+
+/* Lets imported sidebar asides participate in .app-layout flex */
+.app-sidebar-host {
+  display: contents;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  background: var(--za-bg-page);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--za-page-pad-y) var(--za-page-pad-x);
+}
+
+.page-shell { min-height: 100%; }
+
+/* ── Placeholder page (pages/stub.js) ─────────────────────── */
+.page-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-l);
+  height: 60vh;
+  text-align: center;
+}
+
+.page-stub__icon { color: var(--za-border-3); }
+
+.page-stub__title {
+  font-size: var(--za-text-xl);
+  font-weight: var(--za-weight-bold);
+  color: var(--za-text-primary);
+}
+
+.page-stub__text {
+  max-width: 320px;
+  font-size: var(--za-text-base);
+  color: var(--za-text-muted);
+}

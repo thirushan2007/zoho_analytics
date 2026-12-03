@@ -1,0 +1,433 @@
+/* ============================================================
+   topbar.css — Top Nav Bar (product header gradient)
+   Height 48px · gradient surface · white text
+   Everything is tinted from --za-shell-topbar-*, so swapping the
+   theme is a token change rather than an edit in here.
+   ============================================================ */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: var(--za-topbar-h);
+  background: var(--za-shell-topbar);
+  color: var(--za-shell-topbar-text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--za-pad-m);
+  box-sizing: border-box;
+}
+
+/* ── Left cluster ─────────────────────────────────────────── */
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-m);
+  min-width: 0;
+  flex: 1;
+}
+
+.topbar-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-s);
+  width: auto;
+  height: 36px;
+  padding: 6px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  color: var(--za-shell-topbar-text);
+  text-decoration: none;
+}
+
+.topbar-logo__mark {
+  width: 24px;
+  height: 24px;
+}
+
+.topbar-logo__name {
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-semibold);
+  line-height: 20px;
+  white-space: nowrap;
+  color: inherit;
+}
+
+/* ── Shell variants: Home (live IDC) vs Workspace ─────────── */
+/* Default = workspace shell. Home / Manage Orgs = home shell. */
+
+body.home-route .topbar-nav--workspace,
+body.home-route .topbar-tabs--workspace,
+body.home-route .topbar-edition--workspace,
+body.home-route .topbar-icon-btn--workspace,
+body.mo-route .topbar-nav--workspace,
+body.mo-route .topbar-tabs--workspace,
+body.mo-route .topbar-edition--workspace,
+body.mo-route .topbar-icon-btn--workspace {
+  display: none !important;
+}
+
+body:not(.home-route):not(.mo-route) .topbar-org,
+body:not(.home-route):not(.mo-route) .topbar-logo__name,
+body:not(.home-route):not(.mo-route) .topbar-edition--home {
+  display: none !important;
+}
+
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  flex-shrink: 0;
+}
+
+.topbar-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  padding: 6px;
+  border: none;
+  background: none;
+  border-radius: var(--za-radius-s);
+  color: inherit;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: normal;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.topbar-link:hover {
+  background: var(--za-shell-topbar-hover);
+}
+
+.topbar-link.active {
+  font-weight: var(--za-weight-semibold);
+  background: var(--za-shell-topbar-hover);
+}
+
+.topbar-workspace {
+  max-width: 240px;
+  overflow: hidden;
+}
+
+.topbar-workspace__label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Tabs ─────────────────────────────────────────────────── */
+.topbar-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+}
+
+.topbar-tabs__list {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.topbar-tabs__overflow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  margin-left: var(--za-gap-xs);
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.topbar-tabs__overflow[hidden] {
+  display: none !important;
+}
+
+.topbar-tabs__overflow:hover {
+  background: var(--za-shell-topbar-hover);
+}
+
+.topbar-tabs__overflow:focus-visible {
+  outline: var(--za-focus-ring);
+  outline-offset: -2px;
+}
+
+.topbar-tabs__overflow:disabled {
+  pointer-events: none;
+  opacity: 0.55;
+}
+
+.topbar-tab {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 28px;
+  padding-right: 4px;
+  border-radius: var(--za-radius-s);
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.topbar-tab:hover,
+.topbar-tab:focus-visible {
+  background: var(--za-shell-topbar-hover);
+}
+
+.topbar-tab--active,
+.topbar-tab--active:hover,
+.topbar-tab--active:focus-visible {
+  background: var(--za-shell-topbar-tab-bg);
+  color: var(--za-shell-topbar-tab-fg);
+}
+
+body.mo-route .topbar-tabs {
+  display: none !important;
+}
+
+/* On Home — open tabs appear muted; none selected until clicked */
+body.home-route .topbar-tabs {
+  opacity: 0.55;
+}
+
+
+.topbar-tab__icon {
+  margin: 0 var(--za-pad-xxs) 0 var(--za-pad-xs);
+}
+
+.topbar-tab__label {
+  padding: 6px;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topbar-tab__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12px;
+  height: 12px;
+  padding: 0;
+  margin-right: 4px;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.topbar-tab__close:hover { opacity: 1; }
+
+/* ── Right cluster ────────────────────────────────────────── */
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-l);
+  flex-shrink: 0;
+  margin-left: var(--za-pad-m);
+}
+
+.topbar-edition {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding: 4px;
+  line-height: normal;
+  text-align: right;
+  color: inherit;
+}
+
+.topbar-edition__name {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  white-space: nowrap;
+}
+
+.topbar-edition__cta {
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-bold);
+  color: var(--za-shell-topbar-cta);
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+.topbar-edition:hover .topbar-edition__cta {
+  text-decoration: underline;
+}
+
+.topbar-org-back {
+  display: none;
+  align-items: center;
+  gap: var(--za-gap-m);
+  padding: 6px;
+  border-radius: var(--za-radius-s);
+  color: inherit;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: normal;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.topbar-org-back:hover {
+  background: var(--za-shell-topbar-hover);
+}
+
+.topbar-icon-btn[data-topbar="apps"] {
+  display: none;
+}
+
+a.topbar-icon-btn {
+  color: inherit;
+  text-decoration: none;
+}
+
+body:not(.home-route):not(.mo-route) .topbar-edition--home {
+  display: none !important;
+}
+
+body.home-route .topbar-edition--workspace,
+body.mo-route .topbar-edition--workspace {
+  display: none !important;
+}
+
+.topbar-icons {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-xs); /* 8px between utils group · avatar · launcher */
+}
+
+.topbar-icons > * {
+  margin: 0;
+}
+
+/* Search · Feedback · Notifications · Settings · Help */
+.topbar-icons__utils {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-xs); /* 8px between adjacent util icons */
+}
+
+.topbar-icons__utils > * {
+  margin: 0;
+}
+
+.topbar-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  height: auto;
+  padding: var(--za-pad-xs); /* 8px all sides — product hit area */
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  box-sizing: content-box;
+  flex-shrink: 0;
+  transition: background 0.15s;
+}
+
+.topbar-icon-btn .za-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
+.topbar-icon-btn:hover {
+  background: var(--za-shell-topbar-hover);
+}
+
+/* Help dropdown */
+.topbar-help-wrap { position: relative; }
+
+.topbar-help-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: var(--za-z-menu);
+  background: var(--za-bg-surface);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  box-shadow: var(--za-shadow-m);
+  padding: var(--za-pad-xxxs) 0;
+  min-width: 200px;
+  white-space: nowrap;
+}
+
+.topbar-help-menu.is-open { display: block; }
+
+.topbar-help-item {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-l);
+  padding: var(--za-pad-xs) var(--za-pad-m);
+  font-size: var(--za-text-13);
+  color: var(--za-text-primary);
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.topbar-help-item:hover { background: var(--za-bg-hover); }
+.topbar-help-item--highlight { color: var(--za-brand-primary); }
+.topbar-help-sep { height: 1px; background: var(--za-border); margin: var(--za-pad-xxxs) 0; }
+
+/* Avatar — circular photo + thin white ring (product topbar) */
+/* Avatar */
+.topbar-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--za-shell-topbar-text);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  flex-shrink: 0;
+  margin-left: var(--za-pad-xs);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.topbar-avatar__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+  border-radius: 50%;
+}

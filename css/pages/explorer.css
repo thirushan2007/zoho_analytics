@@ -1,0 +1,1193 @@
+/* ============================================================
+   explorer.css — Explorer page
+   ============================================================ */
+
+/* Remove padding and disable outer scroll — explorer__content is the only scroll region */
+.main-content:has(.explorer) {
+  padding: 0;
+  overflow: hidden;
+  background: var(--za-bg-canvas);
+}
+
+.main-content:has(.explorer) .page-shell {
+  height: 100%;
+  min-height: unset;
+}
+
+/* ── Page shell ───────────────────────────────────────────── */
+.explorer {
+  --explorer-section-control: 15px;
+  --explorer-tree-step: calc(var(--explorer-section-control) + var(--za-pad-xs));
+  /* Card row aligns with folder icon: toggle + gap (per depth step) */
+  --explorer-section-icon-inset: calc(var(--explorer-section-control) + var(--za-pad-xs));
+  /* Legacy — list / classified lead width (toggle + folder icon + gaps) */
+  --explorer-section-lead-w: calc(var(--explorer-tree-step) + 16px + var(--za-pad-xs));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - var(--za-topbar-h));
+  font-size: var(--za-text-base);
+}
+
+/* ============================================================
+   HEADER (white bg, fixed height)
+   ============================================================ */
+.explorer__header {
+  flex-shrink: 0;
+  padding: var(--za-pad-m) var(--za-page-pad-x) var(--za-pad-s) var(--za-pad-m);
+  background: var(--za-bg-canvas);
+  border-bottom: 1px solid var(--za-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  overflow: hidden; /* clip search-field hover shadow — must not bleed into content */
+}
+
+/* Row 1: title + refresh */
+.explorer__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-xs);
+  margin-bottom: 0;
+}
+
+.explorer__title {
+  margin: 0;
+  font-size: var(--za-font-18);
+  font-weight: var(--za-weight-semibold);
+  color: var(--za-text-primary);
+  line-height: 1.3;
+}
+
+.explorer__refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-muted);
+  cursor: pointer;
+  border-radius: var(--za-radius-xs);
+  transition: color 0.15s ease;
+}
+
+.explorer__refresh:hover { color: var(--za-text-primary); }
+
+/* Row 2: description */
+.explorer__desc {
+  margin: 0 0 var(--za-pad-s);                  /* 12px below desc → toolbar */
+  font-size: var(--za-text-base);
+  color: var(--za-text-secondary);
+  line-height: var(--za-leading-normal);
+}
+
+/* Row 3: toolbar */
+.explorer__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-pad-xs);
+}
+
+.explorer__toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-xs);
+}
+
+.explorer__toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  flex-shrink: 0;
+}
+
+/* Search input — 220px */
+.explorer__search-group {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+}
+
+.explorer__search { width: 220px; }
+
+/* Hide extra toolbar controls in list view (matches product screenshot) */
+.explorer--view-list .explorer__toolbar-extra {
+  display: none;
+}
+
+/* Tags split button */
+.explorer__tags-btn {
+  display: inline-flex;
+  align-items: stretch;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--za-button-secondary-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-button-secondary-bg);
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-base);
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.explorer__tags-btn__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 var(--za-pad-xs);
+  border-radius: var(--za-radius-m) 0 0 var(--za-radius-m);
+  transition: background 0.15s ease;
+}
+
+.explorer__tags-btn__icon:hover {
+  background: var(--za-button-secondary-bg-hover);
+}
+
+.explorer__tags-caret {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 100%;
+  border-left: 1px solid var(--za-button-secondary-border);
+  flex-shrink: 0;
+  transition: background 0.15s ease;
+}
+
+.explorer__tags-caret:hover {
+  background: var(--za-button-secondary-bg-hover);
+}
+
+/* Generic icon-only button */
+.explorer__icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--za-button-secondary-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-button-secondary-bg);
+  color: var(--za-text-primary);
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.explorer__icon-btn:hover { background: var(--za-button-secondary-bg-hover); }
+
+.explorer__icon-btn.is-active {
+  background: var(--za-brand-primary-soft);
+  border-color: var(--za-brand-primary);
+  color: var(--za-brand-primary);
+}
+
+/* Filter — Classified View only */
+.explorer__filter-btn--hidden {
+  display: none;
+}
+
+/* New Folder — Folder View By only */
+.explorer__new-folder-btn--hidden {
+  display: none;
+}
+
+/* Sort hidden in Classified View; categories button shown instead */
+.explorer__sort-btn--hidden,
+.explorer__categories-btn--hidden {
+  display: none;
+}
+
+.explorer__filter-host {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: var(--za-z-menu);
+  pointer-events: none;
+}
+
+/* Right panes slide in from the right when opened */
+.explorer__filter-host > .za-right-pane {
+  --za-right-pane-motion: 280ms cubic-bezier(0.32, 0.72, 0, 1);
+  transform: translate3d(100%, 0, 0);
+  transition: transform var(--za-right-pane-motion);
+  will-change: transform;
+}
+
+.explorer__filter-host > .za-right-pane.is-open {
+  transform: translate3d(0, 0, 0);
+}
+
+.explorer__filter-host .za-filter-pane {
+  height: 100%;
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.explorer__filter-host .za-filter-pane[hidden] {
+  display: none;
+}
+
+.explorer__filter-host .explorer-share-view-pane {
+  height: 100%;
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.explorer__filter-host .explorer-share-view-pane[hidden] {
+  display: none;
+}
+
+.explorer__filter-host .explorer-shared-details-pane {
+  height: 100%;
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.explorer__filter-host .explorer-shared-details-pane[hidden] {
+  display: none;
+}
+
+.explorer__filter-host .explorer-more-info-pane {
+  height: 100%;
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.explorer__filter-host .explorer-more-info-pane[hidden] {
+  display: none;
+}
+
+.explorer__filter-host .explorer-dependency-details-pane {
+  height: 100%;
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.explorer__filter-host .explorer-dependency-details-pane[hidden] {
+  display: none;
+}
+
+.explorer__filter-host .explorer-manage-share {
+  height: 100%;
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.explorer__filter-host .explorer-manage-share[hidden] {
+  display: none;
+}
+
+.explorer__filter-host .explorer-public-views {
+  height: 100%;
+  max-height: 100%;
+  pointer-events: auto;
+  border-radius: 0;
+  border-top: none;
+  border-right: none;
+  border-bottom: none;
+}
+
+.explorer__filter-host .explorer-public-views[hidden] {
+  display: none;
+}
+
+.explorer__filter-bar-host {
+  flex-shrink: 0;
+}
+
+.explorer__filter-bar-host--hidden {
+  display: none;
+}
+
+/* View toggle group (list + card joined) */
+.explorer__view-group {
+  display: inline-flex;
+  height: 32px;
+  flex-shrink: 0;
+  border: 1px solid var(--za-button-secondary-border);
+  border-radius: var(--za-radius-m);
+  overflow: hidden;
+}
+
+.explorer__view-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 100%;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: var(--za-button-secondary-bg);
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.explorer__view-btn + .explorer__view-btn {
+  border-left: 1px solid var(--za-button-secondary-border);
+}
+
+/* Standalone View by — sits beside Sort, outside the joined list/card group */
+.explorer__view-btn--standalone {
+  height: 32px;
+  border: 1px solid var(--za-button-secondary-border);
+  border-radius: var(--za-radius-m);
+  flex-shrink: 0;
+}
+
+.explorer__view-btn:hover {
+  background: var(--za-button-secondary-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.explorer__view-btn--active {
+  background: var(--za-brand-primary-soft);
+  color: var(--za-brand-primary);
+}
+
+.explorer__view-btn--active:hover { background: var(--za-brand-primary-soft); }
+
+/* ============================================================
+   SCROLLABLE CONTENT AREA
+   ============================================================ */
+.explorer__content {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--za-bg-canvas);
+  padding: 0 var(--za-page-pad-x) 0 var(--za-pad-m);
+}
+
+/* Folder view — expand/collapse pinned; only sections scroll */
+.explorer__content--folder {
+  overflow: hidden;
+}
+
+.explorer__folder-view {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.explorer__folder-sticky {
+  flex-shrink: 0;
+  padding-top: var(--za-gap-s);   /* 4px below header rule */
+  padding-bottom: var(--za-gap-s);
+  background: var(--za-bg-canvas);
+  z-index: 2;
+}
+
+.explorer__folder-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: var(--za-pad-xl);
+}
+
+/* List view — whole content region scrolls */
+.explorer__content--list {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-bottom: var(--za-pad-xl);
+}
+
+/* ── Expand / Collapse All — product: checkbox · ± · label */
+.explorer__expand-all-row.explorer__section-head {
+  margin-bottom: 0;
+}
+
+.explorer__expand-all-text {
+  border: none;
+  background: none;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: var(--za-radius-xs);
+}
+
+.explorer__expand-all-text:hover {
+  color: var(--za-text-primary);
+}
+
+.explorer__expand-all-text:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Folder section ───────────────────────────────────────── */
+.explorer__section {
+  margin-bottom: var(--za-pad-xs);
+}
+
+/* Section header row */
+.explorer__section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-xs);
+  height: 36px;
+  margin-bottom: var(--za-gap-s);
+  padding-left: calc(var(--explorer-depth, 0) * var(--explorer-tree-step));
+}
+
+/* Collapse/expand toggle — product sprite, 15×15 hit target */
+.explorer__section-toggle {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--explorer-section-control);
+  height: var(--explorer-section-control);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-primary);
+  cursor: pointer;
+  border-radius: 0;
+  box-shadow: none;
+  filter: none;
+  transition: color 0.1s ease, opacity 0.1s ease;
+}
+
+.explorer__section-toggle .za-icon,
+.explorer__section-toggle svg {
+  display: block;
+  flex-shrink: 0;
+  width: var(--explorer-section-control);
+  height: var(--explorer-section-control);
+  fill: currentColor;
+  box-shadow: none;
+  filter: none;
+}
+
+.explorer__section-toggle:hover { opacity: 0.72; }
+
+.explorer__section-toggle:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.explorer__section-toggle:focus-visible .za-icon {
+  outline: 2px solid var(--za-focus-ring-color);
+  outline-offset: 1px;
+  border-radius: 1px;
+}
+
+.explorer__section-head .za-checkbox {
+  display: inline-flex;
+  align-items: center;
+  line-height: 0;
+}
+
+.explorer__section-head .za-checkbox__box {
+  width: var(--explorer-section-control);
+  height: var(--explorer-section-control);
+}
+
+.explorer__section-folder {
+  flex-shrink: 0;
+  color: var(--za-text-secondary);
+}
+
+.explorer__section-name {
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-semibold);
+  color: var(--za-text-primary);
+}
+
+.explorer__section-children {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+}
+
+.explorer__section-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-muted);
+  cursor: pointer;
+  border-radius: var(--za-radius-xs);
+  transition: color 0.1s ease;
+}
+
+.explorer__section-badge:hover { color: var(--za-brand-primary); }
+
+.explorer__section-more-views {
+  margin-left: var(--za-gap-m);
+  font-size: var(--za-text-md);
+  line-height: 20px;
+}
+
+.explorer__section-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  margin-left: auto;
+}
+
+.explorer__section-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-24);
+  height: var(--za-space-24);
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: none;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.explorer__section-action:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.explorer__section-folder--fav {
+  color: var(--za-brand-primary);
+}
+
+.explorer__section-folder--fav .za-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+/* Classified — flat bands (no expand chrome) */
+.explorer__content[data-view-by='classified'] .explorer__section-head {
+  height: auto;
+  min-height: var(--za-space-36);
+  margin-bottom: var(--za-pad-s);
+}
+
+.explorer__content[data-view-by='classified'] .explorer__section-name {
+  font-weight: var(--za-weight-semibold);
+}
+
+.explorer__content[data-view-by='classified'] .explorer__section-folder {
+  color: var(--za-text-secondary);
+}
+
+/* Collapsed state — hide cards and nested folders */
+.explorer__section--collapsed .explorer__grid,
+.explorer__section--collapsed .explorer__section-children { display: none; }
+
+.explorer__expand-all-row[hidden] {
+  display: none;
+}
+
+/* ── Cards grid ───────────────────────────────────────────── */
+.explorer__grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--za-pad-m);
+  align-content: flex-start;
+}
+
+/* Align card row with folder icon (toggle + gap + depth indent) */
+.explorer__section:has(.explorer__section-toggle) .explorer__grid {
+  padding-left: calc(
+    var(--explorer-depth, 0) * var(--explorer-tree-step) + var(--explorer-section-icon-inset)
+  );
+}
+
+/* ZR-fav rendered as stroke/outline (the symbol is a filled path, no separate variant) */
+.explorer__fav-btn .za-icon,
+.explorer .za-card__fav .za-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.explorer__fav-btn.is-active .za-icon,
+.explorer .za-card__fav.is-selected .za-icon,
+.explorer .za-card__fav[aria-pressed="true"] .za-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+.explorer__fav-btn.is-active {
+  color: var(--za-brand-primary);
+}
+
+.explorer__empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: var(--za-pad-l);
+}
+
+.explorer__empty-text {
+  margin: 0;
+  font-size: var(--za-text-md);
+  color: var(--za-text-secondary);
+}
+
+/* Explorer card — compact, nearly square proportions; flat at rest */
+.explorer .za-card {
+  width: 300px;
+  min-height: unset;
+  max-height: unset;
+  box-shadow: none;
+}
+
+.explorer .za-card.is-selected,
+.explorer .za-card--selected {
+  box-shadow: none;
+}
+
+.explorer .za-card:hover,
+.explorer .za-card--hover {
+  box-shadow: var(--za-card-item-shadow-hover);
+}
+
+.explorer .za-card--linkable {
+  cursor: pointer;
+}
+
+.explorer [data-list-row]:not(.explorer__list-row--parent) {
+  cursor: pointer;
+}
+
+/* Lock media height on hover so the card doesn't expand/jerk */
+.explorer .za-card__media,
+.explorer .za-card:hover .za-card__media {
+  flex: 0 0 180px;
+  height: 180px;
+  min-height: 180px;
+  background: var(--za-bg-canvas);
+  border-radius: var(--za-radius-s);
+}
+
+/* Icon centered in media */
+.explorer .expl-thumb {
+  background: transparent;
+}
+
+.explorer .expl-thumb__icon {
+  width: 40px !important;
+  height: 40px !important;
+  color: var(--za-text-secondary);
+  opacity: 0.85;
+}
+
+/* Reserve space for check button so it doesn't shift fav/more on hover */
+.explorer .za-card .za-card__check {
+  display: inline-flex;
+  visibility: hidden;
+  color: var(--za-text-primary);
+}
+
+.explorer .za-card:hover .za-card__check,
+.explorer .za-card.is-selected .za-card__check {
+  visibility: visible;
+}
+
+.explorer .za-card__check svg {
+  fill: none;
+}
+
+.explorer .za-card.is-selected .za-card__check-on circle {
+  fill: var(--za-brand-primary);
+}
+
+/* ── List view ────────────────────────────────────────────── */
+.explorer__grid--list {
+  flex-direction: column;
+  flex-wrap: nowrap;
+}
+
+.explorer__grid--list .za-card {
+  width: 100%;
+  max-width: 100%;
+  flex-direction: row;
+  align-items: center;
+  min-height: unset;
+  height: 52px;
+  max-height: 52px;
+  padding: 0 var(--za-pad-m);
+  gap: var(--za-pad-m);
+}
+
+.explorer__grid--list .za-card__media,
+.explorer__grid--list .za-card__footer { display: none; }
+
+.explorer__grid--list .za-card__heading {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--za-pad-m);
+}
+
+/* ============================================================
+   LIST VIEW — Recently Viewed / Modified / Created
+   ============================================================ */
+.explorer__list-view--hidden,
+.explorer__folder-view--hidden {
+  display: none;
+}
+
+.explorer__content--list {
+  padding-top: var(--za-pad-s);
+}
+
+/* Single table — section heads live inside tbody */
+.explorer__list-section-head {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  height: 32px;
+  padding: var(--za-pad-m) var(--za-pad-s) var(--za-gap-s);
+  margin-top: var(--za-pad-m);
+}
+
+.explorer__list-table .za-table__body > .explorer__list-section-head:first-child {
+  margin-top: 0;
+}
+
+.explorer__list-section-icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  color: var(--za-text-secondary);
+}
+
+.explorer__list-section-icon--fav {
+  color: var(--za-brand-primary);
+}
+
+.explorer__list-section-icon--fav .za-icon {
+  fill: currentColor;
+  stroke: none;
+}
+
+.explorer__list-fav.is-selected .za-icon,
+.explorer__list-fav[aria-pressed='true'] .za-icon {
+  fill: currentColor;
+  stroke: none;
+  color: var(--za-brand-primary);
+}
+
+.explorer__list-section-title {
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-semibold);
+  color: var(--za-text-primary);
+}
+
+.explorer__list-more-views {
+  font-size: var(--za-text-base);
+}
+
+/* Full-width table inside explorer */
+.explorer .explorer__list-table.za-table {
+  max-width: none;
+}
+
+.explorer__list-table .za-table__head .za-table__th {
+  height: 32px;
+  min-height: 32px;
+  max-height: 32px;
+  padding: var(--za-pad-xs) var(--za-pad-s);
+  border-bottom: 1px solid var(--za-border-3);
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.explorer__list-table .za-table__th-inner,
+.explorer__list-table .za-table__th-label {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+.explorer__list-table .za-table__th-text {
+  text-align: left;
+}
+
+.explorer__list-table .za-table__row {
+  align-items: stretch;
+}
+
+.explorer__list-table .za-table__td {
+  min-width: 0;
+  height: 40px;
+  min-height: 40px;
+  max-height: 40px;
+  padding: var(--za-pad-s) var(--za-pad-s);
+  border-bottom: none;
+  background: transparent;
+  justify-content: flex-start;
+  text-align: left;
+  transition: background 0.12s ease;
+}
+
+/* Row hover — light grey fill across full row (screenshot) */
+.explorer__list-table .za-table__row:hover .za-table__td,
+.explorer__list-row.is-selected .za-table__td {
+  background: var(--za-bg-hover);
+}
+
+.explorer__list-row--child:hover .za-table__td {
+  background: var(--za-bg-hover);
+}
+
+/* Column widths — must beat .za-table__td / .za-table__th flex so head + body share tracks */
+.explorer__list-table .za-table__th.explorer__list-col--name,
+.explorer__list-table .za-table__td.explorer__list-col--name {
+  --explorer-list-lead-w: calc(var(--za-space-16) + var(--za-gap-s) + var(--za-space-20));
+  flex: 2.4 1 280px;
+  gap: var(--za-gap-m);
+}
+
+/* Header label lines up with type icon + title (after checkbox/fav slot) */
+.explorer__list-table .za-table__th.explorer__list-col--name {
+  padding-left: calc(var(--za-pad-s) + var(--explorer-list-lead-w) + var(--za-gap-m));
+}
+
+.explorer__list-table .za-table__th.explorer__list-col--desc,
+.explorer__list-table .za-table__td.explorer__list-col--desc {
+  flex: 3.2 1 360px;
+}
+
+.explorer__list-table .za-table__th.explorer__list-col--modified,
+.explorer__list-table .za-table__td.explorer__list-col--modified {
+  flex: 1.2 1 140px;
+}
+
+.explorer__list-table .za-table__th.explorer__list-col--tags,
+.explorer__list-table .za-table__td.explorer__list-col--tags {
+  flex: 0.9 1 100px;
+}
+
+.explorer__list-col--name .za-table__cell-copy {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: left;
+}
+
+.explorer__list-col--desc,
+.explorer__list-col--modified,
+.explorer__list-col--tags {
+  justify-content: flex-start;
+}
+
+.explorer__list-type {
+  flex-shrink: 0;
+  display: inline-flex;
+}
+
+.explorer__list-desc {
+  margin: 0;
+  overflow: hidden;
+  width: 100%;
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-secondary);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explorer__list-table .za-table__title {
+  font-size: var(--za-text-base);
+  line-height: var(--za-leading-normal);
+  text-align: left;
+}
+
+.explorer__list-table .za-table__title--regular {
+  font-weight: var(--za-weight-regular);
+  color: var(--za-text-secondary);
+  font-size: var(--za-text-base);
+  line-height: var(--za-leading-normal);
+  text-align: left;
+}
+
+/* Lead (checkbox + fav) sits in-flow ahead of the view name — no overlay */
+.explorer__list-row-lead {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-start;
+  gap: var(--za-gap-s);
+  width: var(--explorer-list-lead-w, 40px);
+  min-width: var(--explorer-list-lead-w, 40px);
+}
+
+.explorer__list-row-lead--spacer {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* Lead/trail visibility — extends za-table__row-lead / za-table__row-trail in table.css */
+.explorer__list-row-lead.za-table__row-lead,
+.explorer__list-row-trail.za-table__row-trail {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.explorer__list-row:hover .explorer__list-row-lead.za-table__row-lead,
+.explorer__list-row:hover .explorer__list-row-trail.za-table__row-trail,
+.explorer__list-row.is-selected .explorer__list-row-lead.za-table__row-lead,
+.explorer__list-row.is-selected .explorer__list-row-trail.za-table__row-trail {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Keep fav visible when already favourited */
+.explorer__list-row-lead .explorer__list-fav.is-selected,
+.explorer__list-row-lead .explorer__list-fav[aria-pressed='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.explorer__list-row-trail {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  flex-shrink: 0;
+}
+
+.explorer__list-row--child .explorer__list-row-trail {
+  display: none;
+}
+
+.explorer__list-fav,
+.explorer__list-info,
+.explorer__list-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+  border-radius: var(--za-radius-xs);
+  transition: color 0.15s ease;
+}
+
+.explorer__list-fav:hover,
+.explorer__list-info:hover,
+.explorer__list-more:hover {
+  color: var(--za-text-primary);
+}
+
+.explorer__list-fav .za-icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
+.explorer__list-check {
+  flex-shrink: 0;
+}
+
+/* ── Thumbnail area ───────────────────────────────────────── */
+.expl-thumb {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--za-bg-canvas);
+}
+
+.expl-thumb__icon {
+  width: 40px !important;
+  height: 40px !important;
+  opacity: 0.85;
+}
+
+/* ── Show/Hide/Reorder Categories dialog list ─────────────── */
+.explorer-cat-dialog .za-dialog__body {
+  padding: var(--za-pad-m);
+}
+
+.explorer-cat-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);
+}
+
+.explorer-cat-list__row {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-height: var(--za-control-h-lg);
+  padding: var(--za-pad-xs) var(--za-pad-s);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  cursor: grab;
+}
+
+.explorer-cat-list__row.is-dragging {
+  opacity: 0.55;
+  cursor: grabbing;
+}
+
+.explorer-cat-list__row.is-drag-over {
+  border-color: var(--za-brand-primary);
+}
+
+.explorer-cat-list__drag {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  color: var(--za-text-muted);
+}
+
+.explorer-cat-list__check {
+  flex-shrink: 0;
+}
+
+.explorer-cat-list__label {
+  min-width: 0;
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-normal);
+  color: var(--za-text-primary);
+}
+
+/* ── New Folder CTA icon ──────────────────────────────────── */
+.explorer__new-folder-icon {
+  color: var(--za-brand-primary);
+}
+
+/* ============================================================
+   CREATE NEW FOLDER DIALOG — layout only (controls = za-dialog / za-input)
+   ============================================================ */
+.explorer-folder-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+}
+
+.explorer-folder-form__field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.explorer-folder-form__input,
+.explorer-folder-form .za-input-field {
+  width: 100%;
+}
+
+/* ============================================================
+   RENAME VIEW DIALOG — layout only (controls = za-dialog / za-input / za-link)
+   ============================================================ */
+.explorer-rename-dialog .za-dialog__body {
+  padding: var(--za-pad-l);
+}
+
+.explorer-rename-dialog .za-dialog__footer {
+  justify-content: flex-end;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-m) var(--za-pad-l);
+}
+
+.explorer-rename-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+}
+
+.explorer-rename-form__field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.explorer-rename-form__field--inline {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--za-gap-m);
+}
+
+.explorer-rename-form__inline-label {
+  margin-bottom: 0;
+}
+
+.explorer-rename-form__label-row {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  margin-bottom: var(--za-gap-s);
+}
+
+.explorer-rename-form__label-row .za-input-label {
+  margin-bottom: 0;
+}
+
+.explorer-rename-form__info {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-16);
+  height: var(--za-space-16);
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-muted);
+  cursor: pointer;
+}
+
+.explorer-rename-form__info:hover {
+  color: var(--za-text-secondary);
+}
+
+.explorer-rename-form__input,
+.explorer-rename-form .za-input-field {
+  width: 100%;
+}

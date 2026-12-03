@@ -1,0 +1,223 @@
+/* Manage Bursting Schedules — listing layout inside the dashboard view. */
+
+.db-editor__toolbar.is-replaced,
+.db-editor__canvas.is-replaced {
+  display: none;
+}
+
+.ab-manage-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  background: var(--za-bg-surface);
+}
+
+.ab-manage-page__header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  box-sizing: content-box;
+  min-height: 29px;
+  padding: 10px;
+  background: #f2f2f2;
+  border-bottom: none;
+}
+
+.ab-manage-page__back,
+.ab-manage-page__refresh {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 29px;
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: #666;
+  cursor: pointer;
+}
+
+.ab-manage-page__refresh {
+  color: var(--za-text-secondary);
+}
+
+.ab-manage-page__back:hover,
+.ab-manage-page__refresh:hover {
+  color: var(--za-brand-primary);
+}
+
+.ab-manage-page__back:focus-visible,
+.ab-manage-page__refresh:focus-visible,
+.ab-manage-page__filter:focus-visible {
+  outline: var(--za-focus-ring);
+  outline-offset: 2px;
+}
+
+.ab-manage-page__info {
+  display: inline-flex;
+  color: var(--za-text-secondary);
+}
+
+.ab-manage-page__back svg {
+  transform: rotate(180deg);
+}
+
+.ab-manage-page__title {
+  margin: 0;
+  font-size: var(--za-text-lg);
+  font-weight: var(--za-weight-bold);
+  line-height: 24px;
+  color: var(--za-text-primary);
+}
+
+.ab-manage-page__toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--za-pad-m);
+  padding: var(--za-pad-m) var(--za-pad-l) var(--za-gap-m);
+}
+
+/* Search + filter — DS list-view toolbar (see list-view.css) */
+.ab-manage-page__tools.za-list-view__tools {
+  flex: 0 0 auto;
+}
+
+.ab-manage-page__search.za-list-view__search {
+  width: 200px;
+  min-width: 160px;
+  max-width: 240px;
+}
+
+.ab-manage-page__row {
+  cursor: pointer;
+}
+
+.ab-manage-page__row:focus-visible {
+  outline: var(--za-focus-ring);
+  outline-offset: -2px;
+}
+
+.ab-manage-page__name {
+  display: inline;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.ab-manage-page__table {
+  padding: 0 var(--za-pad-l);
+}
+
+.ab-manage-page .za-table {
+  max-width: none;
+}
+
+/* Shared column grid — five equal data columns + one actions column (edit + delete) */
+.ab-manage-page .za-table__head .za-table__row,
+.ab-manage-page .za-table__body .za-table__row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(4rem, 4.5rem);
+  align-items: stretch;
+  width: 100%;
+}
+
+/* Row hover — one continuous band (per-cell hover + grid gap looked like white columns) */
+.ab-manage-page .za-table__body .za-table__row {
+  background: var(--za-bg-canvas);
+}
+
+.ab-manage-page .za-table__body .za-table__row:hover,
+.ab-manage-page .za-table__body .za-table__row--hover,
+.ab-manage-page .za-table__body .za-table__row:focus-within {
+  background: var(--za-color-blue-a20);
+}
+
+.ab-manage-page .za-table__body .za-table__row:hover .za-table__td,
+.ab-manage-page .za-table__body .za-table__row--hover .za-table__td,
+.ab-manage-page .za-table__body .za-table__row:focus-within .za-table__td {
+  background: transparent;
+}
+
+.ab-manage-page .za-table__th,
+.ab-manage-page .za-table__td {
+  flex: none;
+  width: auto;
+  min-width: 0;
+  padding-inline: var(--za-pad-s);
+}
+
+.ab-manage-page .za-table__th {
+  max-height: none;
+}
+
+.ab-manage-page__result--success {
+  color: var(--za-status-success);
+}
+
+.ab-manage-page__footer {
+  padding: var(--za-pad-s) var(--za-pad-l) var(--za-pad-l);
+}
+
+.ab-manage-page__status {
+  margin: 0;
+}
+
+.ab-manage-page__status-cell {
+  justify-content: flex-start;
+}
+
+.ab-manage-page__consumed-cell {
+  justify-content: flex-start;
+}
+
+.ab-manage-page__th-actions {
+  padding-inline: 0;
+}
+
+.ab-manage-page__actions-cell {
+  justify-content: center;
+  gap: 0;
+  padding-inline: 0;
+}
+
+.ab-manage-page .za-table__th.ab-manage-page__th-consumed .za-table__th-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.ab-manage-page__row-actions.za-table__row-trail {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-m);
+  width: 100%;
+}
+
+.ab-manage-page__row-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--za-space-24);
+  height: var(--za-space-24);
+  padding: 0;
+  border: none;
+  border-radius: var(--za-radius-xs);
+  background: transparent;
+  color: var(--za-text-secondary);
+  cursor: pointer;
+}
+
+.ab-manage-page__row-action:hover {
+  color: var(--za-text-primary);
+}
+
+.ab-manage-page__row-action:focus-visible {
+  outline: var(--za-focus-ring);
+  outline-offset: 2px;
+}

@@ -1,0 +1,57 @@
+/* ============================================================
+   line-chart.css — Line / Smooth Line / Step Line
+   Figma component set 8530:39881 (Design System — Zoho Analytics)
+   ------------------------------------------------------------
+   Variants via lineChart() helper:
+     line: 'line' | 'smooth' | 'step'
+     point: true | false
+   ============================================================ */
+
+.za-line-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 669px;
+  max-width: 100%;
+  height: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--za-font-sans);
+}
+
+.za-line-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.za-line-chart__line {
+  fill: none;
+  stroke: var(--za-line-chart-stroke);
+  stroke-width: var(--za-line-chart-stroke-width);
+}
+
+.za-line-chart__point {
+  fill: var(--za-line-chart-point-fill);
+  stroke: var(--za-line-chart-stroke);
+  stroke-width: var(--za-line-chart-point-stroke-width);
+}
+
+.za-line-chart--step .za-line-chart__point {
+  stroke-width: var(--za-line-chart-step-point-stroke-width);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--line-chart {
+  grid-template-columns: 160px minmax(669px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--line-chart {
+  padding: 10px 0 14px;
+}

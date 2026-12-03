@@ -1,0 +1,158 @@
+/* ============================================================
+   slider.css — Slider (Figma component set 6334:2580)
+   ------------------------------------------------------------
+   Variants:
+     Level — 0 / 25 / 50 / 75 / 100   (thumb position, shown live
+             via the native input's own value — no separate CSS
+             variant needed)
+     State — Default / Hover / Disable
+             (Hover is real :hover / :focus-visible on the native
+              <input type="range">; only Default + Disabled are
+              shown statically in the gallery)
+
+   Built on a real <input type="range"> — dragging, keyboard
+   (arrow keys) and accessibility all work without extra JS.
+   The filled portion is painted via the --za-slider-pct custom
+   property, kept in sync with the thumb by init() below.
+
+   Markup:
+
+     <div class="za-slider-group">
+       <div class="za-slider">
+         <input type="range" class="za-slider__input" min="0" max="100"
+                step="25" value="50" style="--za-slider-pct: 50%"
+                aria-label="Slider value" />
+         <div class="za-slider__ticks" aria-hidden="true">
+           <span class="za-slider__tick"></span> × 5
+         </div>
+       </div>
+       <div class="za-input-field za-input-field--stepper za-slider__field">
+         … stepper field markup, see input.css …
+       </div>
+     </div>
+   ============================================================ */
+
+.za-slider-group {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-m);
+  min-width: 228px;
+}
+
+.za-slider-group:has(.za-slider__input:disabled) { opacity: 0.5; }
+
+.za-slider {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 132px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* ── Range input — track + thumb ─────────────────────────── */
+.za-slider__input {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 20px;
+  margin: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.za-slider__input:disabled { cursor: not-allowed; }
+
+/* Track — WebKit */
+.za-slider__input::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: var(--za-radius-s);
+  background: linear-gradient(
+    to right,
+    var(--za-brand-primary) var(--za-slider-pct, 0%),
+    var(--za-border) var(--za-slider-pct, 0%)
+  );
+}
+
+/* Track — Firefox (progress is drawn as a separate pseudo-element) */
+.za-slider__input::-moz-range-track {
+  height: 6px;
+  border-radius: var(--za-radius-s);
+  background: var(--za-border);
+}
+
+.za-slider__input::-moz-range-progress {
+  height: 6px;
+  border-radius: var(--za-radius-s);
+  background: var(--za-brand-primary);
+}
+
+/* Thumb — WebKit */
+.za-slider__input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  margin-top: -7px;   /* center the 20px knob over the 6px track */
+  border-radius: var(--za-radius-full);
+  background: var(--za-color-white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(61, 70, 83, 0.12);
+  transition: box-shadow 0.15s ease;
+}
+
+/* Thumb — Firefox */
+.za-slider__input::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-color-white);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(61, 70, 83, 0.12);
+  transition: box-shadow 0.15s ease;
+}
+
+/* Hover / focus — accent-tinted halo behind the knob (26px ring) */
+.za-slider__input:hover:not(:disabled)::-webkit-slider-thumb,
+.za-slider__input:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--za-brand-primary-a20), 0 4px 12px rgba(61, 70, 83, 0.12);
+}
+
+.za-slider__input:hover:not(:disabled)::-moz-range-thumb,
+.za-slider__input:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--za-brand-primary-a20), 0 4px 12px rgba(61, 70, 83, 0.12);
+}
+
+/* ── Ticks — 5 static marks under the track ──────────────── */
+.za-slider__ticks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--za-gap-s);
+}
+
+.za-slider__tick {
+  width: 4px;
+  height: 4px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-border);
+}
+
+/* ── Paired value field (reuses .za-input-field--stepper) ───
+   Figma fixes this at 80px regardless of container — the ".za-input-
+   showcase__cell .za-input-field { width: 100% }" rule in input.css
+   has equal specificity (2 classes), so a same-shape override isn't
+   enough to win reliably across source order; add a 3rd class to
+   out-specificity it instead of depending on file load order. */
+.za-slider__field,
+.za-input-showcase__cell .za-input-field.za-slider__field {
+  flex-shrink: 0;
+  width: 80px;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE — narrower grid than the 6-variant input gallery
+   (reuses .za-input-showcase* layout from input.css)
+   ---------------------------------------------------------- */
+.za-input-showcase__row--slider {
+  grid-template-columns: 72px repeat(2, minmax(220px, 1fr));
+}

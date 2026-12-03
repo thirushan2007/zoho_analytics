@@ -1,0 +1,5389 @@
+{
+  "nodes": [
+    {
+      "id": "customer",
+      "label": "Customer",
+      "source": "crm",
+      "x": 500,
+      "y": 400,
+      "r": 60,
+      "table": "crm_accounts",
+      "tables": [
+        "crm_accounts",
+        "helpdesk_accounts",
+        "pm_client_company"
+      ],
+      "entityType": "Profile",
+      "records": "7,324",
+      "description": "Unified customer profile stitched from CRM accounts, Desk accounts, and Projects client companies — the hub of the Customer 360 model.",
+      "schema": [
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "customer_name",
+          "type": "Text"
+        },
+        {
+          "name": "industry",
+          "type": "Text"
+        },
+        {
+          "name": "country",
+          "type": "Text"
+        },
+        {
+          "name": "website",
+          "type": "Text"
+        },
+        {
+          "name": "annual_revenue",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "CUST-1001",
+          "Acme Corp",
+          "Technology",
+          "USA"
+        ],
+        [
+          "CUST-1002",
+          "Globex Inc",
+          "Manufacturing",
+          "UK"
+        ],
+        [
+          "CUST-1003",
+          "Initech LLC",
+          "Finance",
+          "USA"
+        ],
+        [
+          "CUST-1004",
+          "Umbrella Co",
+          "Healthcare",
+          "Germany"
+        ]
+      ]
+    },
+    {
+      "id": "contact",
+      "label": "Contact",
+      "source": "crm",
+      "x": 170,
+      "y": 520,
+      "r": 50,
+      "table": "crm_contacts",
+      "tables": [
+        "crm_contacts",
+        "helpdesk_contacts"
+      ],
+      "entityType": "Profile",
+      "records": "22,266",
+      "description": "People associated with customer accounts, unified from CRM contacts and Desk contacts.",
+      "schema": [
+        {
+          "name": "contact_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "full_name",
+          "type": "Text"
+        },
+        {
+          "name": "email",
+          "type": "Text"
+        },
+        {
+          "name": "phone",
+          "type": "Text"
+        },
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "CONT-501",
+          "Sarah Chen",
+          "sarah.chen@acme.com",
+          "+1 415 555 0132"
+        ],
+        [
+          "CONT-502",
+          "Mark Doyle",
+          "mark.d@globex.com",
+          "+44 20 7946 0018"
+        ],
+        [
+          "CONT-503",
+          "Priya Nair",
+          "priya.n@initech.com",
+          "+1 212 555 0177"
+        ],
+        [
+          "CONT-504",
+          "Tom Alvarez",
+          "t.alvarez@umbrella.co",
+          "+49 30 555 0141"
+        ]
+      ]
+    },
+    {
+      "id": "lead",
+      "label": "Lead",
+      "source": "crm",
+      "x": 70,
+      "y": 280,
+      "r": 46,
+      "table": "crm_leads",
+      "entityType": "Profile",
+      "records": "8,932",
+      "description": "Prospects captured from marketing channels before they convert to customers.",
+      "schema": [
+        {
+          "name": "lead_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "lead_name",
+          "type": "Text"
+        },
+        {
+          "name": "company",
+          "type": "Text"
+        },
+        {
+          "name": "lead_source",
+          "type": "Text"
+        },
+        {
+          "name": "lead_status",
+          "type": "Text"
+        },
+        {
+          "name": "converted_customer_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "LEAD-101",
+          "John Carter",
+          "Stark Industries",
+          "Web"
+        ],
+        [
+          "LEAD-102",
+          "Lisa Wong",
+          "Wayne Enterprises",
+          "Referral"
+        ],
+        [
+          "LEAD-103",
+          "Omar Farouk",
+          "Oscorp",
+          "Event"
+        ],
+        [
+          "LEAD-104",
+          "Nina Shah",
+          "LexCorp",
+          "Web"
+        ]
+      ]
+    },
+    {
+      "id": "campaign",
+      "label": "Campaign",
+      "source": "crm",
+      "x": 250,
+      "y": 90,
+      "r": 46,
+      "table": "crm_campaigns",
+      "entityType": "Engagement",
+      "records": "342",
+      "description": "Marketing campaigns that generate leads and influence pipeline deals.",
+      "schema": [
+        {
+          "name": "campaign_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "campaign_name",
+          "type": "Text"
+        },
+        {
+          "name": "type",
+          "type": "Text"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "start_date",
+          "type": "Date"
+        },
+        {
+          "name": "budgeted_cost",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "CAMP-01",
+          "Q3 Product Launch",
+          "Email",
+          "Active"
+        ],
+        [
+          "CAMP-02",
+          "Webinar Series",
+          "Webinar",
+          "Completed"
+        ],
+        [
+          "CAMP-03",
+          "Trade Show Booth",
+          "Event",
+          "Active"
+        ],
+        [
+          "CAMP-04",
+          "Retargeting Ads",
+          "Paid Ads",
+          "Planned"
+        ]
+      ]
+    },
+    {
+      "id": "deal",
+      "label": "Deal",
+      "source": "crm",
+      "x": 780,
+      "y": 140,
+      "r": 54,
+      "table": "crm_deals",
+      "entityType": "Engagement",
+      "records": "6,208",
+      "description": "Sales opportunities tracked through the CRM pipeline stages.",
+      "schema": [
+        {
+          "name": "deal_id",
+          "type": "Text",
+          "key": "PK",
+          "description": "Unique identifier of the deal record."
+        },
+        {
+          "name": "deal_name",
+          "type": "Text",
+          "description": "Name of the sales deal."
+        },
+        {
+          "name": "amount",
+          "type": "Currency",
+          "description": "Monetary value of the deal in USD."
+        },
+        {
+          "name": "stage",
+          "type": "Text",
+          "description": "Current pipeline stage of the deal."
+        },
+        {
+          "name": "closing_date",
+          "type": "Date",
+          "description": "Expected or actual date the deal closes."
+        },
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "FK",
+          "description": "Customer account the deal belongs to."
+        },
+        {
+          "name": "campaign_id",
+          "type": "Text",
+          "key": "FK",
+          "description": "Campaign that sourced the deal."
+        },
+        {
+          "name": "owner",
+          "type": "Text",
+          "description": "Sales representative who owns the deal."
+        }
+      ],
+      "preview": [
+        [
+          "DEAL-201",
+          "Acme Expansion",
+          "$120,000",
+          "Negotiation"
+        ],
+        [
+          "DEAL-202",
+          "Globex Renewal",
+          "$86,500",
+          "Closed Won"
+        ],
+        [
+          "DEAL-203",
+          "Initech Platform",
+          "$210,000",
+          "Proposal"
+        ],
+        [
+          "DEAL-204",
+          "Umbrella Pilot",
+          "$32,000",
+          "Qualification"
+        ]
+      ]
+    },
+    {
+      "id": "quote",
+      "label": "Quote",
+      "source": "crm",
+      "x": 1030,
+      "y": 80,
+      "r": 46,
+      "table": "crm_quotes",
+      "entityType": "Engagement",
+      "records": "3,742",
+      "description": "Price quotes issued against deals before they close.",
+      "schema": [
+        {
+          "name": "quote_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "subject",
+          "type": "Text"
+        },
+        {
+          "name": "quote_stage",
+          "type": "Text"
+        },
+        {
+          "name": "grand_total",
+          "type": "Currency"
+        },
+        {
+          "name": "valid_until",
+          "type": "Date"
+        },
+        {
+          "name": "deal_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "QUO-101",
+          "Acme Expansion v2",
+          "Draft",
+          "$118,000"
+        ],
+        [
+          "QUO-102",
+          "Globex Renewal",
+          "Negotiated",
+          "$86,500"
+        ],
+        [
+          "QUO-103",
+          "Initech Platform",
+          "Sent",
+          "$205,000"
+        ],
+        [
+          "QUO-104",
+          "Umbrella Pilot",
+          "Accepted",
+          "$32,000"
+        ]
+      ]
+    },
+    {
+      "id": "invoice",
+      "label": "Invoice",
+      "source": "crm",
+      "x": 1100,
+      "y": 300,
+      "r": 50,
+      "table": "crm_invoices",
+      "tables": [
+        "crm_invoices",
+        "pm_invoices"
+      ],
+      "entityType": "Engagement",
+      "records": "10,625",
+      "description": "Billing documents from CRM invoices and Projects milestone invoices.",
+      "schema": [
+        {
+          "name": "invoice_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "invoice_number",
+          "type": "Text"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "invoice_date",
+          "type": "Date"
+        },
+        {
+          "name": "due_date",
+          "type": "Date"
+        },
+        {
+          "name": "grand_total",
+          "type": "Currency"
+        },
+        {
+          "name": "deal_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "INV-3001",
+          "INV-03001",
+          "Paid",
+          "2026-08-15"
+        ],
+        [
+          "INV-3002",
+          "INV-03002",
+          "Sent",
+          "2026-10-01"
+        ],
+        [
+          "INV-3003",
+          "INV-03003",
+          "Overdue",
+          "2026-09-12"
+        ],
+        [
+          "INV-3004",
+          "INV-03004",
+          "Draft",
+          "2026-11-30"
+        ]
+      ]
+    },
+    {
+      "id": "product",
+      "label": "Product",
+      "source": "crm",
+      "x": 890,
+      "y": 420,
+      "r": 46,
+      "table": "crm_products",
+      "tables": [
+        "crm_products",
+        "helpdesk_products"
+      ],
+      "entityType": "Profile",
+      "records": "572",
+      "description": "Product catalog unified from CRM products and Desk products.",
+      "schema": [
+        {
+          "name": "product_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "product_name",
+          "type": "Text"
+        },
+        {
+          "name": "product_code",
+          "type": "Text"
+        },
+        {
+          "name": "category",
+          "type": "Text"
+        },
+        {
+          "name": "unit_price",
+          "type": "Currency"
+        },
+        {
+          "name": "active",
+          "type": "Boolean"
+        }
+      ],
+      "preview": [
+        [
+          "PRD-01",
+          "Analytics Pro",
+          "ZA-PRO",
+          "Analytics"
+        ],
+        [
+          "PRD-02",
+          "CRM Plus",
+          "ZCRM-PLUS",
+          "CRM"
+        ],
+        [
+          "PRD-03",
+          "Desk Enterprise",
+          "ZD-ENT",
+          "Support"
+        ],
+        [
+          "PRD-04",
+          "Projects Team",
+          "ZP-TEAM",
+          "PM"
+        ]
+      ]
+    },
+    {
+      "id": "activity",
+      "label": "Activity",
+      "source": "crm",
+      "x": 400,
+      "y": 660,
+      "r": 48,
+      "table": "crm_tasks",
+      "tables": [
+        "crm_tasks",
+        "crm_meetings",
+        "crm_calls"
+      ],
+      "entityType": "Engagement",
+      "records": "29,269",
+      "description": "Customer interactions unified from CRM tasks, meetings, and calls.",
+      "schema": [
+        {
+          "name": "activity_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "subject",
+          "type": "Text"
+        },
+        {
+          "name": "activity_type",
+          "type": "Text"
+        },
+        {
+          "name": "due_date",
+          "type": "Date"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "contact_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "owner",
+          "type": "Text"
+        }
+      ],
+      "preview": [
+        [
+          "ACT-101",
+          "Follow up on proposal",
+          "Call",
+          "2026-10-08"
+        ],
+        [
+          "ACT-102",
+          "Demo with Globex",
+          "Meeting",
+          "2026-10-09"
+        ],
+        [
+          "ACT-103",
+          "Send contract",
+          "Task",
+          "2026-10-10"
+        ],
+        [
+          "ACT-104",
+          "Quarterly review",
+          "Meeting",
+          "2026-10-14"
+        ]
+      ]
+    },
+    {
+      "id": "ticket",
+      "label": "Ticket",
+      "source": "helpdesk",
+      "x": 300,
+      "y": 780,
+      "r": 52,
+      "table": "helpdesk_tickets",
+      "entityType": "Engagement",
+      "records": "18,530",
+      "description": "Support tickets raised by contacts, synced from Zoho Desk.",
+      "schema": [
+        {
+          "name": "ticket_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "subject",
+          "type": "Text"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "priority",
+          "type": "Text"
+        },
+        {
+          "name": "channel",
+          "type": "Text"
+        },
+        {
+          "name": "created_time",
+          "type": "DateTime"
+        },
+        {
+          "name": "is_escalated",
+          "type": "Boolean"
+        },
+        {
+          "name": "contact_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "department_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "product_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "agent_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "TCK-9001",
+          "Login failure after SSO",
+          "Open",
+          "High"
+        ],
+        [
+          "TCK-9002",
+          "Invoice mismatch",
+          "In Progress",
+          "Medium"
+        ],
+        [
+          "TCK-9003",
+          "API rate limits",
+          "Resolved",
+          "Low"
+        ],
+        [
+          "TCK-9004",
+          "Data sync delay",
+          "Open",
+          "Urgent"
+        ]
+      ]
+    },
+    {
+      "id": "solution",
+      "label": "Solution",
+      "source": "helpdesk",
+      "x": 500,
+      "y": 900,
+      "r": 46,
+      "table": "helpdesk_solutions",
+      "entityType": "Engagement",
+      "records": "1,458",
+      "description": "Knowledge-base solutions used to resolve tickets and deflect repeat issues.",
+      "schema": [
+        {
+          "name": "solution_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "title",
+          "type": "Text"
+        },
+        {
+          "name": "article_status",
+          "type": "Text"
+        },
+        {
+          "name": "category",
+          "type": "Text"
+        },
+        {
+          "name": "like_count",
+          "type": "Number"
+        },
+        {
+          "name": "department_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "KB-101",
+          "Reset your SSO password",
+          "Published",
+          "Authentication"
+        ],
+        [
+          "KB-102",
+          "Invoice FAQ",
+          "Published",
+          "Billing"
+        ],
+        [
+          "KB-103",
+          "API rate limit guide",
+          "Draft",
+          "Developers"
+        ],
+        [
+          "KB-104",
+          "Data sync checklist",
+          "Published",
+          "Integrations"
+        ]
+      ]
+    },
+    {
+      "id": "survey",
+      "label": "Survey",
+      "source": "helpdesk",
+      "x": 110,
+      "y": 900,
+      "r": 44,
+      "table": "helpdesk_surveys",
+      "entityType": "Engagement",
+      "records": "5,672",
+      "description": "CSAT survey responses captured after ticket resolution.",
+      "schema": [
+        {
+          "name": "survey_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "rating",
+          "type": "Number"
+        },
+        {
+          "name": "survey_time",
+          "type": "DateTime"
+        },
+        {
+          "name": "ticket_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "contact_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "agent_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "CSAT-301",
+          "5",
+          "2026-09-02",
+          "TCK-9001"
+        ],
+        [
+          "CSAT-302",
+          "4",
+          "2026-09-05",
+          "TCK-9002"
+        ],
+        [
+          "CSAT-303",
+          "2",
+          "2026-09-11",
+          "TCK-9004"
+        ],
+        [
+          "CSAT-304",
+          "5",
+          "2026-09-18",
+          "TCK-9003"
+        ]
+      ]
+    },
+    {
+      "id": "department",
+      "label": "Department",
+      "source": "helpdesk",
+      "x": 660,
+      "y": 700,
+      "r": 46,
+      "table": "helpdesk_departments",
+      "entityType": "Profile",
+      "records": "12",
+      "description": "Desk departments that handle tickets and publish solutions.",
+      "schema": [
+        {
+          "name": "department_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "department_name",
+          "type": "Text"
+        },
+        {
+          "name": "enabled",
+          "type": "Boolean"
+        }
+      ],
+      "preview": [
+        [
+          "DEP-01",
+          "Technical Support",
+          "true"
+        ],
+        [
+          "DEP-02",
+          "Billing",
+          "true"
+        ],
+        [
+          "DEP-03",
+          "Escalations",
+          "true"
+        ],
+        [
+          "DEP-04",
+          "Customer Success",
+          "false"
+        ]
+      ]
+    },
+    {
+      "id": "project",
+      "label": "Project",
+      "source": "pm",
+      "x": 950,
+      "y": 590,
+      "r": 54,
+      "table": "pm_projects",
+      "entityType": "Engagement",
+      "records": "1,264",
+      "description": "Delivery projects running for customers in Zoho Projects.",
+      "schema": [
+        {
+          "name": "project_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "project_name",
+          "type": "Text"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "start_date",
+          "type": "Date"
+        },
+        {
+          "name": "end_date",
+          "type": "Date"
+        },
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "budget_amount",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "PRJ-101",
+          "Acme Onboarding",
+          "Active",
+          "2026-06-01"
+        ],
+        [
+          "PRJ-102",
+          "Globex Migration",
+          "On Hold",
+          "2026-05-18"
+        ],
+        [
+          "PRJ-103",
+          "Initech Rollout",
+          "Active",
+          "2026-07-22"
+        ],
+        [
+          "PRJ-104",
+          "Umbrella Training",
+          "Completed",
+          "2026-04-10"
+        ]
+      ]
+    },
+    {
+      "id": "task",
+      "label": "Task",
+      "source": "pm",
+      "x": 1200,
+      "y": 500,
+      "r": 48,
+      "table": "pm_tasks",
+      "entityType": "Engagement",
+      "records": "22,845",
+      "description": "Individual work items tracked inside delivery projects.",
+      "schema": [
+        {
+          "name": "task_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "task_name",
+          "type": "Text"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "priority",
+          "type": "Text"
+        },
+        {
+          "name": "due_date",
+          "type": "Date"
+        },
+        {
+          "name": "completion_percentage",
+          "type": "Number"
+        },
+        {
+          "name": "project_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "milestone_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "TSK-5501",
+          "Configure SSO",
+          "In Progress",
+          "High"
+        ],
+        [
+          "TSK-5502",
+          "Migrate legacy data",
+          "Open",
+          "High"
+        ],
+        [
+          "TSK-5503",
+          "UAT sign-off",
+          "Completed",
+          "Medium"
+        ],
+        [
+          "TSK-5504",
+          "Train support team",
+          "Open",
+          "Low"
+        ]
+      ]
+    },
+    {
+      "id": "bug",
+      "label": "Bug",
+      "source": "pm",
+      "x": 1390,
+      "y": 660,
+      "r": 46,
+      "table": "pm_bugs",
+      "entityType": "Engagement",
+      "records": "3,764",
+      "description": "Defects tracked against projects, with severity and classification.",
+      "schema": [
+        {
+          "name": "bug_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "bug_title",
+          "type": "Text"
+        },
+        {
+          "name": "severity",
+          "type": "Text"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "classification",
+          "type": "Text"
+        },
+        {
+          "name": "project_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "milestone_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "assignee_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "BUG-201",
+          "Export fails for large CSV",
+          "Critical",
+          "Open"
+        ],
+        [
+          "BUG-202",
+          "Chart tooltip truncated",
+          "Minor",
+          "In Progress"
+        ],
+        [
+          "BUG-203",
+          "SSO loop on Safari",
+          "Blocker",
+          "Resolved"
+        ],
+        [
+          "BUG-204",
+          "Slow dashboard load",
+          "Major",
+          "Open"
+        ]
+      ]
+    },
+    {
+      "id": "milestone",
+      "label": "Milestone",
+      "source": "pm",
+      "x": 1150,
+      "y": 790,
+      "r": 46,
+      "table": "pm_milestones",
+      "entityType": "Engagement",
+      "records": "3,418",
+      "description": "Checkpoint milestones that structure project delivery timelines.",
+      "schema": [
+        {
+          "name": "milestone_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "milestone_name",
+          "type": "Text"
+        },
+        {
+          "name": "start_date",
+          "type": "Date"
+        },
+        {
+          "name": "end_date",
+          "type": "Date"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "project_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "MIL-201",
+          "Discovery Complete",
+          "2026-06-15",
+          "Completed"
+        ],
+        [
+          "MIL-202",
+          "UAT Start",
+          "2026-08-01",
+          "Completed"
+        ],
+        [
+          "MIL-203",
+          "Go-Live",
+          "2026-10-15",
+          "At Risk"
+        ],
+        [
+          "MIL-204",
+          "Handover",
+          "2026-11-01",
+          "Open"
+        ]
+      ]
+    },
+    {
+      "id": "timesheet",
+      "label": "Timesheet",
+      "source": "pm",
+      "x": 920,
+      "y": 860,
+      "r": 46,
+      "table": "pm_timesheets",
+      "tables": [
+        "pm_timesheets",
+        "helpdesk_time_entry"
+      ],
+      "entityType": "Engagement",
+      "records": "39,113",
+      "description": "Hours logged by team members against project tasks and Desk tickets.",
+      "schema": [
+        {
+          "name": "timesheet_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "date",
+          "type": "Date"
+        },
+        {
+          "name": "hours",
+          "type": "Number"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "task_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "member_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "cost",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "TS-8801",
+          "2026-09-21",
+          "6.5",
+          "Approved"
+        ],
+        [
+          "TS-8802",
+          "2026-09-21",
+          "3",
+          "Submitted"
+        ],
+        [
+          "TS-8803",
+          "2026-09-22",
+          "8",
+          "Approved"
+        ],
+        [
+          "TS-8804",
+          "2026-09-23",
+          "4.5",
+          "Approved"
+        ]
+      ]
+    },
+    {
+      "id": "member",
+      "label": "Team Member",
+      "source": "crm",
+      "x": 1340,
+      "y": 110,
+      "r": 48,
+      "table": "crm_users",
+      "tables": [
+        "crm_users",
+        "helpdesk_agents",
+        "pm_users"
+      ],
+      "entityType": "Profile",
+      "records": "420",
+      "description": "People who work for us — CRM users, Desk agents, and Projects users in one profile.",
+      "schema": [
+        {
+          "name": "member_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "member_name",
+          "type": "Text"
+        },
+        {
+          "name": "email",
+          "type": "Text"
+        },
+        {
+          "name": "role",
+          "type": "Text"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        }
+      ],
+      "preview": [
+        [
+          "REP-11",
+          "Alicia Gomez",
+          "alicia.gomez@zylker.com",
+          "Account Executive"
+        ],
+        [
+          "REP-12",
+          "Brian Holt",
+          "brian.holt@zylker.com",
+          "Sales Manager"
+        ],
+        [
+          "AGT-01",
+          "Rachel Kim",
+          "rachel.kim@zylker.com",
+          "Support Agent"
+        ],
+        [
+          "MEM-31",
+          "Priya Nair",
+          "priya.nair@zylker.com",
+          "Consultant"
+        ]
+      ]
+    },
+    {
+      "id": "fp_location",
+      "label": "Store",
+      "source": "sapmm",
+      "x": 380,
+      "y": 540,
+      "r": 56,
+      "table": "sap_sap_t001w",
+      "entityType": "Profile",
+      "records": "20",
+      "description": "FinePick stores and distribution centres — the SAP plant master (T001W), matched to POS store codes and OMS fulfilment stores — hub of the retail supply chain.",
+      "schema": [
+        {
+          "name": "store_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "location_name",
+          "type": "Text"
+        },
+        {
+          "name": "location_type",
+          "type": "Text"
+        },
+        {
+          "name": "city",
+          "type": "Text"
+        },
+        {
+          "name": "country",
+          "type": "Text"
+        },
+        {
+          "name": "market_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "open_date",
+          "type": "Date"
+        },
+        {
+          "name": "selling_sq_ft",
+          "type": "Number"
+        },
+        {
+          "name": "automation_level",
+          "type": "Text"
+        }
+      ],
+      "preview": [
+        [
+          "DC01",
+          "FinePick DC Dallas",
+          "DC",
+          "Dallas",
+          "US"
+        ],
+        [
+          "ST01",
+          "FinePick Austin",
+          "STORE",
+          "Austin",
+          "US"
+        ],
+        [
+          "ST04",
+          "FinePick Miami",
+          "STORE",
+          "Miami",
+          "US"
+        ],
+        [
+          "ST14",
+          "FinePick Seattle",
+          "STORE",
+          "Seattle",
+          "US"
+        ],
+        [
+          "ST01",
+          "FinePick Austin",
+          "STORE",
+          "Austin",
+          "US",
+          "MKT-S",
+          "2011-03-05",
+          "42,000",
+          "Manual"
+        ]
+      ]
+    },
+    {
+      "id": "fp_item",
+      "label": "Item",
+      "source": "sapmm",
+      "x": 600,
+      "y": 300,
+      "r": 56,
+      "table": "sap_sap_mara",
+      "tables": [
+        "sap_sap_mara",
+        "sap_sap_makt"
+      ],
+      "entityType": "Profile",
+      "records": "20",
+      "description": "Grocery and produce articles from the SAP material master (MARA) with English descriptions stitched from MAKT — matched to POS sale lines by UPC and online order lines by SKU.",
+      "schema": [
+        {
+          "name": "item_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "item_name",
+          "type": "Text"
+        },
+        {
+          "name": "gtin",
+          "type": "Text"
+        },
+        {
+          "name": "uom",
+          "type": "Text"
+        },
+        {
+          "name": "shelf_life_days",
+          "type": "Number"
+        },
+        {
+          "name": "category",
+          "type": "Text"
+        },
+        {
+          "name": "retail_price",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "100123",
+          "Organic Bananas 1kg",
+          "0400011200011",
+          "KG",
+          "5"
+        ],
+        [
+          "100124",
+          "Hass Avocado 4ct",
+          "0400011200028",
+          "EA",
+          "7"
+        ],
+        [
+          "100135",
+          "Whole Milk 1gal",
+          "0400011203104",
+          "EA",
+          "10"
+        ],
+        [
+          "100141",
+          "Sourdough Loaf",
+          "0400011204415",
+          "EA",
+          "3"
+        ],
+        [
+          "ITM-1042",
+          "Organic bananas 1kg",
+          "040234510428",
+          "EA",
+          "5",
+          "Produce",
+          "$2.49"
+        ]
+      ]
+    },
+    {
+      "id": "fp_supplier",
+      "label": "Supplier",
+      "source": "sapmm",
+      "x": 120,
+      "y": 180,
+      "r": 50,
+      "table": "sap_sap_lfa1",
+      "entityType": "Profile",
+      "records": "15",
+      "description": "Produce and grocery vendors from the SAP vendor master (LFA1), matched to supplier codes in the Azure ASN feed.",
+      "schema": [
+        {
+          "name": "supplier_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "supplier_name",
+          "type": "Text"
+        },
+        {
+          "name": "country",
+          "type": "Text"
+        },
+        {
+          "name": "payment_terms",
+          "type": "Text"
+        },
+        {
+          "name": "supplier_tier",
+          "type": "Text"
+        },
+        {
+          "name": "org_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "500100",
+          "FreshFarms Co",
+          "US",
+          "NT30"
+        ],
+        [
+          "500101",
+          "Valley Produce Group",
+          "US",
+          "NT30"
+        ],
+        [
+          "500102",
+          "SunOrchard Citrus",
+          "US",
+          "NT45"
+        ],
+        [
+          "500103",
+          "Pacific Dairy Farms",
+          "US",
+          "NT15"
+        ],
+        [
+          "SUP-014",
+          "Rio Grande Produce",
+          "US",
+          "Net 30",
+          "Tier 1"
+        ]
+      ]
+    },
+    {
+      "id": "fp_customer",
+      "label": "Customer",
+      "source": "crm",
+      "x": 1130,
+      "y": 700,
+      "r": 58,
+      "table": "crm_contacts",
+      "entityType": "Profile",
+      "records": "4,812",
+      "description": "FinePick shoppers and loyalty members, sourced from Zoho CRM contacts and unified with app users, POS loyalty IDs, and HubSpot contacts — hub of the demand side of the model.",
+      "schema": [
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "full_name",
+          "type": "Text"
+        },
+        {
+          "name": "email",
+          "type": "Text"
+        },
+        {
+          "name": "phone",
+          "type": "Text"
+        },
+        {
+          "name": "signup_date",
+          "type": "Date"
+        },
+        {
+          "name": "home_location_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "CONT-501",
+          "Sarah Chen",
+          "sarah.chen@mail.com",
+          "+1 415 555 0132",
+          "2025-11-03"
+        ],
+        [
+          "CONT-502",
+          "Mark Doyle",
+          "mark.d@mail.com",
+          "+1 206 555 0118",
+          "2025-12-19"
+        ],
+        [
+          "CONT-503",
+          "Priya Nair",
+          "priya.n@mail.com",
+          "+1 512 555 0177",
+          "2026-02-08"
+        ],
+        [
+          "CONT-504",
+          "Tom Alvarez",
+          "t.alvarez@mail.com",
+          "+1 305 555 0141",
+          "2026-04-27"
+        ],
+        [
+          "C-10042",
+          "Maya Torres",
+          "maya.t@example.com",
+          "+1 512 555 0134",
+          "2021-02-11",
+          "ST01"
+        ]
+      ]
+    },
+    {
+      "id": "fp_club_membership",
+      "label": "Loyalty",
+      "source": "crm",
+      "x": 1360,
+      "y": 800,
+      "r": 46,
+      "table": "crm_crm_club_memberships",
+      "entityType": "Engagement",
+      "records": "1,936",
+      "description": "Paid FinePick Club memberships held by customers, tracked in CRM.",
+      "schema": [
+        {
+          "name": "membership_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "membership_type",
+          "type": "Text"
+        },
+        {
+          "name": "start_date",
+          "type": "Date"
+        },
+        {
+          "name": "expiry_date",
+          "type": "Date"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "annual_fee",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "MEM-0001",
+          "CONT-501",
+          "Premium",
+          "2025-01-15",
+          "2026-01-15",
+          "Active",
+          "99"
+        ],
+        [
+          "MEM-0002",
+          "CONT-502",
+          "Standard",
+          "2025-06-01",
+          "2026-06-01",
+          "Active",
+          "49"
+        ],
+        [
+          "MEM-0003",
+          "CONT-503",
+          "Premium",
+          "2024-11-20",
+          "2025-11-20",
+          "Expired",
+          "99"
+        ],
+        [
+          "MEM-0004",
+          "CONT-504",
+          "Standard",
+          "2026-03-10",
+          "2027-03-10",
+          "Active",
+          "49"
+        ]
+      ]
+    },
+    {
+      "id": "fp_pos_transaction",
+      "label": "POS Transaction",
+      "source": "sf",
+      "x": 640,
+      "y": 560,
+      "r": 52,
+      "table": "sf_sf_pos_transaction_header",
+      "entityType": "Engagement",
+      "records": "38,400",
+      "description": "Store checkouts from the Snowflake POS feed — one header per basket with tender rows stitched in, linked to store and loyalty customer.",
+      "schema": [
+        {
+          "name": "transaction_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "location_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "transaction_ts",
+          "type": "DateTime"
+        },
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "channel",
+          "type": "Text"
+        },
+        {
+          "name": "total_amount",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "TXN-00001",
+          "ST04",
+          "2026-09-28 17:42:11",
+          "CONT-501",
+          "STORE",
+          "86.40"
+        ],
+        [
+          "TXN-00002",
+          "ST01",
+          "2026-09-28 18:03:55",
+          "",
+          "STORE",
+          "24.10"
+        ],
+        [
+          "TXN-00003",
+          "ST14",
+          "2026-09-29 09:15:40",
+          "CONT-503",
+          "STORE",
+          "142.75"
+        ],
+        [
+          "TXN-00004",
+          "ST04",
+          "2026-09-29 10:27:02",
+          "CONT-502",
+          "STORE",
+          "58.20"
+        ]
+      ]
+    },
+    {
+      "id": "fp_pos_transaction_line",
+      "label": "POS Transaction Line",
+      "source": "sf",
+      "x": 900,
+      "y": 540,
+      "r": 50,
+      "table": "sf_sf_pos_transaction_line",
+      "entityType": "Engagement",
+      "records": "96,420",
+      "description": "Individual basket lines from the Snowflake POS feed, with item, promotion, quantities, and net amounts.",
+      "schema": [
+        {
+          "name": "line_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "transaction_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "item_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "promo_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "qty",
+          "type": "Number"
+        },
+        {
+          "name": "unit_price",
+          "type": "Currency"
+        },
+        {
+          "name": "discount_amt",
+          "type": "Currency"
+        },
+        {
+          "name": "net_amount",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "TXN-00001-001",
+          "TXN-00001",
+          "100123",
+          "PROMO10",
+          "2",
+          "3.99",
+          "0.80",
+          "7.18"
+        ],
+        [
+          "TXN-00001-002",
+          "TXN-00001",
+          "100135",
+          "",
+          "1",
+          "5.49",
+          "0.00",
+          "5.49"
+        ],
+        [
+          "TXN-00002-001",
+          "TXN-00002",
+          "100141",
+          "",
+          "3",
+          "4.25",
+          "0.00",
+          "12.75"
+        ],
+        [
+          "TXN-00003-001",
+          "TXN-00003",
+          "100124",
+          "PROMO10",
+          "4",
+          "6.99",
+          "4.20",
+          "23.76"
+        ]
+      ]
+    },
+    {
+      "id": "fp_promotion",
+      "label": "Promotion",
+      "source": "sf",
+      "x": 1120,
+      "y": 320,
+      "r": 48,
+      "table": "sf_sf_pos_promotion",
+      "entityType": "Engagement",
+      "records": "8",
+      "description": "Price promotions and vendor-funded offers synced from the POS promotion feed, matched to HubSpot campaigns by promo code.",
+      "schema": [
+        {
+          "name": "promo_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "promo_name",
+          "type": "Text"
+        },
+        {
+          "name": "promo_type",
+          "type": "Text"
+        },
+        {
+          "name": "discount_pct",
+          "type": "Number"
+        },
+        {
+          "name": "start_date",
+          "type": "Date"
+        },
+        {
+          "name": "end_date",
+          "type": "Date"
+        },
+        {
+          "name": "supplier_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "PROMO10",
+          "Citrus Fest",
+          "Vendor",
+          "15",
+          "2026-09-01",
+          "2026-09-30",
+          "500102"
+        ],
+        [
+          "PROMO20",
+          "Dairy Week",
+          "Vendor",
+          "10",
+          "2026-09-07",
+          "2026-09-13",
+          "500103"
+        ],
+        [
+          "PROMO30",
+          "Back to School",
+          "Retail",
+          "5",
+          "2026-08-15",
+          "2026-09-15",
+          "500100"
+        ],
+        [
+          "PROMO40",
+          "Organic Harvest",
+          "Vendor",
+          "20",
+          "2026-10-01",
+          "2026-10-31",
+          "500101"
+        ]
+      ]
+    },
+    {
+      "id": "fp_campaign",
+      "label": "Campaign",
+      "source": "hs",
+      "x": 1330,
+      "y": 190,
+      "r": 46,
+      "table": "hs_hs_campaigns",
+      "tables": [
+        "hs_hs_campaigns",
+        "hs_hs_marketing_emails"
+      ],
+      "entityType": "Engagement",
+      "records": "8",
+      "description": "HubSpot marketing campaigns that promote offers, with the channel stitched from marketing emails.",
+      "schema": [
+        {
+          "name": "campaign_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "campaign_name",
+          "type": "Text"
+        },
+        {
+          "name": "channel",
+          "type": "Text"
+        },
+        {
+          "name": "promo_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "start_date",
+          "type": "Date"
+        },
+        {
+          "name": "end_date",
+          "type": "Date"
+        },
+        {
+          "name": "budget",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "CAMP-HS-01",
+          "Fall Fresh Picks",
+          "Email",
+          "PROMO10",
+          "2026-09-05",
+          "2026-10-05",
+          "12000"
+        ],
+        [
+          "CAMP-HS-02",
+          "Dairy Week Blast",
+          "Email",
+          "PROMO20",
+          "2026-09-06",
+          "2026-09-13",
+          "6500"
+        ],
+        [
+          "CAMP-HS-03",
+          "Club Member Perks",
+          "Social",
+          "",
+          "2026-09-01",
+          "2026-12-31",
+          "20000"
+        ],
+        [
+          "CAMP-HS-04",
+          "Organic Harvest Launch",
+          "Email",
+          "PROMO40",
+          "2026-10-01",
+          "2026-10-31",
+          "9800"
+        ]
+      ]
+    },
+    {
+      "id": "fp_online_order",
+      "label": "Online Order",
+      "source": "az",
+      "x": 900,
+      "y": 810,
+      "r": 50,
+      "table": "az_az_oms_orders",
+      "tables": [
+        "az_az_oms_orders",
+        "az_az_oms_fulfillment_events"
+      ],
+      "entityType": "Engagement",
+      "records": "12,640",
+      "description": "App and web orders from the Azure OMS, fulfilled from a store for pickup or delivery — with order lines and app-user identity stitched in.",
+      "schema": [
+        {
+          "name": "online_order_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "fulfill_location_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "order_ts",
+          "type": "DateTime"
+        },
+        {
+          "name": "fulfillment_type",
+          "type": "Text"
+        },
+        {
+          "name": "order_value",
+          "type": "Currency"
+        },
+        {
+          "name": "delivery_cost",
+          "type": "Currency"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        }
+      ],
+      "preview": [
+        [
+          "OO-70001",
+          "CONT-502",
+          "ST01",
+          "2026-10-01 09:12:00",
+          "Pickup",
+          "112.30",
+          "0.00",
+          "Delivered"
+        ],
+        [
+          "OO-70002",
+          "CONT-501",
+          "ST04",
+          "2026-10-01 11:40:00",
+          "Delivery",
+          "64.90",
+          "4.99",
+          "Delivered"
+        ],
+        [
+          "OO-70003",
+          "CONT-504",
+          "ST14",
+          "2026-10-02 08:05:00",
+          "Pickup",
+          "38.25",
+          "0.00",
+          "Ready"
+        ],
+        [
+          "OO-70004",
+          "CONT-503",
+          "ST01",
+          "2026-10-02 12:55:00",
+          "Delivery",
+          "150.00",
+          "4.99",
+          "Placed"
+        ]
+      ]
+    },
+    {
+      "id": "fp_support_ticket",
+      "label": "Support Ticket",
+      "source": "helpdesk",
+      "x": 620,
+      "y": 800,
+      "r": 50,
+      "table": "helpdesk_tickets",
+      "tables": [
+        "helpdesk_tickets",
+        "helpdesk_desk_customer_happiness"
+      ],
+      "entityType": "Engagement",
+      "records": "3,205",
+      "description": "Customer complaints and quality issues from Zoho Desk, enriched with CSAT happiness ratings.",
+      "schema": [
+        {
+          "name": "ticket_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "subject",
+          "type": "Text"
+        },
+        {
+          "name": "customer_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "category",
+          "type": "Text"
+        },
+        {
+          "name": "priority",
+          "type": "Text"
+        },
+        {
+          "name": "status",
+          "type": "Text"
+        },
+        {
+          "name": "channel",
+          "type": "Text"
+        },
+        {
+          "name": "created_ts",
+          "type": "DateTime"
+        },
+        {
+          "name": "happiness_rating",
+          "type": "Number"
+        },
+        {
+          "name": "location_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "TCK-9001",
+          "Spoiled milk in delivery",
+          "CONT-503",
+          "Quality",
+          "High",
+          "Resolved",
+          "App",
+          "2026-09-12 08:31:00",
+          "4"
+        ],
+        [
+          "TCK-9002",
+          "Missing club discount",
+          "CONT-501",
+          "Pricing",
+          "Medium",
+          "Closed",
+          "Email",
+          "2026-09-15 14:02:00",
+          "5"
+        ],
+        [
+          "TCK-9003",
+          "Wrong item substituted",
+          "CONT-502",
+          "Order",
+          "High",
+          "Open",
+          "App",
+          "2026-10-01 19:44:00",
+          ""
+        ],
+        [
+          "TCK-9004",
+          "Store restroom cleanliness",
+          "CONT-504",
+          "Store",
+          "Low",
+          "Open",
+          "Phone",
+          "2026-10-03 10:20:00",
+          ""
+        ],
+        [
+          "T-78451",
+          "Spoiled milk delivery",
+          "C-10042",
+          "Quality",
+          "High",
+          "Open",
+          "App",
+          "2026-10-20 09:41",
+          "Bad",
+          "ST01"
+        ]
+      ]
+    },
+    {
+      "id": "fp_purchase_order",
+      "label": "Purchase Order",
+      "source": "sapmm",
+      "x": 350,
+      "y": 110,
+      "r": 52,
+      "table": "sap_sap_ekko",
+      "entityType": "Engagement",
+      "records": "640",
+      "description": "Replenishment purchase orders raised in SAP MM against suppliers, destined for a DC or store.",
+      "schema": [
+        {
+          "name": "po_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "supplier_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "dest_location_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "order_date",
+          "type": "Date"
+        },
+        {
+          "name": "order_type",
+          "type": "Text"
+        }
+      ],
+      "preview": [
+        [
+          "4500000101",
+          "500100",
+          "DC01",
+          "2026-09-20",
+          "NB"
+        ],
+        [
+          "4500000102",
+          "500102",
+          "DC02",
+          "2026-09-21",
+          "NB"
+        ],
+        [
+          "4500000103",
+          "500103",
+          "DC01",
+          "2026-09-24",
+          "UB"
+        ],
+        [
+          "4500000104",
+          "500101",
+          "DC02",
+          "2026-09-28",
+          "NB"
+        ]
+      ]
+    },
+    {
+      "id": "fp_purchase_order_line",
+      "label": "PO Line",
+      "source": "sapmm",
+      "x": 590,
+      "y": 80,
+      "r": 48,
+      "table": "sap_sap_ekpo",
+      "entityType": "Engagement",
+      "records": "2,418",
+      "description": "Items, quantities, and negotiated costs on each purchase order (EKPO).",
+      "schema": [
+        {
+          "name": "po_line_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "po_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "item_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "ordered_qty",
+          "type": "Number"
+        },
+        {
+          "name": "unit_cost",
+          "type": "Currency"
+        },
+        {
+          "name": "delivery_date",
+          "type": "Date"
+        }
+      ],
+      "preview": [
+        [
+          "4500000101-00010",
+          "4500000101",
+          "100123",
+          "120",
+          "2.10",
+          "2026-09-27"
+        ],
+        [
+          "4500000101-00020",
+          "4500000101",
+          "100124",
+          "80",
+          "4.60",
+          "2026-09-27"
+        ],
+        [
+          "4500000102-00010",
+          "4500000102",
+          "100135",
+          "200",
+          "3.15",
+          "2026-09-29"
+        ],
+        [
+          "4500000103-00010",
+          "4500000103",
+          "100141",
+          "150",
+          "1.85",
+          "2026-10-01"
+        ]
+      ]
+    },
+    {
+      "id": "fp_lot",
+      "label": "Lot",
+      "source": "sapmm",
+      "x": 350,
+      "y": 300,
+      "r": 48,
+      "table": "sap_sap_mch1",
+      "entityType": "Profile",
+      "records": "1,140",
+      "description": "Batch / lot traceability for fresh items (MCH1) — supplier lot, pack date, and expiry.",
+      "schema": [
+        {
+          "name": "lot_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "item_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "supplier_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "lot_number",
+          "type": "Text"
+        },
+        {
+          "name": "pack_date",
+          "type": "Date"
+        },
+        {
+          "name": "expiry_date",
+          "type": "Date"
+        },
+        {
+          "name": "country_of_origin",
+          "type": "Text"
+        }
+      ],
+      "preview": [
+        [
+          "LOT-0001",
+          "100123",
+          "500100",
+          "FF-0922-A",
+          "2026-09-22",
+          "2026-10-02",
+          "MX"
+        ],
+        [
+          "LOT-0002",
+          "100124",
+          "500101",
+          "VP-0923-C",
+          "2026-09-23",
+          "2026-10-05",
+          "US"
+        ],
+        [
+          "LOT-0003",
+          "100135",
+          "500103",
+          "PD-0924-1",
+          "2026-09-24",
+          "2026-10-10",
+          "US"
+        ],
+        [
+          "LOT-0004",
+          "100123",
+          "500100",
+          "FF-0926-B",
+          "2026-09-26",
+          "2026-10-06",
+          "EC"
+        ]
+      ]
+    },
+    {
+      "id": "fp_inventory_daily",
+      "label": "Inventory Snapshot",
+      "source": "sapmm",
+      "x": 120,
+      "y": 420,
+      "r": 48,
+      "table": "sap_sap_mchb",
+      "entityType": "Engagement",
+      "records": "18,200",
+      "description": "Daily batch-level stock per location (MCHB) — on-hand, reserved, and on-order quantities.",
+      "schema": [
+        {
+          "name": "snapshot_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "location_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "item_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "lot_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "on_hand_qty",
+          "type": "Number"
+        },
+        {
+          "name": "reserved_qty",
+          "type": "Number"
+        },
+        {
+          "name": "on_order_qty",
+          "type": "Number"
+        }
+      ],
+      "preview": [
+        [
+          "SNP-00001",
+          "ST01",
+          "100123",
+          "LOT-0001",
+          "84",
+          "6",
+          "120"
+        ],
+        [
+          "SNP-00002",
+          "ST01",
+          "100135",
+          "LOT-0003",
+          "42",
+          "3",
+          "0"
+        ],
+        [
+          "SNP-00003",
+          "DC01",
+          "100124",
+          "LOT-0002",
+          "960",
+          "120",
+          "400"
+        ],
+        [
+          "SNP-00004",
+          "ST04",
+          "100141",
+          "LOT-0004",
+          "28",
+          "2",
+          "60"
+        ]
+      ]
+    },
+    {
+      "id": "fp_supplier_invoice_line",
+      "label": "Supplier Invoice Line",
+      "source": "sapfi",
+      "x": 850,
+      "y": 80,
+      "r": 48,
+      "table": "sap_sap_rseg",
+      "tables": [
+        "sap_sap_rseg",
+        "sap_sap_rbkp"
+      ],
+      "entityType": "Engagement",
+      "records": "2,204",
+      "description": "Supplier invoice lines (RSEG) with header data stitched from RBKP — matched back to PO lines for three-way match.",
+      "schema": [
+        {
+          "name": "invoice_line_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "invoice_number",
+          "type": "Text"
+        },
+        {
+          "name": "supplier_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "po_line_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "item_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "billed_qty",
+          "type": "Number"
+        },
+        {
+          "name": "billed_amount",
+          "type": "Currency"
+        },
+        {
+          "name": "invoice_date",
+          "type": "Date"
+        }
+      ],
+      "preview": [
+        [
+          "5100000101-00001",
+          "5100000101",
+          "500100",
+          "4500000101-00010",
+          "100123",
+          "120",
+          "252.00",
+          "2026-09-29"
+        ],
+        [
+          "5100000101-00002",
+          "5100000101",
+          "500100",
+          "4500000101-00020",
+          "100124",
+          "80",
+          "368.00",
+          "2026-09-29"
+        ],
+        [
+          "5100000102-00001",
+          "5100000102",
+          "500102",
+          "4500000102-00010",
+          "100135",
+          "200",
+          "630.00",
+          "2026-10-01"
+        ],
+        [
+          "5100000103-00001",
+          "5100000103",
+          "500103",
+          "4500000103-00010",
+          "100141",
+          "150",
+          "277.50",
+          "2026-10-03"
+        ]
+      ]
+    },
+    {
+      "id": "fp_organization",
+      "label": "Organization",
+      "family": "finepick",
+      "source": "sapfi",
+      "x": 750,
+      "y": 430,
+      "r": 64,
+      "table": "sap_sap_acdoca",
+      "tables": [
+        "sap_sap_acdoca",
+        "sap_sap_t001w"
+      ],
+      "entityType": "Profile",
+      "records": "1",
+      "description": "FinePick Retail as a company — the organization every location, sale, and P&L line ultimately rolls up to. Corporate attributes and headline measures for company-level \"how is FinePick doing\" questions.",
+      "schema": [
+        {
+          "name": "org_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "org_name",
+          "type": "Text"
+        },
+        {
+          "name": "legal_name",
+          "type": "Text"
+        },
+        {
+          "name": "industry",
+          "type": "Text"
+        },
+        {
+          "name": "hq_city",
+          "type": "Text"
+        },
+        {
+          "name": "hq_country",
+          "type": "Text"
+        },
+        {
+          "name": "founded_year",
+          "type": "Number"
+        },
+        {
+          "name": "employee_count",
+          "type": "Number"
+        },
+        {
+          "name": "store_count",
+          "type": "Number"
+        },
+        {
+          "name": "website",
+          "type": "Text"
+        },
+        {
+          "name": "fy_revenue",
+          "type": "Currency"
+        },
+        {
+          "name": "fy_gross_margin_pct",
+          "type": "Number"
+        }
+      ],
+      "preview": [
+        [
+          "ORG1",
+          "FinePick Retail",
+          "FinePick Retail Ltd",
+          "Grocery retail",
+          "Austin",
+          "US",
+          "2009",
+          "1,850",
+          "19",
+          "finepick.com",
+          "$412M",
+          "28.4%"
+        ]
+      ]
+    },
+    {
+      "id": "fp_market",
+      "label": "Market",
+      "family": "finepick",
+      "source": "sapmm",
+      "x": 210,
+      "y": 430,
+      "r": 46,
+      "table": "sap_sap_t001w",
+      "entityType": "Profile",
+      "records": "4",
+      "description": "Regional markets FinePick stores and DCs are grouped into — derived from the SAP plant regions (T001W REGIO), giving company roll-ups between Location and Organization.",
+      "schema": [
+        {
+          "name": "market_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "market_name",
+          "type": "Text"
+        },
+        {
+          "name": "region_name",
+          "type": "Text"
+        },
+        {
+          "name": "regional_cfo",
+          "type": "Text"
+        },
+        {
+          "name": "org_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "MKT-S",
+          "South",
+          "US South",
+          "R. Alvarez"
+        ],
+        [
+          "MKT-W",
+          "West",
+          "US West",
+          "D. Kim"
+        ],
+        [
+          "MKT-NE",
+          "Northeast",
+          "US Northeast",
+          "S. Osei"
+        ]
+      ]
+    },
+    {
+      "id": "fp_gl_account",
+      "label": "GL Account",
+      "family": "finepick",
+      "source": "sapfi",
+      "x": 620,
+      "y": 150,
+      "r": 44,
+      "table": "sap_sap_ska1",
+      "entityType": "Profile",
+      "records": "48",
+      "description": "Chart of accounts (SAP SKA1) — revenue, COGS, shrink, labor and store-cost accounts that classify every P&L line.",
+      "schema": [
+        {
+          "name": "gl_account_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "account_name",
+          "type": "Text"
+        },
+        {
+          "name": "statement",
+          "type": "Text"
+        },
+        {
+          "name": "pl_line",
+          "type": "Text"
+        },
+        {
+          "name": "is_four_wall",
+          "type": "Boolean"
+        }
+      ],
+      "preview": [
+        [
+          "400100",
+          "Retail sales revenue",
+          "P&L",
+          "Revenue",
+          "false"
+        ],
+        [
+          "500200",
+          "Cost of goods sold",
+          "P&L",
+          "COGS",
+          "false"
+        ],
+        [
+          "610400",
+          "Store labor",
+          "P&L",
+          "Store costs",
+          "true"
+        ]
+      ]
+    },
+    {
+      "id": "fp_pl_line",
+      "label": "P&L Line",
+      "family": "finepick",
+      "source": "sapfi",
+      "x": 870,
+      "y": 170,
+      "r": 48,
+      "table": "sap_sap_acdoca",
+      "tables": [
+        "sap_sap_acdoca",
+        "sap_sap_acdocp"
+      ],
+      "entityType": "Engagement",
+      "records": "18,240",
+      "description": "Company profit-and-loss facts by GL account, location and fiscal period (SAP ACDOCA actuals + ACDOCP plan) — the source of company-level revenue, margin and cost answers.",
+      "schema": [
+        {
+          "name": "pl_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "gl_account_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "location_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "fiscal_year",
+          "type": "Number"
+        },
+        {
+          "name": "fiscal_period",
+          "type": "Text"
+        },
+        {
+          "name": "cost_center",
+          "type": "Text"
+        },
+        {
+          "name": "scenario",
+          "type": "Text"
+        },
+        {
+          "name": "amount",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "PL-104231",
+          "400100",
+          "ST01",
+          "2026",
+          "P09",
+          "CC-ST01",
+          "ACTUAL",
+          "$1,284,300"
+        ],
+        [
+          "PL-104240",
+          "500200",
+          "ST01",
+          "2026",
+          "P09",
+          "CC-ST01",
+          "ACTUAL",
+          "$-922,150"
+        ],
+        [
+          "PL-104455",
+          "400100",
+          "DC01",
+          "2026",
+          "P09",
+          "CC-DC01",
+          "PLAN",
+          "$2,010,000"
+        ]
+      ]
+    },
+    {
+      "id": "fp_associate",
+      "label": "Associate",
+      "family": "finepick",
+      "source": "sapmm",
+      "x": 380,
+      "y": 760,
+      "r": 46,
+      "table": "sap_sap_matdoc",
+      "entityType": "Profile",
+      "records": "1,850",
+      "description": "FinePick store and DC workforce — the company’s employees by role, work area and home location. Seeded as reference data; HR-system feed is a planned source.",
+      "schema": [
+        {
+          "name": "associate_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "location_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "job_role",
+          "type": "Text"
+        },
+        {
+          "name": "work_area",
+          "type": "Text"
+        },
+        {
+          "name": "hire_date",
+          "type": "Date"
+        },
+        {
+          "name": "employment_status",
+          "type": "Text"
+        },
+        {
+          "name": "org_id",
+          "type": "Text",
+          "key": "FK"
+        }
+      ],
+      "preview": [
+        [
+          "A-10294",
+          "ST01",
+          "Store manager",
+          "Front end",
+          "2019-04-15",
+          "Active"
+        ],
+        [
+          "A-20931",
+          "DC01",
+          "Picker",
+          "Ambient",
+          "2023-09-01",
+          "Active"
+        ],
+        [
+          "A-31108",
+          "ST04",
+          "Receiver",
+          "Backroom",
+          "2021-06-20",
+          "Active"
+        ]
+      ],
+      "tables": [
+        "sap_sap_matdoc",
+        "sap_sap_ewm_ordim_c"
+      ]
+    },
+    {
+      "id": "fp_shift_labor",
+      "label": "Shift Labor",
+      "family": "finepick",
+      "source": "sapmm",
+      "x": 180,
+      "y": 640,
+      "r": 44,
+      "table": "sap_sap_ewm_ordim_c",
+      "entityType": "Engagement",
+      "records": "96,400",
+      "description": "Daily scheduled vs actual labor per associate and location — hours, overtime and labor cost that feed the four-wall P&L.",
+      "schema": [
+        {
+          "name": "shift_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "associate_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "location_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "work_date",
+          "type": "Date"
+        },
+        {
+          "name": "work_area",
+          "type": "Text"
+        },
+        {
+          "name": "hours_worked",
+          "type": "Number"
+        },
+        {
+          "name": "overtime_hours",
+          "type": "Number"
+        },
+        {
+          "name": "labor_cost",
+          "type": "Currency"
+        }
+      ],
+      "preview": [
+        [
+          "SH-88412",
+          "A-20931",
+          "DC01",
+          "2026-10-21",
+          "Ambient",
+          "8.0",
+          "0.5",
+          "$156.00"
+        ],
+        [
+          "SH-88420",
+          "A-10294",
+          "ST01",
+          "2026-10-21",
+          "Front end",
+          "8.0",
+          "0",
+          "$188.00"
+        ]
+      ],
+      "tables": [
+        "sap_sap_ewm_ordim_c",
+        "sap_sap_matdoc"
+      ]
+    },
+    {
+      "id": "fp_return",
+      "label": "Return",
+      "family": "finepick",
+      "source": "sf",
+      "x": 980,
+      "y": 620,
+      "r": 42,
+      "table": "sf_sf_pos_tender",
+      "entityType": "Engagement",
+      "records": "7,930",
+      "description": "In-store returns against POS transactions — refund amount, reason and condition, linked back to the original sale, item and lot.",
+      "schema": [
+        {
+          "name": "return_id",
+          "type": "Text",
+          "key": "PK"
+        },
+        {
+          "name": "transaction_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "item_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "lot_id",
+          "type": "Text",
+          "key": "FK"
+        },
+        {
+          "name": "return_ts",
+          "type": "DateTime"
+        },
+        {
+          "name": "qty",
+          "type": "Number"
+        },
+        {
+          "name": "refund_amount",
+          "type": "Currency"
+        },
+        {
+          "name": "reason",
+          "type": "Text"
+        }
+      ],
+      "preview": [
+        [
+          "RT-55210",
+          "TXN-90231",
+          "ITM-1042",
+          "LOT-7741",
+          "2026-10-19 14:22",
+          "1",
+          "$4.99",
+          "Spoiled"
+        ],
+        [
+          "RT-55218",
+          "TXN-90231",
+          "ITM-2210",
+          "LOT-7755",
+          "2026-10-19 14:24",
+          "2",
+          "$11.58",
+          "Wrong item"
+        ]
+      ],
+      "tables": [
+        "sf_sf_pos_tender",
+        "sf_sf_pos_transaction_line"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from": "customer",
+      "to": "contact",
+      "predicate": "hasContact",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "lead",
+      "to": "customer",
+      "predicate": "convertsTo",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "converted_customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "campaign",
+      "to": "deal",
+      "predicate": "influencesDeal",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "campaign_id",
+        "toField": "campaign_id"
+      }
+    },
+    {
+      "from": "customer",
+      "to": "deal",
+      "predicate": "hasDeal",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "deal",
+      "to": "member",
+      "predicate": "ownedBy",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "owner",
+        "toField": "member_id"
+      }
+    },
+    {
+      "from": "deal",
+      "to": "quote",
+      "predicate": "hasQuote",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "deal_id",
+        "toField": "deal_id"
+      }
+    },
+    {
+      "from": "deal",
+      "to": "invoice",
+      "predicate": "generatesInvoice",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "deal_id",
+        "toField": "deal_id"
+      }
+    },
+    {
+      "from": "invoice",
+      "to": "customer",
+      "predicate": "billedTo",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "contact",
+      "to": "activity",
+      "predicate": "hasActivity",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "contact_id",
+        "toField": "contact_id"
+      }
+    },
+    {
+      "from": "contact",
+      "to": "ticket",
+      "predicate": "raisesTicket",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "contact_id",
+        "toField": "contact_id"
+      }
+    },
+    {
+      "from": "ticket",
+      "to": "department",
+      "predicate": "handledBy",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "department_id",
+        "toField": "department_id"
+      }
+    },
+    {
+      "from": "ticket",
+      "to": "product",
+      "predicate": "raisedFor",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "product_id",
+        "toField": "product_id"
+      }
+    },
+    {
+      "from": "ticket",
+      "to": "member",
+      "predicate": "assignedTo",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "agent_id",
+        "toField": "member_id"
+      }
+    },
+    {
+      "from": "ticket",
+      "to": "survey",
+      "predicate": "hasSurvey",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "ticket_id",
+        "toField": "ticket_id"
+      }
+    },
+    {
+      "from": "solution",
+      "to": "department",
+      "predicate": "publishedIn",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "department_id",
+        "toField": "department_id"
+      }
+    },
+    {
+      "from": "customer",
+      "to": "project",
+      "predicate": "hasProject",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "project",
+      "to": "task",
+      "predicate": "hasTask",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "project_id",
+        "toField": "project_id"
+      }
+    },
+    {
+      "from": "project",
+      "to": "bug",
+      "predicate": "tracksBug",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "project_id",
+        "toField": "project_id"
+      }
+    },
+    {
+      "from": "project",
+      "to": "milestone",
+      "predicate": "hasMilestone",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "project_id",
+        "toField": "project_id"
+      }
+    },
+    {
+      "from": "task",
+      "to": "milestone",
+      "predicate": "targetsMilestone",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "milestone_id",
+        "toField": "milestone_id"
+      }
+    },
+    {
+      "from": "bug",
+      "to": "milestone",
+      "predicate": "fixedIn",
+      "cardinality": "N:1",
+      "join": {
+        "fromField": "milestone_id",
+        "toField": "milestone_id"
+      }
+    },
+    {
+      "from": "task",
+      "to": "timesheet",
+      "predicate": "logsTime",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "task_id",
+        "toField": "task_id"
+      }
+    },
+    {
+      "from": "member",
+      "to": "timesheet",
+      "predicate": "logsHours",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "member_id",
+        "toField": "member_id"
+      },
+      "warning": "Ambiguous path — Timesheet is also reachable via Task (ownsTask → logsTime). Reports resolve the shortest path unless a preferred path is set."
+    },
+    {
+      "from": "fp_supplier",
+      "to": "fp_purchase_order",
+      "predicate": "hasPurchaseOrder",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "supplier_id",
+        "toField": "supplier_id"
+      }
+    },
+    {
+      "from": "fp_location",
+      "to": "fp_purchase_order",
+      "predicate": "receivesPurchaseOrder",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "store_id",
+        "toField": "dest_location_id"
+      }
+    },
+    {
+      "from": "fp_purchase_order",
+      "to": "fp_purchase_order_line",
+      "predicate": "hasLine",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "po_id",
+        "toField": "po_id"
+      }
+    },
+    {
+      "from": "fp_item",
+      "to": "fp_purchase_order_line",
+      "predicate": "orderedAs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "item_id",
+        "toField": "item_id"
+      }
+    },
+    {
+      "from": "fp_item",
+      "to": "fp_lot",
+      "predicate": "trackedAsLot",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "item_id",
+        "toField": "item_id"
+      }
+    },
+    {
+      "from": "fp_supplier",
+      "to": "fp_lot",
+      "predicate": "suppliesLot",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "supplier_id",
+        "toField": "supplier_id"
+      }
+    },
+    {
+      "from": "fp_location",
+      "to": "fp_inventory_daily",
+      "predicate": "holdsInventory",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "store_id",
+        "toField": "location_id"
+      }
+    },
+    {
+      "from": "fp_item",
+      "to": "fp_inventory_daily",
+      "predicate": "stockedAs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "item_id",
+        "toField": "item_id"
+      }
+    },
+    {
+      "from": "fp_lot",
+      "to": "fp_inventory_daily",
+      "predicate": "countedIn",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "lot_id",
+        "toField": "lot_id"
+      }
+    },
+    {
+      "from": "fp_customer",
+      "to": "fp_club_membership",
+      "predicate": "hasMembership",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "fp_location",
+      "to": "fp_pos_transaction",
+      "predicate": "ringsUp",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "store_id",
+        "toField": "location_id"
+      }
+    },
+    {
+      "from": "fp_customer",
+      "to": "fp_pos_transaction",
+      "predicate": "makesPurchase",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "fp_pos_transaction",
+      "to": "fp_pos_transaction_line",
+      "predicate": "hasLine",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "transaction_id",
+        "toField": "transaction_id"
+      }
+    },
+    {
+      "from": "fp_item",
+      "to": "fp_pos_transaction_line",
+      "predicate": "soldAs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "item_id",
+        "toField": "item_id"
+      }
+    },
+    {
+      "from": "fp_promotion",
+      "to": "fp_pos_transaction_line",
+      "predicate": "appliedTo",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "promo_id",
+        "toField": "promo_id"
+      }
+    },
+    {
+      "from": "fp_supplier",
+      "to": "fp_promotion",
+      "predicate": "funds",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "supplier_id",
+        "toField": "supplier_id"
+      }
+    },
+    {
+      "from": "fp_promotion",
+      "to": "fp_campaign",
+      "predicate": "promotedBy",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "promo_id",
+        "toField": "promo_id"
+      }
+    },
+    {
+      "from": "fp_customer",
+      "to": "fp_support_ticket",
+      "predicate": "raisesTicket",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "fp_customer",
+      "to": "fp_online_order",
+      "predicate": "placesOrder",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "customer_id",
+        "toField": "customer_id"
+      }
+    },
+    {
+      "from": "fp_location",
+      "to": "fp_online_order",
+      "predicate": "fulfills",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "store_id",
+        "toField": "fulfill_location_id"
+      }
+    },
+    {
+      "from": "fp_supplier",
+      "to": "fp_supplier_invoice_line",
+      "predicate": "billsVia",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "supplier_id",
+        "toField": "supplier_id"
+      }
+    },
+    {
+      "from": "fp_purchase_order_line",
+      "to": "fp_supplier_invoice_line",
+      "predicate": "invoicedAs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "po_line_id",
+        "toField": "po_line_id"
+      }
+    },
+    {
+      "from": "fp_item",
+      "to": "fp_supplier_invoice_line",
+      "predicate": "billedAs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "item_id",
+        "toField": "item_id"
+      }
+    },
+    {
+      "from": "fp_organization",
+      "to": "fp_location",
+      "predicate": "operates",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "org_id",
+        "toField": "store_id"
+      }
+    },
+    {
+      "from": "fp_market",
+      "to": "fp_location",
+      "predicate": "groupsLocation",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "market_id",
+        "toField": "market_id"
+      }
+    },
+    {
+      "from": "fp_organization",
+      "to": "fp_pl_line",
+      "predicate": "reportsProfitLoss",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "org_id",
+        "toField": "pl_id"
+      }
+    },
+    {
+      "from": "fp_gl_account",
+      "to": "fp_pl_line",
+      "predicate": "classifies",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "gl_account_id",
+        "toField": "gl_account_id"
+      }
+    },
+    {
+      "from": "fp_location",
+      "to": "fp_pl_line",
+      "predicate": "incursProfitLoss",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "store_id",
+        "toField": "location_id"
+      }
+    },
+    {
+      "from": "fp_location",
+      "to": "fp_associate",
+      "predicate": "employs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "store_id",
+        "toField": "location_id"
+      }
+    },
+    {
+      "from": "fp_associate",
+      "to": "fp_shift_labor",
+      "predicate": "worksShift",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "associate_id",
+        "toField": "associate_id"
+      }
+    },
+    {
+      "from": "fp_location",
+      "to": "fp_shift_labor",
+      "predicate": "schedulesLabor",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "store_id",
+        "toField": "location_id"
+      }
+    },
+    {
+      "from": "fp_pos_transaction",
+      "to": "fp_return",
+      "predicate": "returnedAs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "transaction_id",
+        "toField": "transaction_id"
+      }
+    },
+    {
+      "from": "fp_item",
+      "to": "fp_return",
+      "predicate": "returnedAs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "item_id",
+        "toField": "item_id"
+      }
+    },
+    {
+      "from": "fp_lot",
+      "to": "fp_return",
+      "predicate": "tracedBy",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "lot_id",
+        "toField": "lot_id"
+      }
+    },
+    {
+      "from": "fp_location",
+      "to": "fp_support_ticket",
+      "predicate": "raisesTicketAt",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "store_id",
+        "toField": "location_id"
+      }
+    },
+    {
+      "from": "fp_organization",
+      "to": "fp_market",
+      "predicate": "operatesIn",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "org_id",
+        "toField": "org_id"
+      }
+    },
+    {
+      "from": "fp_organization",
+      "to": "fp_associate",
+      "predicate": "employs",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "org_id",
+        "toField": "org_id"
+      }
+    },
+    {
+      "from": "fp_organization",
+      "to": "fp_supplier",
+      "predicate": "sourcesFrom",
+      "cardinality": "1:N",
+      "join": {
+        "fromField": "org_id",
+        "toField": "org_id"
+      }
+    }
+  ],
+  "fieldMappingOverrides": {
+    "customer": {
+      "customer_id": "Id",
+      "customer_name": "Account Name",
+      "industry": "Industry",
+      "country": "Billing Country",
+      "website": "Website",
+      "annual_revenue": "Annual Revenue"
+    },
+    "contact": {
+      "contact_id": "Id",
+      "full_name": "Full Name",
+      "email": "Email",
+      "phone": "Phone",
+      "customer_id": "Account Name"
+    },
+    "lead": {
+      "lead_id": "Id",
+      "lead_name": "Full Name",
+      "company": "Company",
+      "lead_source": "Lead Source",
+      "lead_status": "Lead Status",
+      "converted_customer_id": "Converted Account"
+    },
+    "campaign": {
+      "campaign_id": "Id",
+      "campaign_name": "Campaign Name",
+      "type": "Type",
+      "status": "Status",
+      "start_date": "Start Date",
+      "budgeted_cost": "Budgeted Cost"
+    },
+    "deal": {
+      "deal_id": "Id",
+      "deal_name": "Deal Name",
+      "amount": "Amount",
+      "stage": "Stage",
+      "closing_date": "Closing Date",
+      "customer_id": "Account Name",
+      "campaign_id": "Campaign Source",
+      "owner": "Deal Owner"
+    },
+    "quote": {
+      "quote_id": "Id",
+      "subject": "Subject",
+      "quote_stage": "Quote Stage",
+      "grand_total": "Grand Total",
+      "valid_until": "Valid Until",
+      "deal_id": "Deal Name"
+    },
+    "invoice": {
+      "invoice_id": "Id",
+      "invoice_number": "Invoice Number",
+      "status": "Status",
+      "invoice_date": "Invoice Date",
+      "due_date": "Due Date",
+      "grand_total": "Grand Total",
+      "deal_id": "Deal Name",
+      "customer_id": "Account Name"
+    },
+    "product": {
+      "product_id": "Id",
+      "product_name": "Product Name",
+      "product_code": "Product Code",
+      "category": "Product Category",
+      "unit_price": "Unit Price",
+      "active": "Product Active"
+    },
+    "activity": {
+      "activity_id": "Id",
+      "subject": "Subject",
+      "activity_type": "SEMODULE",
+      "due_date": "Due Date",
+      "status": "Status",
+      "contact_id": "Contact Name",
+      "owner": "Task Owner"
+    },
+    "ticket": {
+      "ticket_id": "ID",
+      "subject": "Subject",
+      "status": "Status",
+      "priority": "Priority",
+      "channel": "Channel",
+      "created_time": "Created Time",
+      "is_escalated": "Is Escalated",
+      "contact_id": "Contact Id",
+      "department_id": "Department Id",
+      "product_id": "Product Id",
+      "agent_id": "Ticket Owner Id"
+    },
+    "solution": {
+      "solution_id": "ID",
+      "title": "Solution Title",
+      "article_status": "Article Status",
+      "category": "Category",
+      "like_count": "Like Count",
+      "department_id": "Department Id"
+    },
+    "survey": {
+      "survey_id": "ID",
+      "rating": "Survey Rating",
+      "survey_time": "Survey Time",
+      "ticket_id": "Ticket Id",
+      "contact_id": "Contact Id",
+      "agent_id": "Agent Id"
+    },
+    "department": {
+      "department_id": "ID",
+      "department_name": "Department Name",
+      "enabled": "IsEnabled"
+    },
+    "project": {
+      "project_id": "Project ID",
+      "project_name": "Project Name",
+      "status": "Status",
+      "start_date": "Start Date",
+      "end_date": "End Date",
+      "customer_id": "Primary Client ID",
+      "budget_amount": "Budget Amount"
+    },
+    "task": {
+      "task_id": "Task ID",
+      "task_name": "Task Name",
+      "status": "Status",
+      "priority": "Priority",
+      "due_date": "Due Date",
+      "completion_percentage": "Completion Percentage",
+      "project_id": "Project ID",
+      "milestone_id": "Milestone ID"
+    },
+    "bug": {
+      "bug_id": "Bug ID",
+      "bug_title": "Bug Title",
+      "severity": "Severity",
+      "status": "Status",
+      "classification": "Classification",
+      "project_id": "Project ID",
+      "milestone_id": "Milestone ID",
+      "assignee_id": "Assignee ID"
+    },
+    "milestone": {
+      "milestone_id": "Milestone ID",
+      "milestone_name": "Milestone Name",
+      "start_date": "Start Date",
+      "end_date": "End Date",
+      "status": "Status",
+      "project_id": "Project ID"
+    },
+    "timesheet": {
+      "timesheet_id": "Log ID",
+      "date": "Date",
+      "hours": "Hours",
+      "status": "Approval Status",
+      "task_id": "Task ID",
+      "member_id": "User ID",
+      "cost": "Cost Per Hour"
+    },
+    "member": {
+      "member_id": "Id",
+      "member_name": "Full Name",
+      "email": "Email",
+      "role": "Role",
+      "status": "Status"
+    },
+    "fp_location": {
+      "store_id": "WERKS",
+      "location_name": "NAME1",
+      "location_type": "VLFKZ",
+      "city": "ORT01",
+      "country": "LAND1",
+      "market_id": "REGIO",
+      "open_date": "REGIO",
+      "selling_sq_ft": "REGIO",
+      "automation_level": "VLFKZ"
+    },
+    "fp_item": {
+      "item_id": "MATNR",
+      "item_name": "PRDHA",
+      "gtin": "EAN11",
+      "uom": "MEINS",
+      "shelf_life_days": "MHDHB",
+      "category": "MATKL",
+      "retail_price": "XCHPF"
+    },
+    "fp_supplier": {
+      "supplier_id": "LIFNR",
+      "supplier_name": "NAME1",
+      "country": "LAND1",
+      "payment_terms": "ZTERM",
+      "supplier_tier": "KTOKK"
+    },
+    "fp_customer": {
+      "customer_id": "Id",
+      "full_name": "Full Name",
+      "email": "Email",
+      "phone": "Phone",
+      "signup_date": "Created Time"
+    },
+    "fp_club_membership": {
+      "membership_id": "id",
+      "customer_id": "Contact",
+      "membership_type": "Membership_Type",
+      "start_date": "Start_Date",
+      "expiry_date": "Expiry_Date",
+      "status": "Status",
+      "annual_fee": "Fee"
+    },
+    "fp_pos_transaction": {
+      "transaction_id": "TXN_ID",
+      "location_id": "STORE_CODE",
+      "transaction_ts": "TXN_TS",
+      "customer_id": "LOYALTY_ID",
+      "channel": "CHANNEL",
+      "total_amount": "TOTAL_AMT"
+    },
+    "fp_pos_transaction_line": {
+      "line_id": "LINE_NO",
+      "transaction_id": "TXN_ID",
+      "item_id": "UPC",
+      "promo_id": "PROMO_CODE",
+      "qty": "QTY",
+      "unit_price": "UNIT_PRICE",
+      "discount_amt": "DISCOUNT_AMT",
+      "net_amount": "EXT_AMT"
+    },
+    "fp_promotion": {
+      "promo_id": "PROMO_CODE",
+      "promo_name": "PROMO_NAME",
+      "promo_type": "PROMO_TYPE",
+      "discount_pct": "DISCOUNT_PCT",
+      "start_date": "START_DATE",
+      "end_date": "END_DATE",
+      "supplier_id": "VENDOR_ID"
+    },
+    "fp_campaign": {
+      "campaign_id": "campaignId",
+      "campaign_name": "name",
+      "channel": "type",
+      "promo_id": "promo_code",
+      "start_date": "startDate",
+      "end_date": "endDate",
+      "budget": "budget"
+    },
+    "fp_online_order": {
+      "online_order_id": "order_id",
+      "customer_id": "app_user_id",
+      "fulfill_location_id": "store_code",
+      "order_ts": "order_ts",
+      "fulfillment_type": "fulfillment_type",
+      "order_value": "order_total",
+      "delivery_cost": "delivery_fee",
+      "status": "status"
+    },
+    "fp_support_ticket": {
+      "ticket_id": "ID",
+      "subject": "Subject",
+      "customer_id": "Contact Id",
+      "category": "Category",
+      "priority": "Priority",
+      "status": "Status",
+      "channel": "Channel",
+      "created_ts": "Created Time",
+      "happiness_rating": "Happiness Rating"
+    },
+    "fp_purchase_order": {
+      "po_id": "EBELN",
+      "supplier_id": "LIFNR",
+      "dest_location_id": "RESWK",
+      "order_date": "BEDAT",
+      "order_type": "BSART"
+    },
+    "fp_purchase_order_line": {
+      "po_line_id": "EBELP",
+      "po_id": "EBELN",
+      "item_id": "MATNR",
+      "ordered_qty": "MENGE",
+      "unit_cost": "NETPR",
+      "delivery_date": "EKET_EINDT"
+    },
+    "fp_lot": {
+      "lot_id": "CHARG",
+      "item_id": "MATNR",
+      "supplier_id": "LIFNR",
+      "lot_number": "LICHA",
+      "pack_date": "HSDAT",
+      "expiry_date": "VFDAT",
+      "country_of_origin": "HERKL"
+    },
+    "fp_inventory_daily": {
+      "location_id": "WERKS",
+      "item_id": "MATNR",
+      "lot_id": "CHARG",
+      "on_hand_qty": "CLABS",
+      "reserved_qty": "CINSM",
+      "on_order_qty": "CSPEM"
+    },
+    "fp_supplier_invoice_line": {
+      "invoice_line_id": "BUZEI",
+      "invoice_number": "BELNR",
+      "supplier_id": "LFBNR",
+      "po_line_id": "EBELP",
+      "item_id": "MATNR",
+      "billed_qty": "MENGE",
+      "billed_amount": "WRBTR",
+      "invoice_date": "BELNR"
+    },
+    "fp_organization": {
+      "org_id": "RBUKRS",
+      "org_name": "RBUKRS",
+      "legal_name": "RBUKRS",
+      "industry": "RLDNR",
+      "hq_city": "RCNTR",
+      "hq_country": "RBUKRS",
+      "founded_year": "GJAHR",
+      "employee_count": "PRCTR",
+      "store_count": "WERKS",
+      "website": "PS_POSID",
+      "fy_revenue": "HSL",
+      "fy_gross_margin_pct": "DOCLN"
+    },
+    "fp_market": {
+      "market_id": "REGIO",
+      "market_name": "REGIO",
+      "region_name": "REGIO",
+      "regional_cfo": "NAME1",
+      "org_id": "LAND1"
+    },
+    "fp_gl_account": {
+      "gl_account_id": "SAKNR",
+      "account_name": "TXT50",
+      "statement": "GVTYP",
+      "pl_line": "KTOPL",
+      "is_four_wall": "XBILK"
+    },
+    "fp_pl_line": {
+      "pl_id": "BELNR",
+      "gl_account_id": "RACCT",
+      "location_id": "WERKS",
+      "fiscal_year": "GJAHR",
+      "fiscal_period": "GJAHR",
+      "cost_center": "RCNTR",
+      "scenario": "RLDNR",
+      "amount": "HSL"
+    },
+    "fp_associate": {
+      "associate_id": "USNAM",
+      "location_id": "WERKS",
+      "job_role": "BWART",
+      "work_area": "LGORT",
+      "hire_date": "BUDAT",
+      "employment_status": "BWART",
+      "org_id": "EBELN"
+    },
+    "fp_shift_labor": {
+      "shift_id": "TANUM",
+      "associate_id": "CONFIRMED_BY",
+      "location_id": "LGNUM",
+      "work_date": "CONFIRMED_AT",
+      "work_area": "NLTYP",
+      "hours_worked": "VSOLA",
+      "overtime_hours": "NISTA",
+      "labor_cost": "VSOLA"
+    },
+    "fp_return": {
+      "return_id": "TXN_ID",
+      "transaction_id": "TXN_ID",
+      "item_id": "TXN_ID",
+      "lot_id": "TXN_ID",
+      "return_ts": "TXN_ID",
+      "qty": "AMOUNT",
+      "refund_amount": "AMOUNT",
+      "reason": "TENDER_TYPE"
+    }
+  },
+  "fieldMultiSource": {
+    "customer": {
+      "customer_name": [
+        {
+          "table": "crm_accounts",
+          "column": "Account Name"
+        },
+        {
+          "table": "helpdesk_accounts",
+          "column": "Account Name"
+        },
+        {
+          "table": "pm_client_company",
+          "column": "Client Name"
+        }
+      ],
+      "country": [
+        {
+          "table": "crm_accounts",
+          "column": "Billing Country"
+        },
+        {
+          "table": "helpdesk_accounts",
+          "column": "Country"
+        },
+        {
+          "table": "pm_client_company",
+          "column": "Country"
+        }
+      ],
+      "website": [
+        {
+          "table": "crm_accounts",
+          "column": "Website"
+        },
+        {
+          "table": "helpdesk_accounts",
+          "column": "Website"
+        },
+        {
+          "table": "pm_client_company",
+          "column": "Web Address"
+        }
+      ],
+      "annual_revenue": [
+        {
+          "table": "crm_accounts",
+          "column": "Annual Revenue"
+        },
+        {
+          "table": "crm_deals",
+          "column": "Amount"
+        }
+      ]
+    },
+    "contact": {
+      "full_name": [
+        {
+          "table": "crm_contacts",
+          "column": "Full Name"
+        },
+        {
+          "table": "helpdesk_contacts",
+          "column": "Full Name"
+        }
+      ],
+      "email": [
+        {
+          "table": "crm_contacts",
+          "column": "Email"
+        },
+        {
+          "table": "helpdesk_contacts",
+          "column": "Email"
+        }
+      ],
+      "phone": [
+        {
+          "table": "crm_contacts",
+          "column": "Phone"
+        },
+        {
+          "table": "helpdesk_contacts",
+          "column": "Phone"
+        }
+      ],
+      "customer_id": [
+        {
+          "table": "crm_contacts",
+          "column": "Account Name"
+        },
+        {
+          "table": "helpdesk_contacts",
+          "column": "Account ID"
+        }
+      ]
+    },
+    "lead": {
+      "lead_name": [
+        {
+          "table": "crm_leads",
+          "column": "Full Name"
+        },
+        {
+          "table": "crm_contacts",
+          "column": "Full Name"
+        }
+      ],
+      "company": [
+        {
+          "table": "crm_leads",
+          "column": "Company"
+        },
+        {
+          "table": "crm_accounts",
+          "column": "Account Name"
+        }
+      ]
+    },
+    "campaign": {
+      "campaign_name": [
+        {
+          "table": "crm_campaigns",
+          "column": "Campaign Name"
+        },
+        {
+          "table": "crm_deals",
+          "column": "Campaign Source"
+        }
+      ]
+    },
+    "deal": {
+      "amount": [
+        {
+          "table": "crm_deals",
+          "column": "Amount"
+        },
+        {
+          "table": "crm_quotes",
+          "column": "Grand Total"
+        }
+      ],
+      "customer_id": [
+        {
+          "table": "crm_deals",
+          "column": "Account Name"
+        },
+        {
+          "table": "crm_accounts",
+          "column": "Account Name"
+        }
+      ],
+      "owner": [
+        {
+          "table": "crm_deals",
+          "column": "Deal Owner"
+        },
+        {
+          "table": "crm_users",
+          "column": "Full Name"
+        }
+      ]
+    },
+    "quote": {
+      "deal_id": [
+        {
+          "table": "crm_quotes",
+          "column": "Deal Name"
+        },
+        {
+          "table": "crm_deals",
+          "column": "Deal Name"
+        }
+      ]
+    },
+    "invoice": {
+      "grand_total": [
+        {
+          "table": "crm_invoices",
+          "column": "Grand Total"
+        },
+        {
+          "table": "pm_invoices",
+          "column": "Invoice Amount"
+        }
+      ],
+      "customer_id": [
+        {
+          "table": "crm_invoices",
+          "column": "Account Name"
+        },
+        {
+          "table": "crm_accounts",
+          "column": "Account Name"
+        }
+      ]
+    },
+    "product": {
+      "product_name": [
+        {
+          "table": "crm_products",
+          "column": "Product Name"
+        },
+        {
+          "table": "helpdesk_products",
+          "column": "Product Name"
+        }
+      ],
+      "product_code": [
+        {
+          "table": "crm_products",
+          "column": "Product Code"
+        },
+        {
+          "table": "helpdesk_products",
+          "column": "Product Code"
+        }
+      ],
+      "unit_price": [
+        {
+          "table": "crm_products",
+          "column": "Unit Price"
+        },
+        {
+          "table": "helpdesk_products",
+          "column": "Unit Price"
+        }
+      ]
+    },
+    "activity": {
+      "subject": [
+        {
+          "table": "crm_tasks",
+          "column": "Subject"
+        },
+        {
+          "table": "crm_meetings",
+          "column": "Title"
+        },
+        {
+          "table": "crm_calls",
+          "column": "Subject"
+        }
+      ],
+      "due_date": [
+        {
+          "table": "crm_tasks",
+          "column": "Due Date"
+        },
+        {
+          "table": "crm_meetings",
+          "column": "From"
+        },
+        {
+          "table": "crm_calls",
+          "column": "Call Start Time"
+        }
+      ],
+      "status": [
+        {
+          "table": "crm_tasks",
+          "column": "Status"
+        },
+        {
+          "table": "crm_calls",
+          "column": "Call Status"
+        }
+      ],
+      "contact_id": [
+        {
+          "table": "crm_tasks",
+          "column": "Contact Name"
+        },
+        {
+          "table": "crm_meetings",
+          "column": "Contact Name"
+        },
+        {
+          "table": "crm_calls",
+          "column": "Contact Name"
+        }
+      ],
+      "owner": [
+        {
+          "table": "crm_tasks",
+          "column": "Task Owner"
+        },
+        {
+          "table": "crm_meetings",
+          "column": "Host"
+        },
+        {
+          "table": "crm_calls",
+          "column": "Call Owner"
+        }
+      ]
+    },
+    "ticket": {
+      "contact_id": [
+        {
+          "table": "helpdesk_tickets",
+          "column": "Contact Id"
+        },
+        {
+          "table": "helpdesk_contacts",
+          "column": "ID"
+        }
+      ],
+      "agent_id": [
+        {
+          "table": "helpdesk_tickets",
+          "column": "Ticket Owner Id"
+        },
+        {
+          "table": "helpdesk_agents",
+          "column": "ID"
+        }
+      ]
+    },
+    "solution": {
+      "department_id": [
+        {
+          "table": "helpdesk_solutions",
+          "column": "Department Id"
+        },
+        {
+          "table": "helpdesk_departments",
+          "column": "ID"
+        }
+      ]
+    },
+    "survey": {
+      "ticket_id": [
+        {
+          "table": "helpdesk_surveys",
+          "column": "Ticket Id"
+        },
+        {
+          "table": "helpdesk_tickets",
+          "column": "ID"
+        }
+      ],
+      "agent_id": [
+        {
+          "table": "helpdesk_surveys",
+          "column": "Agent Id"
+        },
+        {
+          "table": "helpdesk_agents",
+          "column": "ID"
+        }
+      ]
+    },
+    "project": {
+      "customer_id": [
+        {
+          "table": "pm_projects",
+          "column": "Primary Client ID"
+        },
+        {
+          "table": "pm_client_company",
+          "column": "Client ID"
+        }
+      ]
+    },
+    "task": {
+      "project_id": [
+        {
+          "table": "pm_tasks",
+          "column": "Project ID"
+        },
+        {
+          "table": "pm_projects",
+          "column": "Project ID"
+        }
+      ]
+    },
+    "bug": {
+      "assignee_id": [
+        {
+          "table": "pm_bugs",
+          "column": "Assignee ID"
+        },
+        {
+          "table": "pm_project_users",
+          "column": "User ID"
+        }
+      ]
+    },
+    "milestone": {
+      "project_id": [
+        {
+          "table": "pm_milestones",
+          "column": "Project ID"
+        },
+        {
+          "table": "pm_projects",
+          "column": "Project ID"
+        }
+      ]
+    },
+    "timesheet": {
+      "hours": [
+        {
+          "table": "pm_timesheets",
+          "column": "Hours"
+        },
+        {
+          "table": "helpdesk_time_entry",
+          "column": "Seconds Spent"
+        }
+      ],
+      "member_id": [
+        {
+          "table": "pm_timesheets",
+          "column": "User ID"
+        },
+        {
+          "table": "helpdesk_time_entry",
+          "column": "Agent Id"
+        }
+      ],
+      "cost": [
+        {
+          "table": "pm_timesheets",
+          "column": "Cost Per Hour"
+        },
+        {
+          "table": "helpdesk_time_entry",
+          "column": "Total Cost"
+        }
+      ]
+    },
+    "member": {
+      "member_name": [
+        {
+          "table": "crm_users",
+          "column": "Full Name"
+        },
+        {
+          "table": "helpdesk_agents",
+          "column": "Name"
+        },
+        {
+          "table": "pm_users",
+          "column": "User Name"
+        }
+      ],
+      "email": [
+        {
+          "table": "crm_users",
+          "column": "Email"
+        },
+        {
+          "table": "helpdesk_agents",
+          "column": "Email"
+        },
+        {
+          "table": "pm_users",
+          "column": "User Email"
+        }
+      ],
+      "role": [
+        {
+          "table": "crm_users",
+          "column": "Role"
+        },
+        {
+          "table": "pm_users",
+          "column": "Role"
+        }
+      ]
+    },
+    "fp_location": {
+      "store_id": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "WERKS"
+        },
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "STORE_CODE"
+        },
+        {
+          "table": "az_az_oms_orders",
+          "column": "store_code"
+        },
+        {
+          "table": "sf_sf_store_traffic",
+          "column": "STORE_CODE"
+        }
+      ],
+      "location_name": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "NAME1"
+        }
+      ],
+      "location_type": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "VLFKZ"
+        }
+      ],
+      "city": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "ORT01"
+        }
+      ],
+      "country": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "LAND1"
+        }
+      ],
+      "market_id": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "REGIO"
+        }
+      ],
+      "open_date": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "BUDAT"
+        }
+      ],
+      "selling_sq_ft": [
+        {
+          "table": "sap_sap_mchb",
+          "column": "CLABS"
+        }
+      ],
+      "automation_level": [
+        {
+          "table": "sap_sap_mchb",
+          "column": "LGORT"
+        }
+      ]
+    },
+    "fp_item": {
+      "item_id": [
+        {
+          "table": "sap_sap_mara",
+          "column": "MATNR"
+        },
+        {
+          "table": "sf_sf_pos_transaction_line",
+          "column": "UPC"
+        }
+      ],
+      "item_name": [
+        {
+          "table": "sap_sap_makt",
+          "column": "MAKTX"
+        }
+      ],
+      "gtin": [
+        {
+          "table": "sap_sap_mara",
+          "column": "EAN11"
+        }
+      ],
+      "uom": [
+        {
+          "table": "sap_sap_mara",
+          "column": "MEINS"
+        }
+      ],
+      "shelf_life_days": [
+        {
+          "table": "sap_sap_mara",
+          "column": "MHDHB"
+        }
+      ],
+      "category": [
+        {
+          "table": "sap_sap_mara",
+          "column": "MATKL"
+        }
+      ],
+      "retail_price": [
+        {
+          "table": "sap_sap_eine",
+          "column": "NETPR"
+        },
+        {
+          "table": "sf_sf_pos_transaction_line",
+          "column": "UNIT_PRICE"
+        }
+      ]
+    },
+    "fp_supplier": {
+      "supplier_id": [
+        {
+          "table": "sap_sap_lfa1",
+          "column": "LIFNR"
+        }
+      ],
+      "supplier_name": [
+        {
+          "table": "sap_sap_lfa1",
+          "column": "NAME1"
+        }
+      ],
+      "country": [
+        {
+          "table": "sap_sap_lfa1",
+          "column": "LAND1"
+        }
+      ],
+      "payment_terms": [
+        {
+          "table": "sap_sap_lfa1",
+          "column": "ZTERM"
+        }
+      ],
+      "supplier_tier": [
+        {
+          "table": "sap_sap_lfa1",
+          "column": "KTOKK"
+        }
+      ]
+    },
+    "fp_customer": {
+      "customer_id": [
+        {
+          "table": "crm_contacts",
+          "column": "Id"
+        },
+        {
+          "table": "az_az_app_users",
+          "column": "loyalty_id"
+        },
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "LOYALTY_ID"
+        },
+        {
+          "table": "hs_hs_contacts",
+          "column": "loyalty_id"
+        }
+      ],
+      "email": [
+        {
+          "table": "crm_contacts",
+          "column": "Email"
+        },
+        {
+          "table": "hs_hs_contacts",
+          "column": "email"
+        }
+      ],
+      "phone": [
+        {
+          "table": "crm_contacts",
+          "column": "Phone"
+        },
+        {
+          "table": "hs_hs_contacts",
+          "column": "phone"
+        }
+      ],
+      "home_location_id": [
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "STORE_CODE"
+        },
+        {
+          "table": "az_az_oms_orders",
+          "column": "store_code"
+        }
+      ]
+    },
+    "fp_pos_transaction": {
+      "transaction_id": [
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "TXN_ID"
+        },
+        {
+          "table": "sf_sf_pos_tender",
+          "column": "TXN_ID"
+        }
+      ],
+      "customer_id": [
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "LOYALTY_ID"
+        },
+        {
+          "table": "az_az_app_users",
+          "column": "loyalty_id"
+        }
+      ]
+    },
+    "fp_promotion": {
+      "promo_id": [
+        {
+          "table": "sf_sf_pos_promotion",
+          "column": "PROMO_CODE"
+        },
+        {
+          "table": "sf_sf_pos_transaction_line",
+          "column": "PROMO_CODE"
+        },
+        {
+          "table": "hs_hs_campaigns",
+          "column": "promo_code"
+        }
+      ]
+    },
+    "fp_campaign": {
+      "campaign_id": [
+        {
+          "table": "hs_hs_campaigns",
+          "column": "campaignId"
+        },
+        {
+          "table": "hs_hs_marketing_emails",
+          "column": "campaignId"
+        }
+      ],
+      "channel": [
+        {
+          "table": "hs_hs_marketing_emails",
+          "column": "channel"
+        }
+      ]
+    },
+    "fp_online_order": {
+      "online_order_id": [
+        {
+          "table": "az_az_oms_orders",
+          "column": "order_id"
+        },
+        {
+          "table": "az_az_oms_fulfillment_events",
+          "column": "order_id"
+        },
+        {
+          "table": "az_az_oms_order_lines",
+          "column": "order_id"
+        }
+      ],
+      "customer_id": [
+        {
+          "table": "az_az_oms_orders",
+          "column": "app_user_id"
+        },
+        {
+          "table": "az_az_app_users",
+          "column": "app_user_id"
+        }
+      ]
+    },
+    "fp_support_ticket": {
+      "happiness_rating": [
+        {
+          "table": "helpdesk_tickets",
+          "column": "Happiness Rating"
+        },
+        {
+          "table": "helpdesk_desk_customer_happiness",
+          "column": "rating"
+        }
+      ],
+      "location_id": [
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "STORE_CODE"
+        },
+        {
+          "table": "sap_sap_t001w",
+          "column": "WERKS"
+        }
+      ]
+    },
+    "fp_supplier_invoice_line": {
+      "supplier_id": [
+        {
+          "table": "sap_sap_rbkp",
+          "column": "LIFNR"
+        }
+      ],
+      "invoice_date": [
+        {
+          "table": "sap_sap_rbkp",
+          "column": "BLDAT"
+        }
+      ]
+    },
+    "fp_organization": {
+      "org_id": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "RBUKRS"
+        }
+      ],
+      "org_name": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "NAME1"
+        }
+      ],
+      "legal_name": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "NAME1"
+        }
+      ],
+      "industry": [
+        {
+          "table": "sap_sap_lfa1",
+          "column": "KTOKK"
+        }
+      ],
+      "hq_city": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "ORT01"
+        }
+      ],
+      "hq_country": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "LAND1"
+        }
+      ],
+      "founded_year": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "GJAHR"
+        }
+      ],
+      "employee_count": [
+        {
+          "table": "sap_sap_matdoc",
+          "column": "USNAM"
+        }
+      ],
+      "store_count": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "WERKS"
+        },
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "STORE_CODE"
+        },
+        {
+          "table": "az_az_oms_orders",
+          "column": "store_code"
+        }
+      ],
+      "website": [
+        {
+          "table": "sap_sap_likp",
+          "column": "BOLNR"
+        }
+      ],
+      "fy_revenue": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "HSL"
+        },
+        {
+          "table": "az_az_oms_orders",
+          "column": "order_total"
+        }
+      ],
+      "fy_gross_margin_pct": [
+        {
+          "table": "sap_sap_matdoc",
+          "column": "DMBTR"
+        }
+      ]
+    },
+    "fp_market": {
+      "market_id": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "REGIO"
+        }
+      ],
+      "market_name": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "REGIO"
+        }
+      ],
+      "region_name": [
+        {
+          "table": "sap_sap_t001w",
+          "column": "REGIO"
+        }
+      ],
+      "regional_cfo": [
+        {
+          "table": "sap_sap_qave",
+          "column": "VNAME"
+        }
+      ],
+      "org_id": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "RBUKRS"
+        }
+      ]
+    },
+    "fp_gl_account": {
+      "gl_account_id": [
+        {
+          "table": "sap_sap_ska1",
+          "column": "SAKNR"
+        }
+      ],
+      "account_name": [
+        {
+          "table": "sap_sap_ska1",
+          "column": "TXT50"
+        }
+      ],
+      "statement": [
+        {
+          "table": "sap_sap_ska1",
+          "column": "GVTYP"
+        }
+      ],
+      "pl_line": [
+        {
+          "table": "sap_sap_ska1",
+          "column": "KTOPL"
+        }
+      ],
+      "is_four_wall": [
+        {
+          "table": "sap_sap_ska1",
+          "column": "XBILK"
+        }
+      ]
+    },
+    "fp_pl_line": {
+      "pl_id": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "BELNR"
+        }
+      ],
+      "gl_account_id": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "RACCT"
+        },
+        {
+          "table": "sap_sap_ska1",
+          "column": "SAKNR"
+        }
+      ],
+      "location_id": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "WERKS"
+        },
+        {
+          "table": "sap_sap_acdocp",
+          "column": "WERKS"
+        }
+      ],
+      "fiscal_year": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "GJAHR"
+        },
+        {
+          "table": "sap_sap_acdocp",
+          "column": "FISCYEARPER"
+        }
+      ],
+      "fiscal_period": [
+        {
+          "table": "sap_sap_acdocp",
+          "column": "FISCYEARPER"
+        }
+      ],
+      "cost_center": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "RCNTR"
+        },
+        {
+          "table": "sap_sap_acdocp",
+          "column": "PRCTR"
+        }
+      ],
+      "scenario": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "RLDNR"
+        },
+        {
+          "table": "sap_sap_acdocp",
+          "column": "CATEGORY"
+        }
+      ],
+      "amount": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "HSL"
+        },
+        {
+          "table": "sap_sap_acdocp",
+          "column": "HSL"
+        }
+      ]
+    },
+    "fp_associate": {
+      "associate_id": [
+        {
+          "table": "sap_sap_matdoc",
+          "column": "USNAM"
+        },
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "CONFIRMED_BY"
+        }
+      ],
+      "location_id": [
+        {
+          "table": "sap_sap_matdoc",
+          "column": "WERKS"
+        }
+      ],
+      "job_role": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "PROCTY"
+        }
+      ],
+      "work_area": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "VLTYP"
+        }
+      ],
+      "hire_date": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "CONFIRMED_AT"
+        }
+      ],
+      "employment_status": [
+        {
+          "table": "sap_sap_matdoc",
+          "column": "BWART"
+        }
+      ],
+      "org_id": [
+        {
+          "table": "sap_sap_acdoca",
+          "column": "RBUKRS"
+        }
+      ]
+    },
+    "fp_shift_labor": {
+      "shift_id": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "TANUM"
+        }
+      ],
+      "associate_id": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "CONFIRMED_BY"
+        },
+        {
+          "table": "sap_sap_matdoc",
+          "column": "USNAM"
+        }
+      ],
+      "location_id": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "LGNUM"
+        }
+      ],
+      "work_date": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "CONFIRMED_AT"
+        }
+      ],
+      "work_area": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "NLTYP"
+        }
+      ],
+      "hours_worked": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "VSOLA"
+        }
+      ],
+      "overtime_hours": [
+        {
+          "table": "sap_sap_ewm_ordim_c",
+          "column": "NISTA"
+        }
+      ],
+      "labor_cost": [
+        {
+          "table": "sap_sap_matdoc",
+          "column": "DMBTR"
+        }
+      ]
+    },
+    "fp_return": {
+      "return_id": [
+        {
+          "table": "sf_sf_pos_tender",
+          "column": "TXN_ID"
+        }
+      ],
+      "transaction_id": [
+        {
+          "table": "sf_sf_pos_tender",
+          "column": "TXN_ID"
+        },
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "TXN_ID"
+        }
+      ],
+      "item_id": [
+        {
+          "table": "sf_sf_pos_transaction_line",
+          "column": "UPC"
+        },
+        {
+          "table": "sap_sap_mara",
+          "column": "EAN11"
+        }
+      ],
+      "lot_id": [
+        {
+          "table": "sap_sap_mch1",
+          "column": "CHARG"
+        }
+      ],
+      "return_ts": [
+        {
+          "table": "sf_sf_pos_transaction_header",
+          "column": "TXN_TS"
+        }
+      ],
+      "qty": [
+        {
+          "table": "sf_sf_pos_transaction_line",
+          "column": "QTY"
+        }
+      ],
+      "refund_amount": [
+        {
+          "table": "sf_sf_pos_tender",
+          "column": "AMOUNT"
+        }
+      ],
+      "reason": [
+        {
+          "table": "sf_sf_pos_tender",
+          "column": "TENDER_TYPE"
+        }
+      ]
+    }
+  }
+}

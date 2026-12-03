@@ -1,0 +1,7324 @@
+{
+  "sources": [
+    {
+      "id": "crm",
+      "label": "CRM",
+      "fullLabel": "Zoho CRM",
+      "tables": [
+        {
+          "id": "crm_leads",
+          "label": "Leads",
+          "rows": "8,932",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "priority": "Low",
+              "key": "PK",
+              "description": "Unique identifier of the lead record."
+            },
+            {
+              "name": "Lead Owner",
+              "type": "Text",
+              "priority": "Medium",
+              "description": "CRM user who owns and works the lead."
+            },
+            {
+              "name": "Company",
+              "type": "Text",
+              "priority": "High",
+              "description": "Company or organization the lead belongs to."
+            },
+            {
+              "name": "First Name",
+              "type": "Text",
+              "priority": "High",
+              "description": "First name of the lead."
+            },
+            {
+              "name": "Last Name",
+              "type": "Text",
+              "priority": "High",
+              "description": "Last name of the lead."
+            },
+            {
+              "name": "Title",
+              "type": "Text",
+              "priority": "Medium",
+              "description": "Job title or designation of the lead."
+            },
+            {
+              "name": "Email",
+              "type": "Text",
+              "priority": "High",
+              "description": "Primary business email address of the lead."
+            },
+            {
+              "name": "Phone",
+              "type": "Text",
+              "priority": "Medium",
+              "description": "Office phone number of the lead."
+            },
+            {
+              "name": "Fax",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Fax number of the lead."
+            },
+            {
+              "name": "Mobile",
+              "type": "Text",
+              "priority": "Medium",
+              "description": "Mobile phone number of the lead."
+            },
+            {
+              "name": "Website",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Website of the lead's company."
+            },
+            {
+              "name": "Lead Source",
+              "type": "Text",
+              "priority": "High",
+              "sortOrder": "Web Download, Web Research, Chat, Twitter, Facebook, Advertisement, Trade Show, Seminar Partner, Employee Referral, External Referral, Partner, Cold Call",
+              "description": "Channel through which the lead was captured."
+            },
+            {
+              "name": "Lead Status",
+              "type": "Text",
+              "priority": "High",
+              "sortOrder": "Not Contacted, Attempted to Contact, Contacted, Contact in Future, Pre-Qualified, Not Qualified, Junk Lead, Lost Lead",
+              "description": "Current stage of the lead in the qualification funnel."
+            },
+            {
+              "name": "Industry",
+              "type": "Text",
+              "priority": "Medium",
+              "sortOrder": "Technology, Financial Services, Healthcare, Manufacturing, Retail, Real Estate, Education, Consulting, Hospitality, Other",
+              "description": "Industry the lead's company operates in."
+            },
+            {
+              "name": "No. of Employees",
+              "type": "Number",
+              "priority": "Low",
+              "description": "Number of employees at the lead's company."
+            },
+            {
+              "name": "Annual Revenue",
+              "type": "Currency",
+              "priority": "Medium",
+              "description": "Annual revenue of the lead's company."
+            },
+            {
+              "name": "Email Opt Out",
+              "type": "Boolean",
+              "priority": "Low",
+              "description": "Whether the lead has opted out of email communication."
+            },
+            {
+              "name": "Skype ID",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Skype handle of the lead."
+            },
+            {
+              "name": "Created By",
+              "type": "Text",
+              "priority": "Low",
+              "description": "User who created the lead record."
+            },
+            {
+              "name": "Modified By",
+              "type": "Text",
+              "priority": "Low",
+              "description": "User who last modified the lead record."
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime",
+              "priority": "Medium",
+              "description": "Date and time the lead record was created."
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime",
+              "priority": "Low",
+              "description": "Date and time the lead record was last modified."
+            },
+            {
+              "name": "Full Name",
+              "type": "Text",
+              "priority": "High",
+              "description": "Full name of the lead (first and last name)."
+            },
+            {
+              "name": "Salutation",
+              "type": "Text",
+              "priority": "Low",
+              "sortOrder": "Mr., Ms., Mrs., Dr., Prof.",
+              "description": "Salutation used to address the lead."
+            },
+            {
+              "name": "Street",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Street address of the lead."
+            },
+            {
+              "name": "City",
+              "type": "Text",
+              "priority": "Medium",
+              "description": "City of the lead."
+            },
+            {
+              "name": "State",
+              "type": "Text",
+              "priority": "Low",
+              "description": "State or province of the lead."
+            },
+            {
+              "name": "Zip Code",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Postal code of the lead."
+            },
+            {
+              "name": "Country",
+              "type": "Text",
+              "priority": "Medium",
+              "description": "Country of the lead."
+            },
+            {
+              "name": "Description",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Free-text notes about the lead."
+            },
+            {
+              "name": "Secondary Email",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Secondary email address of the lead."
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime",
+              "priority": "Low",
+              "description": "Date and time of the last activity on the lead."
+            },
+            {
+              "name": "Twitter",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Twitter handle of the lead."
+            },
+            {
+              "name": "Rating",
+              "type": "Text",
+              "priority": "Medium",
+              "sortOrder": "Hot, Warm, Cold",
+              "description": "Quality rating of the lead based on engagement."
+            },
+            {
+              "name": "Tag",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Tags associated with the lead for segmentation."
+            },
+            {
+              "name": "Converted Date Time",
+              "type": "DateTime",
+              "priority": "Low",
+              "description": "Date and time the lead was converted."
+            },
+            {
+              "name": "Converted Account",
+              "type": "Text",
+              "priority": "Low",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Account Name"
+              },
+              "description": "Account created when the lead was converted."
+            },
+            {
+              "name": "Converted Contact",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Contact created when the lead was converted."
+            },
+            {
+              "name": "Converted Deal",
+              "type": "Text",
+              "priority": "Low",
+              "lookup": {
+                "table": "crm_deals",
+                "column": "Deal Name"
+              },
+              "description": "Deal created when the lead was converted."
+            },
+            {
+              "name": "Lead Conversion Time",
+              "type": "Number",
+              "priority": "Low",
+              "description": "Number of days taken to convert the lead."
+            },
+            {
+              "name": "Unsubscribed Mode",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Channel through which the lead unsubscribed."
+            },
+            {
+              "name": "Unsubscribed Time",
+              "type": "DateTime",
+              "priority": "Low",
+              "description": "Date and time the lead unsubscribed."
+            },
+            {
+              "name": "Change Log Time",
+              "type": "DateTime",
+              "priority": "Low",
+              "description": "Timestamp of the last change-log entry for the record."
+            },
+            {
+              "name": "Is Converted",
+              "type": "Boolean",
+              "priority": "Medium",
+              "description": "Whether the lead has been converted."
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean",
+              "priority": "Low",
+              "description": "Whether the record is locked from editing."
+            },
+            {
+              "name": "Last Enriched Time",
+              "type": "DateTime",
+              "priority": "Low",
+              "description": "Date and time the record was last enriched."
+            },
+            {
+              "name": "Enrich Status",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Status of the data enrichment process."
+            },
+            {
+              "name": "Lead Owner Name",
+              "type": "Text",
+              "priority": "Low",
+              "description": "Display name of the lead owner."
+            }
+          ]
+        },
+        {
+          "id": "crm_contacts",
+          "label": "Contacts (Zoho CRM)",
+          "rows": "12,394",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Contact Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Lead Source",
+              "type": "Text"
+            },
+            {
+              "name": "First Name",
+              "type": "Text"
+            },
+            {
+              "name": "Last Name",
+              "type": "Text"
+            },
+            {
+              "name": "Account Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Account Name"
+              }
+            },
+            {
+              "name": "Vendor Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_vendors",
+                "column": "Vendor Name"
+              }
+            },
+            {
+              "name": "Email",
+              "type": "Text"
+            },
+            {
+              "name": "Title",
+              "type": "Text"
+            },
+            {
+              "name": "Department",
+              "type": "Text"
+            },
+            {
+              "name": "Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Home Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Other Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Fax",
+              "type": "Text"
+            },
+            {
+              "name": "Mobile",
+              "type": "Text"
+            },
+            {
+              "name": "Date of Birth",
+              "type": "Date"
+            },
+            {
+              "name": "Assistant",
+              "type": "Text"
+            },
+            {
+              "name": "Email Opt Out",
+              "type": "Boolean"
+            },
+            {
+              "name": "Skype ID",
+              "type": "Text"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Full Name",
+              "type": "Text"
+            },
+            {
+              "name": "Salutation",
+              "type": "Text"
+            },
+            {
+              "name": "Mailing Street",
+              "type": "Text"
+            },
+            {
+              "name": "Other Street",
+              "type": "Text"
+            },
+            {
+              "name": "Mailing City",
+              "type": "Text"
+            },
+            {
+              "name": "Other City",
+              "type": "Text"
+            },
+            {
+              "name": "Mailing State",
+              "type": "Text"
+            },
+            {
+              "name": "Other State",
+              "type": "Text"
+            },
+            {
+              "name": "Mailing Zip",
+              "type": "Text"
+            },
+            {
+              "name": "Other Zip",
+              "type": "Text"
+            },
+            {
+              "name": "Mailing Country",
+              "type": "Text"
+            },
+            {
+              "name": "Other Country",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Secondary Email",
+              "type": "Text"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Twitter",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Asst Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Reporting To",
+              "type": "Text"
+            },
+            {
+              "name": "Unsubscribed Mode",
+              "type": "Text"
+            },
+            {
+              "name": "Unsubscribed Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Change Log Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Enriched Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Enrich Status",
+              "type": "Text"
+            },
+            {
+              "name": "Contact Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_accounts",
+          "label": "Accounts (Zoho CRM)",
+          "rows": "4,812",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Account Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Rating",
+              "type": "Text"
+            },
+            {
+              "name": "Account Name",
+              "type": "Text"
+            },
+            {
+              "name": "Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Fax",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Account",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Account Name"
+              }
+            },
+            {
+              "name": "Website",
+              "type": "Text"
+            },
+            {
+              "name": "Ticker Symbol",
+              "type": "Text"
+            },
+            {
+              "name": "Account Type",
+              "type": "Text"
+            },
+            {
+              "name": "Ownership",
+              "type": "Text"
+            },
+            {
+              "name": "Industry",
+              "type": "Text"
+            },
+            {
+              "name": "Employees",
+              "type": "Number"
+            },
+            {
+              "name": "Annual Revenue",
+              "type": "Currency"
+            },
+            {
+              "name": "SIC Code",
+              "type": "Number"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Billing Street",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Street",
+              "type": "Text"
+            },
+            {
+              "name": "Billing City",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping City",
+              "type": "Text"
+            },
+            {
+              "name": "Billing State",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping State",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Code",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Code",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Country",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Country",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Account Number",
+              "type": "Text"
+            },
+            {
+              "name": "Account Site",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Change Log Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Enriched Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Enrich Status",
+              "type": "Text"
+            },
+            {
+              "name": "Account Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_deals",
+          "label": "Deals",
+          "rows": "6,208",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Deal Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Amount",
+              "type": "Currency"
+            },
+            {
+              "name": "Deal Name",
+              "type": "Text"
+            },
+            {
+              "name": "Closing Date",
+              "type": "Date"
+            },
+            {
+              "name": "Account Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Account Name"
+              }
+            },
+            {
+              "name": "Stage",
+              "type": "Text"
+            },
+            {
+              "name": "Type",
+              "type": "Text"
+            },
+            {
+              "name": "Probability (%)",
+              "type": "Number"
+            },
+            {
+              "name": "Expected Revenue",
+              "type": "Currency"
+            },
+            {
+              "name": "Next Step",
+              "type": "Text"
+            },
+            {
+              "name": "Lead Source",
+              "type": "Text"
+            },
+            {
+              "name": "Campaign Source",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_campaigns",
+                "column": "Campaign Name"
+              }
+            },
+            {
+              "name": "Contact Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Full Name"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Lead Conversion Time",
+              "type": "Number"
+            },
+            {
+              "name": "Sales Cycle Duration",
+              "type": "Number"
+            },
+            {
+              "name": "Overall Sales Duration",
+              "type": "Number"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Change Log Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Reason For Loss",
+              "type": "Text"
+            },
+            {
+              "name": "Converted from Lead",
+              "type": "Boolean"
+            },
+            {
+              "name": "Deal Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_tasks",
+          "label": "Tasks (Zoho CRM)",
+          "rows": "15,670",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Task Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Subject",
+              "type": "Text"
+            },
+            {
+              "name": "Due Date",
+              "type": "Date"
+            },
+            {
+              "name": "Contact Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Full Name"
+              }
+            },
+            {
+              "name": "Related To",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Priority",
+              "type": "Text"
+            },
+            {
+              "name": "Send Notification Email",
+              "type": "Boolean"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Repeat",
+              "type": "Text"
+            },
+            {
+              "name": "Closed Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "SEMODULE",
+              "type": "Text"
+            },
+            {
+              "name": "Task Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_meetings",
+          "label": "Meetings",
+          "rows": "4,215",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Host",
+              "type": "Text"
+            },
+            {
+              "name": "Title",
+              "type": "Text"
+            },
+            {
+              "name": "Location",
+              "type": "Text"
+            },
+            {
+              "name": "Contact Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Full Name"
+              }
+            },
+            {
+              "name": "Related To",
+              "type": "Text"
+            },
+            {
+              "name": "Repeat",
+              "type": "Text"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "All day",
+              "type": "Boolean"
+            },
+            {
+              "name": "Check-In Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Check-In By",
+              "type": "Text"
+            },
+            {
+              "name": "Check-In Comment",
+              "type": "Text"
+            },
+            {
+              "name": "Check-In Sub-Locality",
+              "type": "Text"
+            },
+            {
+              "name": "Check-In City",
+              "type": "Text"
+            },
+            {
+              "name": "Check-In State",
+              "type": "Text"
+            },
+            {
+              "name": "Check-In Country",
+              "type": "Text"
+            },
+            {
+              "name": "Latitude",
+              "type": "Number"
+            },
+            {
+              "name": "Longitude",
+              "type": "Number"
+            },
+            {
+              "name": "Zip Code",
+              "type": "Text"
+            },
+            {
+              "name": "Check-In Address",
+              "type": "Text"
+            },
+            {
+              "name": "Checked In Status",
+              "type": "Text"
+            },
+            {
+              "name": "From",
+              "type": "DateTime"
+            },
+            {
+              "name": "To",
+              "type": "DateTime"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Participants Reminder",
+              "type": "Text"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Meeting Venue",
+              "type": "Text"
+            },
+            {
+              "name": "Provider",
+              "type": "Text"
+            },
+            {
+              "name": "SEMODULE",
+              "type": "Text"
+            },
+            {
+              "name": "Host Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_calls",
+          "label": "Calls",
+          "rows": "9,384",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Call Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Subject",
+              "type": "Text"
+            },
+            {
+              "name": "Call Type",
+              "type": "Text"
+            },
+            {
+              "name": "Call Purpose",
+              "type": "Text"
+            },
+            {
+              "name": "Contact Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Full Name"
+              }
+            },
+            {
+              "name": "Related To",
+              "type": "Text"
+            },
+            {
+              "name": "Call Start Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Call Duration",
+              "type": "Text"
+            },
+            {
+              "name": "Call Duration (in seconds)",
+              "type": "Number"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Call Result",
+              "type": "Text"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Reminder",
+              "type": "Text"
+            },
+            {
+              "name": "Call Status",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Outgoing Call Status",
+              "type": "Text"
+            },
+            {
+              "name": "Scheduled in CRM",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Call Agenda",
+              "type": "Text"
+            },
+            {
+              "name": "Caller ID",
+              "type": "Text"
+            },
+            {
+              "name": "Dialled Number",
+              "type": "Text"
+            },
+            {
+              "name": "Voice Recording",
+              "type": "Text"
+            },
+            {
+              "name": "SEMODULE",
+              "type": "Text"
+            },
+            {
+              "name": "Call Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_products",
+          "label": "Products (Zoho CRM)",
+          "rows": "486",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Product Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Product Name",
+              "type": "Text"
+            },
+            {
+              "name": "Product Code",
+              "type": "Text"
+            },
+            {
+              "name": "Vendor Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_vendors",
+                "column": "Vendor Name"
+              }
+            },
+            {
+              "name": "Product Active",
+              "type": "Boolean"
+            },
+            {
+              "name": "Manufacturer",
+              "type": "Text"
+            },
+            {
+              "name": "Product Category",
+              "type": "Text"
+            },
+            {
+              "name": "Sales Start Date",
+              "type": "Date"
+            },
+            {
+              "name": "Sales End Date",
+              "type": "Date"
+            },
+            {
+              "name": "Support Start Date",
+              "type": "Date"
+            },
+            {
+              "name": "Support End Date",
+              "type": "Date"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Unit Price",
+              "type": "Currency"
+            },
+            {
+              "name": "Commission Rate",
+              "type": "Number"
+            },
+            {
+              "name": "Tax",
+              "type": "Number"
+            },
+            {
+              "name": "Taxable",
+              "type": "Boolean"
+            },
+            {
+              "name": "Usage Unit",
+              "type": "Text"
+            },
+            {
+              "name": "Qty Ordered",
+              "type": "Number"
+            },
+            {
+              "name": "Quantity in Stock",
+              "type": "Number"
+            },
+            {
+              "name": "Reorder Level",
+              "type": "Number"
+            },
+            {
+              "name": "Handler",
+              "type": "Text"
+            },
+            {
+              "name": "Quantity in Demand",
+              "type": "Number"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Product Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_quotes",
+          "label": "Quotes",
+          "rows": "3,742",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Quote Number",
+              "type": "Text"
+            },
+            {
+              "name": "Subject",
+              "type": "Text"
+            },
+            {
+              "name": "Deal Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_deals",
+                "column": "Deal Name"
+              }
+            },
+            {
+              "name": "Quote Stage",
+              "type": "Text"
+            },
+            {
+              "name": "Valid Until",
+              "type": "Date"
+            },
+            {
+              "name": "Contact Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Full Name"
+              }
+            },
+            {
+              "name": "Carrier",
+              "type": "Text"
+            },
+            {
+              "name": "Account Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Account Name"
+              }
+            },
+            {
+              "name": "Quote Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Sub Total",
+              "type": "Currency"
+            },
+            {
+              "name": "Discount",
+              "type": "Currency"
+            },
+            {
+              "name": "Tax",
+              "type": "Currency"
+            },
+            {
+              "name": "Adjustment",
+              "type": "Currency"
+            },
+            {
+              "name": "Grand Total",
+              "type": "Currency"
+            },
+            {
+              "name": "Billing Street",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Street",
+              "type": "Text"
+            },
+            {
+              "name": "Billing City",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping City",
+              "type": "Text"
+            },
+            {
+              "name": "Billing State",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping State",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Code",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Code",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Country",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Country",
+              "type": "Text"
+            },
+            {
+              "name": "Terms and Conditions",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Team",
+              "type": "Text"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Quote Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_sales_orders",
+          "label": "Sales Orders",
+          "rows": "2,918",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "SO Number",
+              "type": "Text"
+            },
+            {
+              "name": "Subject",
+              "type": "Text"
+            },
+            {
+              "name": "Deal Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_deals",
+                "column": "Deal Name"
+              }
+            },
+            {
+              "name": "Purchase Order",
+              "type": "Text"
+            },
+            {
+              "name": "Quote Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_quotes",
+                "column": "Subject"
+              }
+            },
+            {
+              "name": "Due Date",
+              "type": "Date"
+            },
+            {
+              "name": "Pending",
+              "type": "Text"
+            },
+            {
+              "name": "Contact Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Full Name"
+              }
+            },
+            {
+              "name": "Carrier",
+              "type": "Text"
+            },
+            {
+              "name": "Excise Duty",
+              "type": "Currency"
+            },
+            {
+              "name": "Sales Commission",
+              "type": "Currency"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Account Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Account Name"
+              }
+            },
+            {
+              "name": "Sales Order Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Sub Total",
+              "type": "Currency"
+            },
+            {
+              "name": "Discount",
+              "type": "Currency"
+            },
+            {
+              "name": "Tax",
+              "type": "Currency"
+            },
+            {
+              "name": "Adjustment",
+              "type": "Currency"
+            },
+            {
+              "name": "Grand Total",
+              "type": "Currency"
+            },
+            {
+              "name": "Billing Street",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Street",
+              "type": "Text"
+            },
+            {
+              "name": "Billing City",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping City",
+              "type": "Text"
+            },
+            {
+              "name": "Billing State",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping State",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Code",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Code",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Country",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Country",
+              "type": "Text"
+            },
+            {
+              "name": "Terms and Conditions",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Customer No.",
+              "type": "Text"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Sales Order Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_purchase_orders",
+          "label": "Purchase Orders",
+          "rows": "1,156",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "PO Number",
+              "type": "Text"
+            },
+            {
+              "name": "Subject",
+              "type": "Text"
+            },
+            {
+              "name": "Vendor Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_vendors",
+                "column": "Vendor Name"
+              }
+            },
+            {
+              "name": "Contact Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Full Name"
+              }
+            },
+            {
+              "name": "PO Date",
+              "type": "Date"
+            },
+            {
+              "name": "Due Date",
+              "type": "Date"
+            },
+            {
+              "name": "Carrier",
+              "type": "Text"
+            },
+            {
+              "name": "Excise Duty",
+              "type": "Currency"
+            },
+            {
+              "name": "Sales Commission",
+              "type": "Currency"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Purchase Order Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Sub Total",
+              "type": "Currency"
+            },
+            {
+              "name": "Discount",
+              "type": "Currency"
+            },
+            {
+              "name": "Tax",
+              "type": "Currency"
+            },
+            {
+              "name": "Adjustment",
+              "type": "Currency"
+            },
+            {
+              "name": "Grand Total",
+              "type": "Currency"
+            },
+            {
+              "name": "Billing Street",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Street",
+              "type": "Text"
+            },
+            {
+              "name": "Billing City",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping City",
+              "type": "Text"
+            },
+            {
+              "name": "Billing State",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping State",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Code",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Code",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Country",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Country",
+              "type": "Text"
+            },
+            {
+              "name": "Terms and Conditions",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Tracking Number",
+              "type": "Text"
+            },
+            {
+              "name": "Requisition Number",
+              "type": "Text"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Purchase Order Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_invoices",
+          "label": "Invoices (Zoho CRM)",
+          "rows": "9,417",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Invoice Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Invoice Number",
+              "type": "Text"
+            },
+            {
+              "name": "Subject",
+              "type": "Text"
+            },
+            {
+              "name": "Sales Order",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_sales_orders",
+                "column": "Subject"
+              }
+            },
+            {
+              "name": "Invoice Date",
+              "type": "Date"
+            },
+            {
+              "name": "Purchase Order",
+              "type": "Text"
+            },
+            {
+              "name": "Due Date",
+              "type": "Date"
+            },
+            {
+              "name": "Excise Duty",
+              "type": "Currency"
+            },
+            {
+              "name": "Sales Commission",
+              "type": "Currency"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Account Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Account Name"
+              }
+            },
+            {
+              "name": "Contact Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Full Name"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Sub Total",
+              "type": "Currency"
+            },
+            {
+              "name": "Discount",
+              "type": "Currency"
+            },
+            {
+              "name": "Tax",
+              "type": "Currency"
+            },
+            {
+              "name": "Adjustment",
+              "type": "Currency"
+            },
+            {
+              "name": "Grand Total",
+              "type": "Currency"
+            },
+            {
+              "name": "Billing Street",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Street",
+              "type": "Text"
+            },
+            {
+              "name": "Billing City",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping City",
+              "type": "Text"
+            },
+            {
+              "name": "Billing State",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping State",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Code",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Code",
+              "type": "Text"
+            },
+            {
+              "name": "Billing Country",
+              "type": "Text"
+            },
+            {
+              "name": "Shipping Country",
+              "type": "Text"
+            },
+            {
+              "name": "Terms and Conditions",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Deal Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_deals",
+                "column": "Deal Name"
+              }
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Invoice Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_campaigns",
+          "label": "Campaigns",
+          "rows": "342",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Campaign Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Type",
+              "type": "Text"
+            },
+            {
+              "name": "Campaign Name",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Start Date",
+              "type": "Date"
+            },
+            {
+              "name": "End Date",
+              "type": "Date"
+            },
+            {
+              "name": "Expected Revenue",
+              "type": "Currency"
+            },
+            {
+              "name": "Budgeted Cost",
+              "type": "Currency"
+            },
+            {
+              "name": "Actual Cost",
+              "type": "Currency"
+            },
+            {
+              "name": "Expected Response",
+              "type": "Text"
+            },
+            {
+              "name": "Numbers sent",
+              "type": "Number"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Campaign",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_campaigns",
+                "column": "Campaign Name"
+              }
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Campaign Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_vendors",
+          "label": "Vendors",
+          "rows": "218",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Vendor Name",
+              "type": "Text"
+            },
+            {
+              "name": "Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Email",
+              "type": "Text"
+            },
+            {
+              "name": "Website",
+              "type": "Text"
+            },
+            {
+              "name": "GL Account",
+              "type": "Text"
+            },
+            {
+              "name": "Category",
+              "type": "Text"
+            },
+            {
+              "name": "Vendor Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Street",
+              "type": "Text"
+            },
+            {
+              "name": "City",
+              "type": "Text"
+            },
+            {
+              "name": "State",
+              "type": "Text"
+            },
+            {
+              "name": "Zip Code",
+              "type": "Text"
+            },
+            {
+              "name": "Country",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Email Opt Out",
+              "type": "Boolean"
+            },
+            {
+              "name": "Unsubscribed Mode",
+              "type": "Text"
+            },
+            {
+              "name": "Unsubscribed Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Vendor Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_price_books",
+          "label": "Price Books",
+          "rows": "24",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Price Book Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Price Book Name",
+              "type": "Text"
+            },
+            {
+              "name": "Active",
+              "type": "Boolean"
+            },
+            {
+              "name": "Pricing Model",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Tag",
+              "type": "Text"
+            },
+            {
+              "name": "Locked",
+              "type": "Boolean"
+            },
+            {
+              "name": "Last Activity Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Price Book Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_cases",
+          "label": "Cases",
+          "rows": "1,872",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Case Number",
+              "type": "Text"
+            },
+            {
+              "name": "Case Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Product Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_products",
+                "column": "Product Name"
+              }
+            },
+            {
+              "name": "Type",
+              "type": "Text"
+            },
+            {
+              "name": "Case Origin",
+              "type": "Text"
+            },
+            {
+              "name": "Related To",
+              "type": "Text"
+            },
+            {
+              "name": "Account Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Account Name"
+              }
+            },
+            {
+              "name": "Deal Name",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_deals",
+                "column": "Deal Name"
+              }
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Case Owner Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_users",
+          "label": "Users (Zoho CRM)",
+          "rows": "86",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "First Name",
+              "type": "Text"
+            },
+            {
+              "name": "Last Name",
+              "type": "Text"
+            },
+            {
+              "name": "Email",
+              "type": "Text"
+            },
+            {
+              "name": "Alias",
+              "type": "Text"
+            },
+            {
+              "name": "Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Mobile",
+              "type": "Text"
+            },
+            {
+              "name": "Website",
+              "type": "Text"
+            },
+            {
+              "name": "Fax",
+              "type": "Text"
+            },
+            {
+              "name": "Street",
+              "type": "Text"
+            },
+            {
+              "name": "City",
+              "type": "Text"
+            },
+            {
+              "name": "State",
+              "type": "Text"
+            },
+            {
+              "name": "Country",
+              "type": "Text"
+            },
+            {
+              "name": "Zip Code",
+              "type": "Text"
+            },
+            {
+              "name": "Language",
+              "type": "Text"
+            },
+            {
+              "name": "Country Locale",
+              "type": "Text"
+            },
+            {
+              "name": "Time Zone",
+              "type": "Text"
+            },
+            {
+              "name": "Role",
+              "type": "Text"
+            },
+            {
+              "name": "Date of Birth",
+              "type": "Date"
+            },
+            {
+              "name": "Added By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Added Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Profile",
+              "type": "Text"
+            },
+            {
+              "name": "Time Format",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Full Name",
+              "type": "Text"
+            },
+            {
+              "name": "Confirm",
+              "type": "Boolean"
+            },
+            {
+              "name": "Zuid",
+              "type": "Text"
+            },
+            {
+              "name": "Date Format",
+              "type": "Text"
+            },
+            {
+              "name": "Grouping",
+              "type": "Text"
+            },
+            {
+              "name": "Decimal",
+              "type": "Text"
+            },
+            {
+              "name": "Sort order preference",
+              "type": "Text"
+            },
+            {
+              "name": "Name format",
+              "type": "Text"
+            },
+            {
+              "name": "status reason",
+              "type": "Text"
+            },
+            {
+              "name": "Source",
+              "type": "Text"
+            },
+            {
+              "name": "Profile Name",
+              "type": "Text"
+            },
+            {
+              "name": "Role Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "crm_lead_notes",
+          "label": "Lead Notes",
+          "rows": "3,214",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_leads",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_contact_notes",
+          "label": "Contact Notes",
+          "rows": "5,481",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_account_notes",
+          "label": "Account Notes",
+          "rows": "2,096",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_deal_notes",
+          "label": "Deal Notes",
+          "rows": "1,873",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_deals",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_task_notes",
+          "label": "Task Notes",
+          "rows": "942",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_tasks",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_meeting_notes",
+          "label": "Meeting Notes",
+          "rows": "318",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_meetings",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_call_notes",
+          "label": "Call Notes",
+          "rows": "465",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_calls",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_product_notes",
+          "label": "Product Notes",
+          "rows": "124",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_products",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_quote_notes",
+          "label": "Quote Notes",
+          "rows": "687",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_quotes",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_sales_order_notes",
+          "label": "Sales Order Notes",
+          "rows": "512",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_sales_orders",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_purchase_order_notes",
+          "label": "Purchase Order Notes",
+          "rows": "203",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_purchase_orders",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_invoice_notes",
+          "label": "Invoice Notes",
+          "rows": "1,048",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_invoices",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_campaign_notes",
+          "label": "Campaign Notes",
+          "rows": "96",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_campaigns",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_vendor_notes",
+          "label": "Vendor Notes",
+          "rows": "58",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_vendors",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_price_book_notes",
+          "label": "Price Book Notes",
+          "rows": "12",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_price_books",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_case_notes",
+          "label": "Case Notes",
+          "rows": "734",
+          "columns": [
+            {
+              "name": "Id",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Note Title",
+              "type": "Text"
+            },
+            {
+              "name": "Note Content",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Note Owner Name",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_cases",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "crm_crm_club_memberships",
+          "label": "CRM_Club_Memberships",
+          "rows": "412",
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK",
+              "description": "Record id."
+            },
+            {
+              "name": "Contact",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Id"
+              },
+              "description": "CRM contact the membership belongs to."
+            },
+            {
+              "name": "Membership_Type",
+              "type": "Text",
+              "description": "Club tier (Gold, Silver, Family…)."
+            },
+            {
+              "name": "Start_Date",
+              "type": "Date",
+              "description": "Membership start."
+            },
+            {
+              "name": "Expiry_Date",
+              "type": "Date",
+              "description": "Membership expiry."
+            },
+            {
+              "name": "Renewed_On",
+              "type": "Date",
+              "description": "Last renewal date."
+            },
+            {
+              "name": "Status",
+              "type": "Text",
+              "description": "Membership status."
+            },
+            {
+              "name": "Fee",
+              "type": "Number",
+              "description": "Annual membership fee."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "helpdesk",
+      "label": "Helpdesk",
+      "fullLabel": "Zoho Desk",
+      "tables": [
+        {
+          "id": "helpdesk_accounts",
+          "label": "Accounts (Zoho Desk)",
+          "rows": "3,418",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Account Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Account Name",
+              "type": "Text"
+            },
+            {
+              "name": "Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Email",
+              "type": "Text"
+            },
+            {
+              "name": "Website",
+              "type": "Text"
+            },
+            {
+              "name": "Country",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "CRM ID",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_accounts",
+                "column": "Id"
+              }
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_agents",
+          "label": "Agents",
+          "rows": "124",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "First Name",
+              "type": "Text"
+            },
+            {
+              "name": "Middle Name",
+              "type": "Text"
+            },
+            {
+              "name": "Last Name",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Email",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "IsConfirmed",
+              "type": "Boolean"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Name",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_agent_department_relation",
+          "label": "Agent Department Relation",
+          "rows": "186",
+          "columns": [
+            {
+              "name": "Department",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_departments",
+                "column": "ID"
+              },
+              "key": "PK"
+            },
+            {
+              "name": "Agent",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_agents",
+                "column": "ID"
+              }
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_categories",
+          "label": "Categories",
+          "rows": "48",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Topic Owner",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Topic",
+              "type": "Text"
+            },
+            {
+              "name": "Category",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_contacts",
+          "label": "Contacts (Zoho Desk)",
+          "rows": "9,872",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "First Name",
+              "type": "Text"
+            },
+            {
+              "name": "Last Name",
+              "type": "Text"
+            },
+            {
+              "name": "Email",
+              "type": "Text"
+            },
+            {
+              "name": "Account ID",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_accounts",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Full Name",
+              "type": "Text"
+            },
+            {
+              "name": "Twitter",
+              "type": "Text"
+            },
+            {
+              "name": "Facebook",
+              "type": "Text"
+            },
+            {
+              "name": "CRM ID",
+              "type": "Text",
+              "lookup": {
+                "table": "crm_contacts",
+                "column": "Id"
+              }
+            },
+            {
+              "name": "Total Revenue To Get",
+              "type": "Currency"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Domain",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_departments",
+          "label": "Departments",
+          "rows": "12",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Department Name",
+              "type": "Text"
+            },
+            {
+              "name": "IsEnabled",
+              "type": "Boolean"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_products",
+          "label": "Products (Zoho Desk)",
+          "rows": "86",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Product Owner Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_agents",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Product Name",
+              "type": "Text"
+            },
+            {
+              "name": "Product Code",
+              "type": "Text"
+            },
+            {
+              "name": "Product Category",
+              "type": "Text"
+            },
+            {
+              "name": "Department Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_departments",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Manufacturer",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Unit Price",
+              "type": "Currency"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_solutions",
+          "label": "Solutions",
+          "rows": "1,458",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Solution Title",
+              "type": "Text"
+            },
+            {
+              "name": "Solution Owner Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_agents",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Department Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_departments",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Article Status",
+              "type": "Text"
+            },
+            {
+              "name": "Article Permission",
+              "type": "Text"
+            },
+            {
+              "name": "Answer",
+              "type": "Text"
+            },
+            {
+              "name": "Category",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Number of Comments",
+              "type": "Number"
+            },
+            {
+              "name": "Like Count",
+              "type": "Number"
+            },
+            {
+              "name": "Unlike Count",
+              "type": "Number"
+            },
+            {
+              "name": "Attachment Count",
+              "type": "Number"
+            },
+            {
+              "name": "Suggested Count",
+              "type": "Number"
+            },
+            {
+              "name": "Last UpVoted Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last DownVoted Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_surveys",
+          "label": "Surveys",
+          "rows": "5,672",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Survey Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Survey Rating",
+              "type": "Number"
+            },
+            {
+              "name": "Agent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_agents",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Department Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_departments",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Contact Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_contacts",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Ticket Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_tickets",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Account Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_accounts",
+                "column": "ID"
+              }
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_tasks",
+          "label": "Tasks (Zoho Desk)",
+          "rows": "2,346",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Task Owner Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_agents",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Subject",
+              "type": "Text"
+            },
+            {
+              "name": "Request Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_tickets",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Category",
+              "type": "Text"
+            },
+            {
+              "name": "Due Date",
+              "type": "Date"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Priority",
+              "type": "Text"
+            },
+            {
+              "name": "Department Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_departments",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_tickets",
+          "label": "Tickets",
+          "rows": "18,530",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Department Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_departments",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Contact Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_contacts",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Email",
+              "type": "Text"
+            },
+            {
+              "name": "Phone",
+              "type": "Text"
+            },
+            {
+              "name": "Subject",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Ticket Owner Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_agents",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Request Id",
+              "type": "Text"
+            },
+            {
+              "name": "Due Date",
+              "type": "Date"
+            },
+            {
+              "name": "Priority",
+              "type": "Text"
+            },
+            {
+              "name": "Product Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_products",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Channel",
+              "type": "Text"
+            },
+            {
+              "name": "To Address",
+              "type": "Text"
+            },
+            {
+              "name": "Customer Response Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Number of Threads",
+              "type": "Number"
+            },
+            {
+              "name": "Category",
+              "type": "Text"
+            },
+            {
+              "name": "Sub Category",
+              "type": "Text"
+            },
+            {
+              "name": "Is Escalated",
+              "type": "Boolean"
+            },
+            {
+              "name": "Classifications",
+              "type": "Text"
+            },
+            {
+              "name": "Status updated time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Ticket Closed Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Request reopen time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Assigned time",
+              "type": "DateTime"
+            },
+            {
+              "name": "First assigned time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Happiness Rating",
+              "type": "Number"
+            },
+            {
+              "name": "Agent Responded Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Number of Comments",
+              "type": "Number"
+            },
+            {
+              "name": "Resolution Time in Business Hours",
+              "type": "Number"
+            },
+            {
+              "name": "First Response Time in Business Hours",
+              "type": "Number"
+            },
+            {
+              "name": "Total Response Time in Business Hours",
+              "type": "Number"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Number of Responses",
+              "type": "Number"
+            },
+            {
+              "name": "Number of Outgoing",
+              "type": "Number"
+            },
+            {
+              "name": "Number of Reassign",
+              "type": "Number"
+            },
+            {
+              "name": "Number of Reopen",
+              "type": "Number"
+            },
+            {
+              "name": "Ticket Age in Days",
+              "type": "Number"
+            },
+            {
+              "name": "Assign Time (hrs)",
+              "type": "Number"
+            },
+            {
+              "name": "Resolution",
+              "type": "Text"
+            },
+            {
+              "name": "Shift(Ticket Creation)",
+              "type": "Text"
+            },
+            {
+              "name": "Ticket Touches",
+              "type": "Number"
+            },
+            {
+              "name": "Status Group",
+              "type": "Text"
+            },
+            {
+              "name": "Ticket Age Tier",
+              "type": "Text"
+            },
+            {
+              "name": "Requester Wait Time (hrs)",
+              "type": "Number"
+            },
+            {
+              "name": "First Reply Time (hrs)",
+              "type": "Number"
+            },
+            {
+              "name": "First Reply Time Age Tier",
+              "type": "Text"
+            },
+            {
+              "name": "Resolution time",
+              "type": "Number"
+            },
+            {
+              "name": "Completion Age Tier",
+              "type": "Text"
+            },
+            {
+              "name": "Ticket handling Mode",
+              "type": "Text"
+            },
+            {
+              "name": "Is First Call Resolution",
+              "type": "Boolean"
+            },
+            {
+              "name": "Assignee stations",
+              "type": "Text"
+            },
+            {
+              "name": "Absolute Resolution Time",
+              "type": "Number"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_time_entry",
+          "label": "Time Entry",
+          "rows": "7,904",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Agent Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_agents",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Executed Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Request Id",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_tickets",
+                "column": "ID"
+              }
+            },
+            {
+              "name": "Agent Cost Per Hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Additional Cost",
+              "type": "Currency"
+            },
+            {
+              "name": "Total Cost",
+              "type": "Currency"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Seconds Spent",
+              "type": "Number"
+            },
+            {
+              "name": "Charge Type",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "helpdesk_desk_customer_happiness",
+          "label": "DESK_Customer_Happiness",
+          "rows": "1,248",
+          "columns": [
+            {
+              "name": "id",
+              "type": "Text",
+              "key": "PK",
+              "description": "Record id."
+            },
+            {
+              "name": "ticketId",
+              "type": "Text",
+              "lookup": {
+                "table": "helpdesk_tickets",
+                "column": "ID"
+              },
+              "description": "Desk ticket the rating belongs to."
+            },
+            {
+              "name": "rating",
+              "type": "Text",
+              "description": "Happiness rating (1–5)."
+            },
+            {
+              "name": "feedback",
+              "type": "Text",
+              "description": "Free-text feedback."
+            },
+            {
+              "name": "createdTime",
+              "type": "DateTime",
+              "description": "Rating capture time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pm",
+      "label": "Project Management",
+      "fullLabel": "Zoho Projects",
+      "tables": [
+        {
+          "id": "pm_baseline",
+          "label": "Baseline",
+          "rows": "142",
+          "columns": [
+            {
+              "name": "Baseline ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Baseline Name",
+              "type": "Text"
+            },
+            {
+              "name": "Project ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_projects",
+                "column": "Project ID"
+              }
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "pm_bugs",
+          "label": "Bugs",
+          "rows": "3,764",
+          "columns": [
+            {
+              "name": "Project ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_projects",
+                "column": "Project ID"
+              }
+            },
+            {
+              "name": "Bug ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Bug Title",
+              "type": "Text"
+            },
+            {
+              "name": "Reporter ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Created Date",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Modified Date",
+              "type": "DateTime"
+            },
+            {
+              "name": "Assignee ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Flag",
+              "type": "Text"
+            },
+            {
+              "name": "DueDate",
+              "type": "Date"
+            },
+            {
+              "name": "Classification ID",
+              "type": "Text"
+            },
+            {
+              "name": "Classification",
+              "type": "Text"
+            },
+            {
+              "name": "Severity ID",
+              "type": "Text"
+            },
+            {
+              "name": "Severity",
+              "type": "Text"
+            },
+            {
+              "name": "Status ID",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Reproducible ID",
+              "type": "Text"
+            },
+            {
+              "name": "Reproducible",
+              "type": "Text"
+            },
+            {
+              "name": "Module ID",
+              "type": "Text"
+            },
+            {
+              "name": "Module",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Milestone ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_milestones",
+                "column": "Milestone ID"
+              }
+            },
+            {
+              "name": "Completed On",
+              "type": "DateTime"
+            },
+            {
+              "name": "Is Closed",
+              "type": "Boolean"
+            },
+            {
+              "name": "Escalation Level",
+              "type": "Number"
+            },
+            {
+              "name": "Bug Key",
+              "type": "Text"
+            },
+            {
+              "name": "Affected Milestone ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_milestones",
+                "column": "Milestone ID"
+              }
+            },
+            {
+              "name": "Rate Per Hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Tags and custom fields",
+              "type": "Text"
+            },
+            {
+              "name": "Cost Per Hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Associated Teams",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "pm_client_company",
+          "label": "Client Company",
+          "rows": "96",
+          "columns": [
+            {
+              "name": "Client ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Client Name",
+              "type": "Text"
+            },
+            {
+              "name": "Web Address",
+              "type": "Text"
+            },
+            {
+              "name": "Address",
+              "type": "Text"
+            },
+            {
+              "name": "City",
+              "type": "Text"
+            },
+            {
+              "name": "State",
+              "type": "Text"
+            },
+            {
+              "name": "Country",
+              "type": "Text"
+            },
+            {
+              "name": "Zip Code",
+              "type": "Text"
+            },
+            {
+              "name": "Second Address",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "pm_client_projects",
+          "label": "Client Projects",
+          "rows": "128",
+          "columns": [
+            {
+              "name": "Client ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_client_company",
+                "column": "Client ID"
+              },
+              "key": "PK"
+            },
+            {
+              "name": "Project ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_projects",
+                "column": "Project ID"
+              }
+            }
+          ]
+        },
+        {
+          "id": "pm_invoices",
+          "label": "Invoices (Zoho Projects)",
+          "rows": "1,208",
+          "columns": [
+            {
+              "name": "Entity ID",
+              "type": "Text"
+            },
+            {
+              "name": "Milestone ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_milestones",
+                "column": "Milestone ID"
+              }
+            },
+            {
+              "name": "Line Item ID",
+              "type": "Text"
+            },
+            {
+              "name": "Invoice ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Invoice Amount",
+              "type": "Currency"
+            }
+          ]
+        },
+        {
+          "id": "pm_milestones",
+          "label": "Milestones",
+          "rows": "3,418",
+          "columns": [
+            {
+              "name": "Milestone ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Milestone Name",
+              "type": "Text"
+            },
+            {
+              "name": "Start Date",
+              "type": "Date"
+            },
+            {
+              "name": "End Date",
+              "type": "Date"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Flag",
+              "type": "Text"
+            },
+            {
+              "name": "Owner ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Completed Date",
+              "type": "Date"
+            },
+            {
+              "name": "Project ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_projects",
+                "column": "Project ID"
+              }
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Budget",
+              "type": "Currency"
+            },
+            {
+              "name": "Threshold",
+              "type": "Number"
+            },
+            {
+              "name": "Tags",
+              "type": "Text"
+            },
+            {
+              "name": "Revenue Budget",
+              "type": "Currency"
+            }
+          ]
+        },
+        {
+          "id": "pm_milestone_on_baseline",
+          "label": "Milestone on Baseline",
+          "rows": "386",
+          "columns": [
+            {
+              "name": "Milestone ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_milestones",
+                "column": "Milestone ID"
+              },
+              "key": "PK"
+            },
+            {
+              "name": "Baseline ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_baseline",
+                "column": "Baseline ID"
+              }
+            },
+            {
+              "name": "Start Date",
+              "type": "Date"
+            },
+            {
+              "name": "End Date",
+              "type": "Date"
+            }
+          ]
+        },
+        {
+          "id": "pm_projects",
+          "label": "Projects",
+          "rows": "1,264",
+          "columns": [
+            {
+              "name": "Project ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Project Name",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Bug Prefix",
+              "type": "Text"
+            },
+            {
+              "name": "Group ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_project_groups",
+                "column": "Group ID"
+              }
+            },
+            {
+              "name": "Start Date",
+              "type": "Date"
+            },
+            {
+              "name": "End Date",
+              "type": "Date"
+            },
+            {
+              "name": "Billing Method",
+              "type": "Text"
+            },
+            {
+              "name": "Currency",
+              "type": "Text"
+            },
+            {
+              "name": "Rate Per Hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Project Budget",
+              "type": "Currency"
+            },
+            {
+              "name": "Budget Amount",
+              "type": "Currency"
+            },
+            {
+              "name": "Budget Hours",
+              "type": "Number"
+            },
+            {
+              "name": "Primary Client ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_client_company",
+                "column": "Client ID"
+              }
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Is Archived",
+              "type": "Boolean"
+            },
+            {
+              "name": "Completed On",
+              "type": "DateTime"
+            },
+            {
+              "name": "Fixed Cost",
+              "type": "Currency"
+            },
+            {
+              "name": "Budget Threshold",
+              "type": "Number"
+            },
+            {
+              "name": "Layout ID",
+              "type": "Text"
+            },
+            {
+              "name": "Is Completed",
+              "type": "Boolean"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Modified By",
+              "type": "Text"
+            },
+            {
+              "name": "Task Prefix",
+              "type": "Text"
+            },
+            {
+              "name": "Key",
+              "type": "Text"
+            },
+            {
+              "name": "Tags",
+              "type": "Text"
+            },
+            {
+              "name": "Cost Per Hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Revenue Budget",
+              "type": "Currency"
+            }
+          ]
+        },
+        {
+          "id": "pm_project_groups",
+          "label": "Project Groups",
+          "rows": "18",
+          "columns": [
+            {
+              "name": "Group ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Group Name",
+              "type": "Text"
+            },
+            {
+              "name": "Is Private",
+              "type": "Boolean"
+            },
+            {
+              "name": "Associated Teams",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "pm_project_users",
+          "label": "Project Users",
+          "rows": "342",
+          "columns": [
+            {
+              "name": "Project ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_projects",
+                "column": "Project ID"
+              },
+              "key": "PK"
+            },
+            {
+              "name": "User ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Role",
+              "type": "Text"
+            },
+            {
+              "name": "User Email",
+              "type": "Text"
+            },
+            {
+              "name": "Rate Per Hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Budget",
+              "type": "Currency"
+            },
+            {
+              "name": "Threshold",
+              "type": "Number"
+            },
+            {
+              "name": "Cost per hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Revenue Budget",
+              "type": "Currency"
+            }
+          ]
+        },
+        {
+          "id": "pm_tags",
+          "label": "Tags",
+          "rows": "214",
+          "columns": [
+            {
+              "name": "Tag ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Tag Name",
+              "type": "Text"
+            },
+            {
+              "name": "Tag Colour",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Updated Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Updated By",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "pm_tasks",
+          "label": "Tasks (Zoho Projects)",
+          "rows": "22,845",
+          "columns": [
+            {
+              "name": "Task ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Task Name",
+              "type": "Text"
+            },
+            {
+              "name": "Tasklist ID",
+              "type": "Text"
+            },
+            {
+              "name": "Tasklist Name",
+              "type": "Text"
+            },
+            {
+              "name": "Milestone ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_milestones",
+                "column": "Milestone ID"
+              }
+            },
+            {
+              "name": "Parent Task ID",
+              "type": "Text"
+            },
+            {
+              "name": "Parent Task Name",
+              "type": "Text"
+            },
+            {
+              "name": "Root Task ID",
+              "type": "Text"
+            },
+            {
+              "name": "Created By ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Owner IDs",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Start Date",
+              "type": "Date"
+            },
+            {
+              "name": "Due Date",
+              "type": "Date"
+            },
+            {
+              "name": "Completion Date",
+              "type": "Date"
+            },
+            {
+              "name": "Completion Percentage",
+              "type": "Number"
+            },
+            {
+              "name": "Priority",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Project ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_projects",
+                "column": "Project ID"
+              }
+            },
+            {
+              "name": "Owner Map",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Duration",
+              "type": "Number"
+            },
+            {
+              "name": "Duration Unit",
+              "type": "Text"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "New Status",
+              "type": "Text"
+            },
+            {
+              "name": "Key",
+              "type": "Text"
+            },
+            {
+              "name": "Rate Per Hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Billing Type",
+              "type": "Text"
+            },
+            {
+              "name": "Budget",
+              "type": "Currency"
+            },
+            {
+              "name": "Threshold",
+              "type": "Number"
+            },
+            {
+              "name": "Tags",
+              "type": "Text"
+            },
+            {
+              "name": "Dependency Status",
+              "type": "Text"
+            },
+            {
+              "name": "Cost per hour",
+              "type": "Currency"
+            },
+            {
+              "name": "Revenue Budget",
+              "type": "Currency"
+            },
+            {
+              "name": "Associated Teams",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "pm_tasks_bug_mapping",
+          "label": "Tasks Bug Mapping",
+          "rows": "1,156",
+          "columns": [
+            {
+              "name": "ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Task ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_tasks",
+                "column": "Task ID"
+              }
+            },
+            {
+              "name": "Bug ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_bugs",
+                "column": "Bug ID"
+              }
+            },
+            {
+              "name": "Is Associated From Task",
+              "type": "Boolean"
+            },
+            {
+              "name": "Associated By",
+              "type": "Text"
+            },
+            {
+              "name": "Associated Time",
+              "type": "DateTime"
+            }
+          ]
+        },
+        {
+          "id": "pm_tasks_on_baseline",
+          "label": "Tasks on Baseline",
+          "rows": "2,408",
+          "columns": [
+            {
+              "name": "Task ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_tasks",
+                "column": "Task ID"
+              },
+              "key": "PK"
+            },
+            {
+              "name": "Baseline ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_baseline",
+                "column": "Baseline ID"
+              }
+            },
+            {
+              "name": "Start Date",
+              "type": "Date"
+            },
+            {
+              "name": "End Date",
+              "type": "Date"
+            },
+            {
+              "name": "Duration",
+              "type": "Number"
+            },
+            {
+              "name": "Duration Unit",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "pm_task_work_hours_planned",
+          "label": "Task Work Hours Planned",
+          "rows": "8,932",
+          "columns": [
+            {
+              "name": "Task ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_tasks",
+                "column": "Task ID"
+              },
+              "key": "PK"
+            },
+            {
+              "name": "Owner ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Date",
+              "type": "Date"
+            },
+            {
+              "name": "Day",
+              "type": "Text"
+            },
+            {
+              "name": "Work Hours Planned",
+              "type": "Number"
+            }
+          ]
+        },
+        {
+          "id": "pm_teams",
+          "label": "Teams",
+          "rows": "24",
+          "columns": [
+            {
+              "name": "Team Name",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Description",
+              "type": "Text"
+            },
+            {
+              "name": "Team Email Alias",
+              "type": "Text"
+            },
+            {
+              "name": "Team Lead",
+              "type": "Text"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Updated Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Updated By",
+              "type": "Text"
+            },
+            {
+              "name": "Associated Project",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_projects",
+                "column": "Project Name"
+              }
+            },
+            {
+              "name": "Team Users",
+              "type": "Text"
+            }
+          ]
+        },
+        {
+          "id": "pm_timesheets",
+          "label": "Timesheets",
+          "rows": "31,209",
+          "columns": [
+            {
+              "name": "Project ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_projects",
+                "column": "Project ID"
+              }
+            },
+            {
+              "name": "Log ID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Task ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_tasks",
+                "column": "Task ID"
+              }
+            },
+            {
+              "name": "Title",
+              "type": "Text"
+            },
+            {
+              "name": "Notes",
+              "type": "Text"
+            },
+            {
+              "name": "Date",
+              "type": "Date"
+            },
+            {
+              "name": "Hours",
+              "type": "Number"
+            },
+            {
+              "name": "User ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Type",
+              "type": "Text"
+            },
+            {
+              "name": "Bug ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_bugs",
+                "column": "Bug ID"
+              }
+            },
+            {
+              "name": "Approval Status",
+              "type": "Text"
+            },
+            {
+              "name": "Approved By User ID",
+              "type": "Text",
+              "lookup": {
+                "table": "pm_users",
+                "column": "ZUID"
+              }
+            },
+            {
+              "name": "Approved By",
+              "type": "Text"
+            },
+            {
+              "name": "Last Modified Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Invoice Line Item ID",
+              "type": "Text"
+            },
+            {
+              "name": "Invoice ID",
+              "type": "Text"
+            },
+            {
+              "name": "Is Timer",
+              "type": "Boolean"
+            },
+            {
+              "name": "Start Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "End Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Created By",
+              "type": "Text"
+            },
+            {
+              "name": "Cost Per Hour",
+              "type": "Currency"
+            }
+          ]
+        },
+        {
+          "id": "pm_users",
+          "label": "Users (Zoho Projects)",
+          "rows": "210",
+          "columns": [
+            {
+              "name": "User Name",
+              "type": "Text"
+            },
+            {
+              "name": "User Email",
+              "type": "Text"
+            },
+            {
+              "name": "Role",
+              "type": "Text"
+            },
+            {
+              "name": "Profile",
+              "type": "Text"
+            },
+            {
+              "name": "Status",
+              "type": "Text"
+            },
+            {
+              "name": "Zpeople Employee ID",
+              "type": "Text"
+            },
+            {
+              "name": "ZUID",
+              "type": "Text",
+              "key": "PK"
+            },
+            {
+              "name": "Created Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Updated Time",
+              "type": "DateTime"
+            },
+            {
+              "name": "Last Accessed Time",
+              "type": "DateTime"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hs",
+      "label": "HubSpot",
+      "fullLabel": "HubSpot",
+      "tables": [
+        {
+          "id": "hs_hs_contacts",
+          "label": "HS_contacts",
+          "rows": "18,540",
+          "columns": [
+            {
+              "name": "vid",
+              "type": "Number",
+              "key": "PK",
+              "description": "HubSpot contact id."
+            },
+            {
+              "name": "email",
+              "type": "Text",
+              "description": "Email address."
+            },
+            {
+              "name": "firstname",
+              "type": "Text",
+              "description": "First name."
+            },
+            {
+              "name": "lastname",
+              "type": "Text",
+              "description": "Last name."
+            },
+            {
+              "name": "phone",
+              "type": "Text",
+              "description": "Phone number."
+            },
+            {
+              "name": "loyalty_id",
+              "type": "Text",
+              "description": "Loyalty member id."
+            },
+            {
+              "name": "associatedcompanyid",
+              "type": "Number",
+              "lookup": {
+                "table": "hs_hs_companies",
+                "column": "companyId"
+              },
+              "description": "Primary associated company."
+            },
+            {
+              "name": "lifecyclestage",
+              "type": "Text",
+              "description": "HubSpot lifecycle stage."
+            },
+            {
+              "name": "hs_email_optout",
+              "type": "Boolean",
+              "description": "Opted out of marketing email."
+            },
+            {
+              "name": "createdate",
+              "type": "DateTime",
+              "description": "Record creation time."
+            }
+          ]
+        },
+        {
+          "id": "hs_hs_companies",
+          "label": "HS_companies",
+          "rows": "2,140",
+          "columns": [
+            {
+              "name": "companyId",
+              "type": "Number",
+              "key": "PK",
+              "description": "HubSpot company id."
+            },
+            {
+              "name": "name",
+              "type": "Text",
+              "description": "Name."
+            },
+            {
+              "name": "domain",
+              "type": "Text",
+              "description": "Company domain."
+            },
+            {
+              "name": "industry",
+              "type": "Text",
+              "description": "Industry."
+            }
+          ]
+        },
+        {
+          "id": "hs_hs_campaigns",
+          "label": "HS_campaigns",
+          "rows": "86",
+          "columns": [
+            {
+              "name": "campaignId",
+              "type": "Text",
+              "key": "PK",
+              "description": "HubSpot campaign id."
+            },
+            {
+              "name": "name",
+              "type": "Text",
+              "description": "Name."
+            },
+            {
+              "name": "type",
+              "type": "Text",
+              "description": "Type."
+            },
+            {
+              "name": "startDate",
+              "type": "Date",
+              "description": "Start date."
+            },
+            {
+              "name": "endDate",
+              "type": "Date",
+              "description": "End date."
+            },
+            {
+              "name": "budget",
+              "type": "Number",
+              "description": "Campaign budget."
+            },
+            {
+              "name": "promo_code",
+              "type": "Text",
+              "description": "Promo code wired to the POS promotion."
+            }
+          ]
+        },
+        {
+          "id": "hs_hs_marketing_emails",
+          "label": "HS_marketing_emails",
+          "rows": "412",
+          "columns": [
+            {
+              "name": "emailId",
+              "type": "Number",
+              "key": "PK",
+              "description": "Marketing email id."
+            },
+            {
+              "name": "campaignId",
+              "type": "Text",
+              "lookup": {
+                "table": "hs_hs_campaigns",
+                "column": "campaignId"
+              },
+              "description": "HubSpot campaign id."
+            },
+            {
+              "name": "name",
+              "type": "Text",
+              "description": "Name."
+            },
+            {
+              "name": "subject",
+              "type": "Text",
+              "description": "Email subject line."
+            },
+            {
+              "name": "channel",
+              "type": "Text"
+            },
+            {
+              "name": "publishDate",
+              "type": "DateTime",
+              "description": "Send / publish time."
+            }
+          ]
+        },
+        {
+          "id": "hs_hs_email_events",
+          "label": "HS_email_events",
+          "rows": "96,300",
+          "columns": [
+            {
+              "name": "eventId",
+              "type": "Text",
+              "key": "PK",
+              "description": "Event id."
+            },
+            {
+              "name": "emailId",
+              "type": "Number",
+              "lookup": {
+                "table": "hs_hs_marketing_emails",
+                "column": "emailId"
+              },
+              "description": "Marketing email id."
+            },
+            {
+              "name": "recipient_vid",
+              "type": "Number",
+              "lookup": {
+                "table": "hs_hs_contacts",
+                "column": "vid"
+              },
+              "description": "Recipient contact id."
+            },
+            {
+              "name": "type",
+              "type": "Text",
+              "description": "Type."
+            },
+            {
+              "name": "created",
+              "type": "DateTime",
+              "description": "Event time."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sapmm",
+      "label": "SAP MM",
+      "fullLabel": "SAP Inventory and Purchasing",
+      "tables": [
+        {
+          "id": "sap_sap_t001w",
+          "label": "SAP_T001W",
+          "rows": "58",
+          "columns": [
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "key": "PK",
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "NAME1",
+              "type": "Text"
+            },
+            {
+              "name": "VLFKZ",
+              "type": "Text",
+              "description": "Plant category (DC vs store)."
+            },
+            {
+              "name": "REGIO",
+              "type": "Text",
+              "description": "Region code."
+            },
+            {
+              "name": "LAND1",
+              "type": "Text",
+              "description": "Country key."
+            },
+            {
+              "name": "ORT01",
+              "type": "Text",
+              "description": "City."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_lfa1",
+          "label": "SAP_LFA1",
+          "rows": "1,420",
+          "columns": [
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "key": "PK",
+              "description": "Vendor account number."
+            },
+            {
+              "name": "NAME1",
+              "type": "Text"
+            },
+            {
+              "name": "LAND1",
+              "type": "Text",
+              "description": "Country key."
+            },
+            {
+              "name": "KTOKK",
+              "type": "Text",
+              "description": "Vendor account group."
+            },
+            {
+              "name": "ZTERM",
+              "type": "Text",
+              "description": "Payment terms key."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_mara",
+          "label": "SAP_MARA",
+          "rows": "12,600",
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "key": "PK",
+              "description": "Material (item) number."
+            },
+            {
+              "name": "MATKL",
+              "type": "Text",
+              "description": "Material group."
+            },
+            {
+              "name": "PRDHA",
+              "type": "Text",
+              "description": "Product hierarchy."
+            },
+            {
+              "name": "MEINS",
+              "type": "Text",
+              "description": "Base unit of measure."
+            },
+            {
+              "name": "EAN11",
+              "type": "Text",
+              "description": "EAN / UPC barcode."
+            },
+            {
+              "name": "XCHPF",
+              "type": "Boolean",
+              "description": "Batch management requirement flag."
+            },
+            {
+              "name": "MHDHB",
+              "type": "Number",
+              "description": "Total shelf life in days."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_makt",
+          "label": "SAP_MAKT",
+          "rows": "25,200",
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mara",
+                "column": "MATNR"
+              },
+              "description": "Material (item) number."
+            },
+            {
+              "name": "SPRAS",
+              "type": "Text",
+              "description": "Language key."
+            },
+            {
+              "name": "MAKTX",
+              "type": "Text",
+              "description": "Material description."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_mch1",
+          "label": "SAP_MCH1",
+          "rows": "34,800",
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mara",
+                "column": "MATNR"
+              },
+              "description": "Material (item) number."
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "key": "PK",
+              "description": "Batch (lot) number."
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_lfa1",
+                "column": "LIFNR"
+              },
+              "description": "Vendor account number."
+            },
+            {
+              "name": "LICHA",
+              "type": "Text",
+              "description": "Vendor batch number."
+            },
+            {
+              "name": "HSDAT",
+              "type": "Date",
+              "description": "Production (pack) date."
+            },
+            {
+              "name": "VFDAT",
+              "type": "Date",
+              "description": "Shelf-life expiry date."
+            },
+            {
+              "name": "HERKL",
+              "type": "Text",
+              "description": "Country of origin."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_batch_class",
+          "label": "SAP_BATCH_CLASS",
+          "rows": "52,100",
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "description": "Material (item) number."
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mch1",
+                "column": "CHARG"
+              },
+              "description": "Batch (lot) number."
+            },
+            {
+              "name": "ATNAM",
+              "type": "Text",
+              "description": "Classification characteristic (e.g. GRADE, BRIX)."
+            },
+            {
+              "name": "ATWRT",
+              "type": "Text",
+              "description": "Characteristic value."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_mchb",
+          "label": "SAP_MCHB",
+          "rows": "148,000",
+          "columns": [
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "description": "Material (item) number."
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_t001w",
+                "column": "WERKS"
+              },
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "LGORT",
+              "type": "Text",
+              "description": "Storage location."
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mch1",
+                "column": "CHARG"
+              },
+              "description": "Batch (lot) number."
+            },
+            {
+              "name": "CLABS",
+              "type": "Number",
+              "description": "Unrestricted-use stock quantity."
+            },
+            {
+              "name": "CINSM",
+              "type": "Number",
+              "description": "Stock in quality inspection."
+            },
+            {
+              "name": "CSPEM",
+              "type": "Number",
+              "description": "Blocked stock quantity."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_eina",
+          "label": "SAP_EINA",
+          "rows": "9,800",
+          "columns": [
+            {
+              "name": "INFNR",
+              "type": "Text",
+              "key": "PK",
+              "description": "Purchasing info record number."
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mara",
+                "column": "MATNR"
+              },
+              "description": "Material (item) number."
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_lfa1",
+                "column": "LIFNR"
+              },
+              "description": "Vendor account number."
+            },
+            {
+              "name": "IDNLF",
+              "type": "Text",
+              "description": "Vendor item code (vendor material number)."
+            },
+            {
+              "name": "MEINS",
+              "type": "Text",
+              "description": "Base unit of measure."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_eine",
+          "label": "SAP_EINE",
+          "rows": "9,400",
+          "columns": [
+            {
+              "name": "INFNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_eina",
+                "column": "INFNR"
+              },
+              "description": "Purchasing info record number."
+            },
+            {
+              "name": "EKORG",
+              "type": "Text",
+              "description": "Purchasing organization."
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "NETPR",
+              "type": "Number",
+              "description": "Net price."
+            },
+            {
+              "name": "PEINH",
+              "type": "Number",
+              "description": "Price unit (per N units)."
+            },
+            {
+              "name": "APLFZ",
+              "type": "Number",
+              "description": "Planned delivery time in days."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_ekko",
+          "label": "SAP_EKKO",
+          "rows": "18,200",
+          "columns": [
+            {
+              "name": "EBELN",
+              "type": "Text",
+              "key": "PK",
+              "description": "Purchase order number."
+            },
+            {
+              "name": "BSART",
+              "type": "Text",
+              "description": "PO document type."
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_lfa1",
+                "column": "LIFNR"
+              },
+              "description": "Vendor account number."
+            },
+            {
+              "name": "RESWK",
+              "type": "Text",
+              "description": "Receiving plant (stock transport orders)."
+            },
+            {
+              "name": "BEDAT",
+              "type": "Date",
+              "description": "PO document date."
+            },
+            {
+              "name": "EKORG",
+              "type": "Text",
+              "description": "Purchasing organization."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_ekpo",
+          "label": "SAP_EKPO",
+          "rows": "46,700",
+          "columns": [
+            {
+              "name": "EBELN",
+              "type": "Text",
+              "key": "PK",
+              "lookup": {
+                "table": "sap_sap_ekko",
+                "column": "EBELN"
+              },
+              "description": "Purchase order number."
+            },
+            {
+              "name": "EBELP",
+              "type": "Text",
+              "key": "PK",
+              "description": "Purchase order item number."
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mara",
+                "column": "MATNR"
+              },
+              "description": "Material (item) number."
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_t001w",
+                "column": "WERKS"
+              },
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "MENGE",
+              "type": "Number",
+              "description": "Quantity."
+            },
+            {
+              "name": "MEINS",
+              "type": "Text",
+              "description": "Base unit of measure."
+            },
+            {
+              "name": "NETPR",
+              "type": "Number",
+              "description": "Net price."
+            },
+            {
+              "name": "EKET_EINDT",
+              "type": "Date",
+              "description": "Delivery date."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_likp",
+          "label": "SAP_LIKP",
+          "rows": "21,300",
+          "columns": [
+            {
+              "name": "VBELN",
+              "type": "Text",
+              "key": "PK",
+              "description": "Delivery number."
+            },
+            {
+              "name": "LFART",
+              "type": "Text",
+              "description": "Delivery type."
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_lfa1",
+                "column": "LIFNR"
+              },
+              "description": "Vendor account number."
+            },
+            {
+              "name": "KUNNR",
+              "type": "Text",
+              "description": "Ship-to customer number."
+            },
+            {
+              "name": "LFDAT",
+              "type": "Date",
+              "description": "Delivery date."
+            },
+            {
+              "name": "WADAT_IST",
+              "type": "Date",
+              "description": "Actual goods issue date."
+            },
+            {
+              "name": "BOLNR",
+              "type": "Text",
+              "description": "Bill of lading number."
+            },
+            {
+              "name": "TRAID",
+              "type": "Text",
+              "description": "Trailer / transport id."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_lips",
+          "label": "SAP_LIPS",
+          "rows": "39,500",
+          "columns": [
+            {
+              "name": "VBELN",
+              "type": "Text",
+              "key": "PK",
+              "lookup": {
+                "table": "sap_sap_likp",
+                "column": "VBELN"
+              },
+              "description": "Delivery number."
+            },
+            {
+              "name": "POSNR",
+              "type": "Text",
+              "key": "PK",
+              "description": "Delivery item number."
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "description": "Material (item) number."
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mch1",
+                "column": "CHARG"
+              },
+              "description": "Batch (lot) number."
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_t001w",
+                "column": "WERKS"
+              },
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "LFIMG",
+              "type": "Number",
+              "description": "Delivered quantity."
+            },
+            {
+              "name": "VRKME",
+              "type": "Text",
+              "description": "Sales unit of measure."
+            },
+            {
+              "name": "VGBEL",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_ekpo",
+                "column": "EBELN"
+              },
+              "description": "Reference PO number."
+            },
+            {
+              "name": "VGPOS",
+              "type": "Text",
+              "description": "Reference PO item."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_matdoc",
+          "label": "SAP_MATDOC",
+          "rows": "182,000",
+          "columns": [
+            {
+              "name": "MBLNR",
+              "type": "Text",
+              "key": "PK",
+              "description": "Material document number."
+            },
+            {
+              "name": "ZEILE",
+              "type": "Text",
+              "key": "PK",
+              "description": "Material document item."
+            },
+            {
+              "name": "BWART",
+              "type": "Text",
+              "description": "Movement type (101 receipt, 551 write-off, 701/702 count)."
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "description": "Material (item) number."
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mch1",
+                "column": "CHARG"
+              },
+              "description": "Batch (lot) number."
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_t001w",
+                "column": "WERKS"
+              },
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "LGORT",
+              "type": "Text",
+              "description": "Storage location."
+            },
+            {
+              "name": "MENGE",
+              "type": "Number",
+              "description": "Quantity."
+            },
+            {
+              "name": "DMBTR",
+              "type": "Number",
+              "description": "Amount in local currency."
+            },
+            {
+              "name": "BUDAT",
+              "type": "Date",
+              "description": "Posting date."
+            },
+            {
+              "name": "EBELN",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_ekpo",
+                "column": "EBELN"
+              },
+              "description": "Purchase order number."
+            },
+            {
+              "name": "VBELN_IM",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_likp",
+                "column": "VBELN"
+              },
+              "description": "Inbound delivery reference."
+            },
+            {
+              "name": "USNAM",
+              "type": "Text",
+              "description": "User name."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_qals",
+          "label": "SAP_QALS",
+          "rows": "7,600",
+          "columns": [
+            {
+              "name": "PRUEFLOS",
+              "type": "Text",
+              "key": "PK",
+              "description": "Inspection lot number."
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "description": "Material (item) number."
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mch1",
+                "column": "CHARG"
+              },
+              "description": "Batch (lot) number."
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "description": "Vendor account number."
+            },
+            {
+              "name": "MBLNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_matdoc",
+                "column": "MBLNR"
+              },
+              "description": "Material document number."
+            },
+            {
+              "name": "LOSMENGE",
+              "type": "Number",
+              "description": "Inspection lot quantity."
+            },
+            {
+              "name": "ENSTEHDAT",
+              "type": "Date",
+              "description": "Inspection lot creation date."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_qave",
+          "label": "SAP_QAVE",
+          "rows": "7,400",
+          "columns": [
+            {
+              "name": "PRUEFLOS",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_qals",
+                "column": "PRUEFLOS"
+              },
+              "description": "Inspection lot number."
+            },
+            {
+              "name": "VCODE",
+              "type": "Text",
+              "description": "Usage decision code."
+            },
+            {
+              "name": "VAUSWAHLMG",
+              "type": "Text",
+              "description": "Selected set / valuation result."
+            },
+            {
+              "name": "VDATUM",
+              "type": "Date",
+              "description": "Usage decision date."
+            },
+            {
+              "name": "VNAME",
+              "type": "Text",
+              "description": "User who recorded the decision."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_ewm_ordim_c",
+          "label": "SAP_EWM_ORDIM_C",
+          "rows": "96,400",
+          "columns": [
+            {
+              "name": "TANUM",
+              "type": "Text",
+              "key": "PK",
+              "description": "Warehouse task number."
+            },
+            {
+              "name": "LGNUM",
+              "type": "Text",
+              "description": "Warehouse number."
+            },
+            {
+              "name": "PROCTY",
+              "type": "Text",
+              "description": "Warehouse process type."
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "description": "Material (item) number."
+            },
+            {
+              "name": "CHARG",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_mch1",
+                "column": "CHARG"
+              },
+              "description": "Batch (lot) number."
+            },
+            {
+              "name": "VSOLA",
+              "type": "Number",
+              "description": "Requested quantity."
+            },
+            {
+              "name": "NISTA",
+              "type": "Number",
+              "description": "Confirmed quantity."
+            },
+            {
+              "name": "VLTYP",
+              "type": "Text",
+              "description": "Source storage type."
+            },
+            {
+              "name": "NLTYP",
+              "type": "Text",
+              "description": "Destination storage type."
+            },
+            {
+              "name": "CONFIRMED_AT",
+              "type": "DateTime"
+            },
+            {
+              "name": "CONFIRMED_BY",
+              "type": "Text"
+            },
+            {
+              "name": "REFDOC",
+              "type": "Text",
+              "description": "Reference document number."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sapfi",
+      "label": "SAP FI",
+      "fullLabel": "SAP Finance",
+      "tables": [
+        {
+          "id": "sap_sap_rbkp",
+          "label": "SAP_RBKP",
+          "rows": "15,800",
+          "columns": [
+            {
+              "name": "BELNR",
+              "type": "Text",
+              "key": "PK",
+              "description": "Accounting document number."
+            },
+            {
+              "name": "GJAHR",
+              "type": "Text",
+              "description": "Fiscal year."
+            },
+            {
+              "name": "BLART",
+              "type": "Text",
+              "description": "Document type."
+            },
+            {
+              "name": "LIFNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_lfa1",
+                "column": "LIFNR"
+              },
+              "description": "Vendor account number."
+            },
+            {
+              "name": "BLDAT",
+              "type": "Date",
+              "description": "Document date."
+            },
+            {
+              "name": "BUDAT",
+              "type": "Date",
+              "description": "Posting date."
+            },
+            {
+              "name": "RMWWR",
+              "type": "Number",
+              "description": "Gross invoice amount."
+            },
+            {
+              "name": "XRECH",
+              "type": "Boolean",
+              "description": "Invoice flag."
+            },
+            {
+              "name": "ZFBDT",
+              "type": "Date",
+              "description": "Baseline date for payment terms."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_rseg",
+          "label": "SAP_RSEG",
+          "rows": "38,900",
+          "columns": [
+            {
+              "name": "BELNR",
+              "type": "Text",
+              "key": "PK",
+              "lookup": {
+                "table": "sap_sap_rbkp",
+                "column": "BELNR"
+              },
+              "description": "Accounting document number."
+            },
+            {
+              "name": "BUZEI",
+              "type": "Text",
+              "key": "PK",
+              "description": "Invoice document line item."
+            },
+            {
+              "name": "EBELN",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_ekpo",
+                "column": "EBELN"
+              },
+              "description": "Purchase order number."
+            },
+            {
+              "name": "EBELP",
+              "type": "Text",
+              "description": "Purchase order item number."
+            },
+            {
+              "name": "MATNR",
+              "type": "Text",
+              "description": "Material (item) number."
+            },
+            {
+              "name": "MENGE",
+              "type": "Number",
+              "description": "Quantity."
+            },
+            {
+              "name": "WRBTR",
+              "type": "Number",
+              "description": "Amount in document currency."
+            },
+            {
+              "name": "LFBNR",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_matdoc",
+                "column": "MBLNR"
+              },
+              "description": "Reference material document number."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_acdoca",
+          "label": "SAP_ACDOCA",
+          "rows": "1,240,000",
+          "columns": [
+            {
+              "name": "BELNR",
+              "type": "Text",
+              "key": "PK",
+              "description": "Accounting document number."
+            },
+            {
+              "name": "DOCLN",
+              "type": "Text",
+              "key": "PK",
+              "description": "Ledger document line."
+            },
+            {
+              "name": "RLDNR",
+              "type": "Text",
+              "description": "Ledger."
+            },
+            {
+              "name": "RBUKRS",
+              "type": "Text",
+              "description": "Company code."
+            },
+            {
+              "name": "GJAHR",
+              "type": "Text",
+              "description": "Fiscal year."
+            },
+            {
+              "name": "RACCT",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_ska1",
+                "column": "SAKNR"
+              },
+              "description": "G/L account number."
+            },
+            {
+              "name": "RCNTR",
+              "type": "Text",
+              "description": "Cost center."
+            },
+            {
+              "name": "PRCTR",
+              "type": "Text",
+              "description": "Profit center."
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_t001w",
+                "column": "WERKS"
+              },
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "PS_POSID",
+              "type": "Text",
+              "description": "WBS element (project)."
+            },
+            {
+              "name": "BUDAT",
+              "type": "Date",
+              "description": "Posting date."
+            },
+            {
+              "name": "HSL",
+              "type": "Number",
+              "description": "Amount in local currency."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_acdocp",
+          "label": "SAP_ACDOCP",
+          "rows": "86,000",
+          "columns": [
+            {
+              "name": "PLAN_ID",
+              "type": "Text",
+              "key": "PK",
+              "description": "Plan document id."
+            },
+            {
+              "name": "CATEGORY",
+              "type": "Text",
+              "description": "Plan category."
+            },
+            {
+              "name": "RACCT",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_ska1",
+                "column": "SAKNR"
+              },
+              "description": "G/L account number."
+            },
+            {
+              "name": "PRCTR",
+              "type": "Text",
+              "description": "Profit center."
+            },
+            {
+              "name": "WERKS",
+              "type": "Text",
+              "lookup": {
+                "table": "sap_sap_t001w",
+                "column": "WERKS"
+              },
+              "description": "Plant — DC or store location code."
+            },
+            {
+              "name": "FISCYEARPER",
+              "type": "Text",
+              "description": "Fiscal year / period."
+            },
+            {
+              "name": "HSL",
+              "type": "Number",
+              "description": "Amount in local currency."
+            }
+          ]
+        },
+        {
+          "id": "sap_sap_ska1",
+          "label": "SAP_SKA1",
+          "rows": "312",
+          "columns": [
+            {
+              "name": "SAKNR",
+              "type": "Text",
+              "key": "PK",
+              "description": "G/L account number."
+            },
+            {
+              "name": "KTOPL",
+              "type": "Text",
+              "description": "Chart of accounts."
+            },
+            {
+              "name": "TXT50",
+              "type": "Text",
+              "description": "G/L account description."
+            },
+            {
+              "name": "XBILK",
+              "type": "Boolean",
+              "description": "Balance sheet account flag."
+            },
+            {
+              "name": "GVTYP",
+              "type": "Text",
+              "description": "P&L statement account type."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sf",
+      "label": "Snowflake POS",
+      "fullLabel": "Snowflake POS",
+      "tables": [
+        {
+          "id": "sf_sf_pos_transaction_header",
+          "label": "SF_POS_TRANSACTION_HEADER",
+          "rows": "2,140,000",
+          "columns": [
+            {
+              "name": "TXN_ID",
+              "type": "Text",
+              "key": "PK",
+              "description": "POS transaction id."
+            },
+            {
+              "name": "STORE_CODE",
+              "type": "Text",
+              "description": "Store location code."
+            },
+            {
+              "name": "BUSINESS_DATE",
+              "type": "Date",
+              "description": "Trading date."
+            },
+            {
+              "name": "TXN_TS",
+              "type": "DateTime",
+              "description": "Transaction timestamp."
+            },
+            {
+              "name": "REGISTER_ID",
+              "type": "Text",
+              "description": "Register / lane id."
+            },
+            {
+              "name": "LOYALTY_ID",
+              "type": "Text",
+              "description": "Loyalty member id."
+            },
+            {
+              "name": "CHANNEL",
+              "type": "Text",
+              "description": "Sales channel."
+            },
+            {
+              "name": "TOTAL_AMT",
+              "type": "Number",
+              "description": "Basket total."
+            }
+          ]
+        },
+        {
+          "id": "sf_sf_pos_transaction_line",
+          "label": "SF_POS_TRANSACTION_LINE",
+          "rows": "5,860,000",
+          "columns": [
+            {
+              "name": "TXN_ID",
+              "type": "Text",
+              "key": "PK",
+              "lookup": {
+                "table": "sf_sf_pos_transaction_header",
+                "column": "TXN_ID"
+              },
+              "description": "POS transaction id."
+            },
+            {
+              "name": "LINE_NO",
+              "type": "Number",
+              "key": "PK",
+              "description": "Basket line number."
+            },
+            {
+              "name": "UPC",
+              "type": "Text",
+              "description": "UPC / GTIN scanned at the lane."
+            },
+            {
+              "name": "PLU",
+              "type": "Text",
+              "description": "Price look-up code (loose produce)."
+            },
+            {
+              "name": "QTY",
+              "type": "Number",
+              "description": "Units sold."
+            },
+            {
+              "name": "WEIGHT_LB",
+              "type": "Number",
+              "description": "Catch weight in pounds."
+            },
+            {
+              "name": "UNIT_PRICE",
+              "type": "Number",
+              "description": "Shelf price per unit."
+            },
+            {
+              "name": "DISCOUNT_AMT",
+              "type": "Number",
+              "description": "Line discount amount."
+            },
+            {
+              "name": "PROMO_CODE",
+              "type": "Text",
+              "lookup": {
+                "table": "sf_sf_pos_promotion",
+                "column": "PROMO_CODE"
+              },
+              "description": "Promotion code."
+            },
+            {
+              "name": "EXT_AMT",
+              "type": "Number",
+              "description": "Extended line amount."
+            }
+          ]
+        },
+        {
+          "id": "sf_sf_pos_tender",
+          "label": "SF_POS_TENDER",
+          "rows": "2,480,000",
+          "columns": [
+            {
+              "name": "TXN_ID",
+              "type": "Text",
+              "lookup": {
+                "table": "sf_sf_pos_transaction_header",
+                "column": "TXN_ID"
+              },
+              "description": "POS transaction id."
+            },
+            {
+              "name": "TENDER_SEQ",
+              "type": "Number",
+              "description": "Tender sequence within the transaction."
+            },
+            {
+              "name": "TENDER_TYPE",
+              "type": "Text",
+              "description": "Payment tender (cash, card, wallet…)."
+            },
+            {
+              "name": "AMOUNT",
+              "type": "Number",
+              "description": "Tendered amount."
+            }
+          ]
+        },
+        {
+          "id": "sf_sf_pos_promotion",
+          "label": "SF_POS_PROMOTION",
+          "rows": "148",
+          "columns": [
+            {
+              "name": "PROMO_CODE",
+              "type": "Text",
+              "key": "PK",
+              "description": "Promotion code."
+            },
+            {
+              "name": "PROMO_NAME",
+              "type": "Text",
+              "description": "Promotion name."
+            },
+            {
+              "name": "PROMO_TYPE",
+              "type": "Text",
+              "description": "Promotion mechanic."
+            },
+            {
+              "name": "DISCOUNT_PCT",
+              "type": "Number",
+              "description": "Percent discount."
+            },
+            {
+              "name": "START_DATE",
+              "type": "Date"
+            },
+            {
+              "name": "END_DATE",
+              "type": "Date"
+            },
+            {
+              "name": "VENDOR_FUNDED",
+              "type": "Boolean",
+              "description": "Supplier funds the discount."
+            },
+            {
+              "name": "VENDOR_ID",
+              "type": "Text",
+              "description": "Funding supplier id."
+            }
+          ]
+        },
+        {
+          "id": "sf_sf_store_traffic",
+          "label": "SF_STORE_TRAFFIC",
+          "rows": "1,680,000",
+          "columns": [
+            {
+              "name": "STORE_CODE",
+              "type": "Text",
+              "description": "Store location code."
+            },
+            {
+              "name": "BUSINESS_DATE",
+              "type": "Date",
+              "description": "Trading date."
+            },
+            {
+              "name": "HOUR",
+              "type": "Number",
+              "description": "Hour of day (0–23)."
+            },
+            {
+              "name": "ENTRIES",
+              "type": "Number",
+              "description": "People entering the store."
+            },
+            {
+              "name": "EXITS",
+              "type": "Number",
+              "description": "People leaving the store."
+            },
+            {
+              "name": "SENSOR_ID",
+              "type": "Text",
+              "description": "Door counter sensor id."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "az",
+      "label": "Azure",
+      "fullLabel": "Azure App and OMS",
+      "tables": [
+        {
+          "id": "az_az_app_users",
+          "label": "AZ_APP_USERS",
+          "rows": "84,200",
+          "columns": [
+            {
+              "name": "app_user_id",
+              "type": "Text",
+              "key": "PK",
+              "description": "App user id."
+            },
+            {
+              "name": "loyalty_id",
+              "type": "Text",
+              "description": "Loyalty member id."
+            },
+            {
+              "name": "email_hash",
+              "type": "Text",
+              "description": "Hashed email (identity matching)."
+            },
+            {
+              "name": "phone_hash",
+              "type": "Text",
+              "description": "Hashed phone (identity matching)."
+            },
+            {
+              "name": "signup_ts",
+              "type": "DateTime",
+              "description": "Signup timestamp."
+            },
+            {
+              "name": "os",
+              "type": "Text",
+              "description": "Device OS."
+            }
+          ]
+        },
+        {
+          "id": "az_az_app_sessions",
+          "label": "AZ_APP_SESSIONS",
+          "rows": "1,120,000",
+          "columns": [
+            {
+              "name": "session_id",
+              "type": "Text",
+              "key": "PK",
+              "description": "App session id."
+            },
+            {
+              "name": "app_user_id",
+              "type": "Text",
+              "lookup": {
+                "table": "az_az_app_users",
+                "column": "app_user_id"
+              },
+              "description": "App user id."
+            },
+            {
+              "name": "start_ts",
+              "type": "DateTime",
+              "description": "Session start."
+            },
+            {
+              "name": "end_ts",
+              "type": "DateTime",
+              "description": "Session end."
+            },
+            {
+              "name": "store_checkin_code",
+              "type": "Text",
+              "description": "Store checked into during the session."
+            },
+            {
+              "name": "device",
+              "type": "Text",
+              "description": "Device model."
+            }
+          ]
+        },
+        {
+          "id": "az_az_app_events",
+          "label": "AZ_APP_EVENTS",
+          "rows": "8,400,000",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "Text",
+              "key": "PK",
+              "description": "App event id."
+            },
+            {
+              "name": "session_id",
+              "type": "Text",
+              "lookup": {
+                "table": "az_az_app_sessions",
+                "column": "session_id"
+              },
+              "description": "App session id."
+            },
+            {
+              "name": "event_ts",
+              "type": "DateTime",
+              "description": "Event timestamp."
+            },
+            {
+              "name": "event_name",
+              "type": "Text",
+              "description": "Event name (app_open, add_to_cart…)."
+            },
+            {
+              "name": "sku",
+              "type": "Text",
+              "description": "Item SKU referenced by the event/line."
+            },
+            {
+              "name": "payload_json",
+              "type": "Text",
+              "description": "Raw event payload (JSON)."
+            }
+          ]
+        },
+        {
+          "id": "az_az_oms_orders",
+          "label": "AZ_OMS_ORDERS",
+          "rows": "312,000",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "Text",
+              "key": "PK",
+              "description": "Online order id."
+            },
+            {
+              "name": "app_user_id",
+              "type": "Text",
+              "lookup": {
+                "table": "az_az_app_users",
+                "column": "app_user_id"
+              },
+              "description": "App user id."
+            },
+            {
+              "name": "store_code",
+              "type": "Text",
+              "description": "Fulfilling store code."
+            },
+            {
+              "name": "order_ts",
+              "type": "DateTime",
+              "description": "Order placement timestamp."
+            },
+            {
+              "name": "fulfillment_type",
+              "type": "Text",
+              "description": "Pickup vs delivery."
+            },
+            {
+              "name": "slot_start",
+              "type": "DateTime",
+              "description": "Fulfillment slot start."
+            },
+            {
+              "name": "slot_end",
+              "type": "DateTime",
+              "description": "Fulfillment slot end."
+            },
+            {
+              "name": "order_total",
+              "type": "Number",
+              "description": "Order value."
+            },
+            {
+              "name": "delivery_fee",
+              "type": "Number",
+              "description": "Delivery fee."
+            },
+            {
+              "name": "status",
+              "type": "Text",
+              "description": "Order status."
+            }
+          ]
+        },
+        {
+          "id": "az_az_oms_order_lines",
+          "label": "AZ_OMS_ORDER_LINES",
+          "rows": "764,000",
+          "columns": [
+            {
+              "name": "order_id",
+              "type": "Text",
+              "key": "PK",
+              "lookup": {
+                "table": "az_az_oms_orders",
+                "column": "order_id"
+              },
+              "description": "Online order id."
+            },
+            {
+              "name": "line_no",
+              "type": "Number",
+              "key": "PK",
+              "description": "Order line number."
+            },
+            {
+              "name": "sku",
+              "type": "Text",
+              "description": "Item SKU referenced by the event/line."
+            },
+            {
+              "name": "qty_ordered",
+              "type": "Number",
+              "description": "Units ordered."
+            },
+            {
+              "name": "qty_picked",
+              "type": "Number",
+              "description": "Units actually picked."
+            },
+            {
+              "name": "sub_sku",
+              "type": "Text",
+              "description": "Substitute SKU offered."
+            },
+            {
+              "name": "sub_accepted",
+              "type": "Boolean",
+              "description": "Customer accepted the substitution."
+            },
+            {
+              "name": "picker_id",
+              "type": "Text",
+              "description": "Associate who picked the line."
+            }
+          ]
+        },
+        {
+          "id": "az_az_oms_fulfillment_events",
+          "label": "AZ_OMS_FULFILLMENT_EVENTS",
+          "rows": "1,020,000",
+          "columns": [
+            {
+              "name": "event_id",
+              "type": "Text",
+              "key": "PK",
+              "description": "App event id."
+            },
+            {
+              "name": "order_id",
+              "type": "Text",
+              "lookup": {
+                "table": "az_az_oms_orders",
+                "column": "order_id"
+              },
+              "description": "Online order id."
+            },
+            {
+              "name": "event_type",
+              "type": "Text",
+              "description": "Fulfillment event type."
+            },
+            {
+              "name": "event_ts",
+              "type": "DateTime",
+              "description": "Event timestamp."
+            }
+          ]
+        },
+        {
+          "id": "az_az_supplier_asn_files",
+          "label": "AZ_SUPPLIER_ASN_FILES",
+          "rows": "44,600",
+          "columns": [
+            {
+              "name": "file_row_id",
+              "type": "Text",
+              "key": "PK",
+              "description": "Row id within the landed ASN file."
+            },
+            {
+              "name": "blob_path",
+              "type": "Text",
+              "description": "Object-store path of the landed file."
+            },
+            {
+              "name": "supplier_code",
+              "type": "Text",
+              "description": "Supplier code as sent by the vendor."
+            },
+            {
+              "name": "raw_line",
+              "type": "Text",
+              "description": "Unparsed raw line from the file."
+            },
+            {
+              "name": "landed_at",
+              "type": "DateTime",
+              "description": "Time the file landed."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

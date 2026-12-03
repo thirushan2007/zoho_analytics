@@ -1,0 +1,239 @@
+/* ============================================================
+   summary-view.css — Summary report (New Summary)
+   Layout + table chrome only — controls use za-* / helpers.
+   ============================================================ */
+
+.main-content:has(.sv-page) {
+  padding: 0;
+  overflow: hidden;
+  background: var(--za-bg-canvas);
+}
+
+.main-content:has(.sv-page) .page-shell {
+  height: 100%;
+  overflow: hidden;
+}
+
+.sv-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  background: var(--za-bg-canvas);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-base);
+  line-height: var(--za-leading-snug);
+  color: var(--za-text-primary);
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.sv-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--za-pad-m);
+  flex-shrink: 0;
+  padding: var(--za-space-20) var(--za-pad-m) 0;
+}
+
+.sv-header__left {
+  min-width: 0;
+}
+
+.sv-title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-l);
+  min-width: 0;
+}
+
+.sv-title {
+  margin: 0;
+  font-size: var(--za-text-2xl);
+  font-weight: var(--za-weight-bold);
+  line-height: var(--za-leading-tight);
+  color: var(--za-text-primary);
+}
+
+.sv-title-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-xs);
+  flex-shrink: 0;
+}
+
+.sv-header__right {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  flex-shrink: 0;
+}
+
+.sv-btn-plus {
+  width: var(--za-space-32);
+  padding: 0;
+}
+
+.sv-btn-plus .za-icon {
+  color: inherit;
+}
+
+.sv-title-icon-btn {
+  width: var(--za-space-28);
+  height: var(--za-space-28);
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--za-text-secondary);
+}
+
+.sv-title-icon-btn:hover,
+.sv-title-icon-btn[aria-expanded="true"] {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.sv-toolbar-icon-btn {
+  width: var(--za-space-32);
+  height: var(--za-space-32);
+  padding: 0;
+}
+
+.sv-toolbar-icon-btn .za-icon {
+  color: var(--za-text-secondary);
+}
+
+/* ── Toolbar ──────────────────────────────────────────────── */
+.sv-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--za-pad-m);
+  flex-shrink: 0;
+  padding: var(--za-pad-m);
+}
+
+.sv-toolbar__left {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  min-width: 0;
+}
+
+.sv-toolbar__left .za-btn.is-active {
+  background: var(--za-bg-hover);
+  border-color: var(--za-border-2);
+  color: var(--za-text-primary);
+}
+
+/* ── Body + table ─────────────────────────────────────────── */
+.sv-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 var(--za-pad-m) var(--za-pad-m);
+}
+
+.sv-table-wrap {
+  min-width: min-content;
+}
+
+.sv-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.sv-table__th,
+.sv-table__td {
+  border: 1px solid var(--za-border-3);
+  padding: var(--za-gap-s) var(--za-pad-s);
+  vertical-align: top;
+  text-align: left;
+}
+
+.sv-table__th {
+  background: var(--za-bg-subtle);
+  font-weight: var(--za-weight-bold);
+  color: var(--za-text-primary);
+  white-space: nowrap;
+}
+
+.sv-table__th-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-width: 0;
+}
+
+.sv-table__th-sort {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--za-text-secondary);
+}
+
+.sv-table__th--index,
+.sv-table__td--index {
+  width: 44px;
+  text-align: center;
+  color: var(--za-text-secondary);
+  vertical-align: middle;
+}
+
+.sv-table__th--account-id,
+.sv-table__td--account-id {
+  width: 14%;
+}
+
+.sv-table__th--account-name,
+.sv-table__td--account-name {
+  width: 14%;
+}
+
+.sv-table__th--description,
+.sv-table__td--description {
+  width: 28%;
+}
+
+.sv-table__th--account-type,
+.sv-table__td--account-type {
+  width: 10%;
+}
+
+.sv-table__th--currency,
+.sv-table__td--currency {
+  width: 8%;
+}
+
+.sv-table__th--linked-id,
+.sv-table__td--linked-id {
+  width: 12%;
+}
+
+.sv-table__th--total,
+.sv-table__td--total {
+  width: 12%;
+  text-align: right;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.sv-table__tr:nth-child(even) .sv-table__td {
+  background: var(--za-bg-surface);
+}
+
+.sv-table__td--description {
+  line-height: var(--za-leading-normal);
+}
+
+.sv-table__empty {
+  padding: var(--za-pad-l);
+  text-align: center;
+  color: var(--za-text-secondary);
+  font-style: italic;
+}
+
+@media (max-width: 960px) {
+  .sv-header {
+    flex-direction: column;
+  }
+}

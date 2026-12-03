@@ -1,0 +1,163 @@
+/* ============================================================
+   ribbon.css — Corner ribbon badge (Default workspace)
+   ------------------------------------------------------------
+   Markup:
+
+     <span class="za-ribbon">
+       <span class="za-ribbon__label">Default</span>
+     </span>
+   ============================================================ */
+
+/*
+ * Card corner badge — IDC Home .defaultDB on .viewCard:
+ * content-box 14×~33 + pad 1 8 1 16 → outer 16×57, radius 0,
+ * parent overflow:hidden clips top-right to the card’s 8px radius.
+ * Org cards use .za-default-ribbon-badge (live ZDBHome .defaultDB).
+ */
+.za-ribbon {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: block;
+  box-sizing: content-box;
+  width: auto;
+  min-width: 0;
+  height: 14px;
+  padding: var(--za-space-1) var(--za-space-8) var(--za-space-1) var(--za-space-16);
+  border-radius: 0;
+  background: var(--za-brand-primary);
+  color: var(--za-text-on-accent);
+  pointer-events: none;
+  white-space: nowrap;
+  font-size: var(--za-text-2xs);
+  line-height: 14px;
+  text-align: start;
+}
+
+.za-ribbon__label {
+  font-family: var(--za-font-lato);
+  font-size: inherit;
+  font-weight: var(--za-weight-regular);
+  line-height: 14px;
+  letter-spacing: normal;
+  color: inherit;
+  text-transform: uppercase;
+}
+
+/*
+ * Default badge — live ZDBHome `.defaultDB` (grid card corner + list row trail).
+ * Measured: 57×16 outer (content-box 14px lh + pad 1/8/1/16), Lato 10px/400.
+ */
+.za-default-ribbon-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 1;
+  display: block;
+  box-sizing: content-box;
+  width: auto;
+  min-width: 0;
+  height: 14px;
+  padding: var(--za-space-1) var(--za-space-8) var(--za-space-1) var(--za-space-16);
+  border-radius: 0;
+  background: var(--za-brand-primary);
+  color: var(--za-text-on-accent);
+  pointer-events: none;
+  white-space: nowrap;
+  font-family: var(--za-font-lato);
+  font-size: var(--za-text-2xs);
+  line-height: 14px;
+  text-align: start;
+}
+
+.za-default-ribbon-badge__label {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: var(--za-weight-regular);
+  line-height: 14px;
+  letter-spacing: normal;
+  color: inherit;
+  text-transform: none;
+}
+
+/* Live `.defaultDB::before` — swallowtail notch (corner: card bg; list: see --inline) */
+.za-default-ribbon-badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 8px 8px 8px 10px;
+  border-color: transparent transparent transparent var(--za-bg-canvas);
+}
+
+/*
+ * List row badge — live `.ZRSHome-nav-list-row .defaultDB` only.
+ * Absolute trail at inset-inline-end 20px / top 15px; notch matches list bg (#f7f7f7).
+ * Card/grid corner badge keeps the rule above (white notch, top-right).
+ */
+.za-default-ribbon-badge--inline {
+  position: absolute;
+  top: 15px;
+  inset-inline-end: 20px;
+  right: 20px;
+  z-index: 1;
+  display: block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+
+.za-default-ribbon-badge--inline::before {
+  border-color: transparent transparent transparent var(--za-default-ribbon-badge-list-notch);
+}
+
+/*
+ * Inline list ribbon — IDC Home / explorer list “DEFAULT” flag.
+ * Measured from live screenshot: 18px tall, ~6px left arrow tip,
+ * right corners ~2px radius, brand blue fill, white uppercase label.
+ */
+.za-ribbon--inline {
+  position: relative;
+  top: auto;
+  right: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: auto;
+  min-width: 0;
+  height: 18px;
+  margin-inline-start: var(--za-space-8);
+  padding: 0 var(--za-space-8);
+  border-radius: 0 var(--za-radius-xs) var(--za-radius-xs) 0;
+  flex-shrink: 0;
+  line-height: 1;
+  text-align: center;
+}
+
+/* Left-pointing arrow tip (solid triangle attached to body) */
+.za-ribbon--inline::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 9px 6px 9px 0;
+  border-color: transparent var(--za-brand-primary) transparent transparent;
+}
+
+/* Showcase demo frame — overflow clips corner badge like home cards */
+.za-input-showcase__cell--ribbon {
+  position: relative;
+  width: 180px;
+  height: 72px;
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  background: var(--za-bg-canvas);
+  overflow: hidden;
+}

@@ -1,0 +1,113 @@
+/* ============================================================
+   spacing.css — Zoho Analytics Spacing & Sizing Tokens
+   Prefix: --za-
+   Covers: raw scale · padding/gap · radius · shadow · shell
+           dimensions · control heights · z-index
+   ============================================================ */
+
+:root {
+
+  /* ----------------------------------------------------------
+     1. RAW SPACING SCALE (from Primitives > Spacing)
+     ---------------------------------------------------------- */
+  --za-space-1:  1px;
+  --za-space-2:  2px;
+  --za-space-4:  4px;
+  --za-space-8:  8px;
+  --za-space-12: 12px;
+  --za-space-16: 16px;
+  --za-space-20: 20px;
+  --za-space-24: 24px;
+  --za-space-28: 28px;
+  --za-space-32: 32px;
+  --za-space-36: 36px;
+  --za-space-40: 40px;
+  --za-space-44: 44px;
+  --za-space-48: 48px;
+  --za-space-52: 52px;
+  --za-space-56: 56px;
+  --za-space-60: 60px;
+  --za-space-80: 80px;
+
+  /* ----------------------------------------------------------
+     2. SEMANTIC PADDING / GAP
+        Resolved from Tokens: Spacing > Desktop/L
+        Padding! Gap! Spacing!
+     ---------------------------------------------------------- */
+  --za-pad-xxxs: 2px;    /* XXXS */
+  --za-pad-xxs:  4px;    /* XXS  */
+  --za-pad-xs:   8px;    /* XS   */
+  --za-pad-s:    12px;   /* S    */
+  --za-pad-m:    16px;   /* M    */
+  --za-pad-l:    24px;   /* L    */
+  --za-pad-xl:   32px;   /* XL   */
+  --za-pad-2xl:  40px;   /* 2XL  */
+
+  /* Gap */
+  --za-gap-xs: 2px;   /* xS */
+  --za-gap-s:  4px;   /* S  */
+  --za-gap-m:  8px;   /* M  */
+  --za-gap-l:  12px;  /* L  */
+  --za-gap-xl: 12px;  /* XL */
+
+  /* ----------------------------------------------------------
+     3. BORDER RADIUS
+        Resolved from Tokens: Spacing > Desktop/L > Radius
+     ---------------------------------------------------------- */
+  --za-radius-icon: 1px;    /* Radius-ICON */
+  --za-radius-xs:   2px;    /* XS  */
+  --za-radius-s:    4px;    /* S   */
+  --za-radius-m:    8px;    /* M   */
+  --za-radius-l:    12px;   /* L   */
+  --za-radius-xl:   16px;   /* XL  */
+  --za-radius-2xl:  24px;   /* 2XL */
+  --za-radius-3xl:  32px;   /* 3XL */
+  --za-radius-4xl:  40px;   /* 4XL */
+  --za-radius-full: 999px;
+
+  /* ----------------------------------------------------------
+     4. ELEVATION / DROP SHADOW
+        Resolved from Tokens: Spacing > Desktop/L > DropShadow
+        (uses elevation colors from colors.css)
+     ---------------------------------------------------------- */
+  --za-shadow-s:  0 2px  4px  var(--za-elevation-s);
+  --za-shadow-m:  0 4px  8px  var(--za-elevation-m);
+  --za-shadow-l:  0 8px  12px var(--za-elevation-l);
+  --za-shadow-xl: 0 8px  16px var(--za-elevation-l);
+
+  /* ----------------------------------------------------------
+     5. SHELL DIMENSIONS (layout constants — not in token JSON)
+     ---------------------------------------------------------- */
+  --za-topbar-h:            48px; /* Figma Top Nav Bar  */
+  --za-sidebar-w:           64px; /* Figma Side Nav Bar */
+  --za-sidebar-w-collapsed: 44px;
+  --za-sidebar-item-h:      64px; /* Figma "Side bar menu" cell */
+  --za-create-panel-w:     416px; /* Figma Create panel  */
+  --za-module-panel-w:       350px; /* default module panel width */
+  --za-module-panel-w-min:   300px;
+  --za-module-panel-w-max:   600px;
+  --za-feedback-pane-w:    698px; /* At Your Service feedback side pane */
+  --za-subnav-w:            72px;
+
+  /* Page padding */
+  --za-page-pad-y: 24px;
+  --za-page-pad-x: 32px;
+  --za-card-pad:   16px 18px;
+
+  /* ----------------------------------------------------------
+     6. CONTROL HEIGHTS
+     ---------------------------------------------------------- */
+  --za-control-h-sm: 26px;   /* pills / badges     */
+  --za-control-h-md: 32px;   /* icon buttons / inputs */
+  --za-control-h-lg: 36px;   /* primary buttons    */
+  --za-control-h-xl: 46px;   /* hero prompt bar    */
+
+  /* ----------------------------------------------------------
+     7. Z-INDEX SCALE
+     ---------------------------------------------------------- */
+  --za-z-menu:  200;
+  --za-z-popup: 1000; /* floating menus above page chrome */
+  --za-z-modal: 1200;
+  --za-z-popover: 1250; /* color picker + nested menus above modals */
+  --za-z-toast: 1300; /* toast notifications above modals / topbar */
+}

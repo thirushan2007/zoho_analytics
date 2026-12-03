@@ -1,0 +1,68 @@
+/* ============================================================
+   funnel-chart.css — Funnel chart (Figma 8530:39617)
+   ============================================================ */
+
+.za-funnel-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 634px;
+  max-width: 100%;
+  height: 360px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--za-font-sans);
+}
+
+.za-funnel-chart__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.za-funnel-chart__stage--orange {
+  fill: var(--za-funnel-chart-orange);
+}
+
+.za-funnel-chart__stage--purple {
+  fill: var(--za-funnel-chart-purple);
+}
+
+.za-funnel-chart__stage--green {
+  fill: var(--za-funnel-chart-green);
+}
+
+.za-funnel-chart__stage--blue {
+  fill: var(--za-funnel-chart-blue);
+}
+
+.za-funnel-chart__stage--pink {
+  fill: var(--za-funnel-chart-pink);
+}
+
+.za-funnel-chart__stage--yellow {
+  fill: var(--za-funnel-chart-yellow);
+}
+
+.za-funnel-chart__label {
+  fill: var(--za-funnel-chart-label);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-sm);
+  font-weight: var(--za-weight-regular);
+  line-height: var(--za-leading-snug);
+  text-anchor: middle;
+  dominant-baseline: middle;
+  pointer-events: none;
+}
+
+.za-input-showcase__row--funnel-chart {
+  grid-template-columns: 140px minmax(634px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--funnel-chart {
+  padding: 10px 0 14px;
+}

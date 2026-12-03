@@ -1,0 +1,69 @@
+/* ============================================================
+   pie-chart.css — Pie / Semi Pie / Ring / Semi Ring
+   Figma component set 8530:39864 (Design System — Zoho Analytics)
+   ------------------------------------------------------------
+   Variants (markup via pieChart() helper):
+     pie | semi-pie | ring | semi-ring
+
+   Default segment fills: --za-pie-segment-green … blue (colors.css)
+   ============================================================ */
+
+.za-pie-chart {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 670px;
+  max-width: 100%;
+  height: 300px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--za-font-sans);
+}
+
+.za-pie-chart__svg {
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.za-pie-chart--pie .za-pie-chart__svg,
+.za-pie-chart--ring .za-pie-chart__svg {
+  width: 303px;
+  height: auto;
+}
+
+.za-pie-chart--semi-pie .za-pie-chart__svg,
+.za-pie-chart--semi-ring .za-pie-chart__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.za-pie-chart__segment--1 {
+  fill: var(--za-pie-segment-green);
+}
+
+.za-pie-chart__segment--2 {
+  fill: var(--za-pie-segment-purple);
+}
+
+.za-pie-chart__segment--3 {
+  fill: var(--za-pie-segment-orange);
+}
+
+.za-pie-chart__segment--4 {
+  fill: var(--za-pie-segment-blue);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--pie-chart {
+  grid-template-columns: 104px minmax(670px, max-content);
+  align-items: center;
+}
+
+.za-input-showcase__cell--pie-chart {
+  padding: 10px 0 14px;
+}

@@ -1,0 +1,212 @@
+/* ============================================================
+   alert.css — Alert dialog (Figma component set 2603:5058)
+   ------------------------------------------------------------
+   Variants (Property 1):
+     Alert       — icon + message + actions
+     Multi-list  — + list panel + footnote
+
+   Markup:
+
+     <div class="za-alert" role="alertdialog" aria-labelledby="…">
+       <div class="za-alert__inner">
+         <div class="za-alert__main">
+           <svg class="za-alert__icon">…</svg>
+           <div class="za-alert__copy">
+             <h2 class="za-alert__title">Alert Message</h2>
+             <p class="za-alert__desc">…</p>
+           </div>
+         </div>
+         <!-- multi-list only -->
+         <div class="za-alert__extra">
+           <div class="za-alert__panel">…</div>
+           <p class="za-alert__footnote">…</p>
+         </div>
+         <div class="za-alert__actions">…buttons…</div>
+       </div>
+     </div>
+   ============================================================ */
+
+.za-alert {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 460px;
+  max-width: 100%;
+  padding: var(--za-pad-l);              /* 24px */
+  border: none;
+  border-top: 3px solid var(--za-alert-accent);
+  border-radius: var(--za-radius-l);     /* 12px */
+  background: var(--za-alert-bg);
+  box-shadow: var(--za-alert-shadow);
+  font-family: var(--za-font-sans);
+}
+
+.za-alert__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-pad-l);                  /* 24px */
+  width: 412px;
+  max-width: 100%;
+}
+
+.za-alert__main {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  width: 100%;
+}
+
+.za-alert__icon {
+  display: block;
+  flex-shrink: 0;
+  width: 41px;
+  height: 37px;
+  color: var(--za-alert-accent);
+}
+
+.za-alert__copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);                  /* 8px */
+  min-width: 0;
+  flex: 1;
+  color: var(--za-text-primary);
+}
+
+.za-alert__title {
+  margin: 0;
+  font-size: var(--za-text-lg);          /* 16px — Alert variant */
+  font-weight: var(--za-weight-bold);
+  line-height: 20px;
+}
+
+.za-alert--multi .za-alert__title {
+  font-size: var(--za-text-lg);          /* 16px — Multi-list */
+  line-height: normal;
+}
+
+.za-alert__desc {
+  margin: 0;
+  font-size: var(--za-text-md);          /* 14px */
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+}
+
+/* Inline field row (e.g. Access Validity) inside alert copy */
+.za-alert__field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--za-gap-m);
+  width: 100%;
+}
+
+.za-alert__field-label {
+  margin: 0;
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  white-space: nowrap;
+}
+
+.za-alert__field .za-input-field {
+  width: var(--za-space-80);
+  flex-shrink: 0;
+}
+
+/* ── Additional data (Multi-list) ─────────────────────────── */
+.za-alert__extra {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-m);                  /* 8px */
+  width: 100%;
+}
+
+.za-alert__panel {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);                  /* 16px between groups */
+  width: 100%;
+  height: 68px;
+  padding: var(--za-pad-s);              /* 12px */
+  overflow: hidden;
+  border: 1px solid var(--za-border-3);  /* #C6CED9 */
+  border-radius: var(--za-radius-s);     /* 4px */
+}
+
+.za-alert__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-l);                  /* 12px */
+  min-width: 0;
+}
+
+.za-alert__group-title {
+  margin: 0;
+  font-size: var(--za-text-md);          /* 14px */
+  font-weight: var(--za-weight-bold);
+  line-height: normal;
+  color: var(--za-text-primary);
+  white-space: nowrap;
+}
+
+.za-alert__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--za-gap-m);                  /* 8px */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 324px;
+}
+
+.za-alert__list-item {
+  margin: 0;
+  width: 113px;
+  font-size: var(--za-text-md);          /* 14px */
+  font-weight: var(--za-weight-regular);
+  line-height: normal;
+  color: var(--za-text-primary);
+}
+
+.za-alert__footnote {
+  margin: 0;
+  width: 100%;
+  font-size: var(--za-text-md);          /* 14px */
+  font-weight: var(--za-weight-regular);
+  line-height: normal;
+  color: var(--za-text-primary);
+}
+
+/* ── Actions ──────────────────────────────────────────────── */
+.za-alert__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+}
+
+.za-alert--multi .za-alert__actions {
+  width: auto;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--alert {
+  grid-template-columns: 96px minmax(280px, 1fr);
+  align-items: start;
+}
+
+.za-input-showcase__cell--alert {
+  display: flex;
+  justify-content: flex-start;
+  padding: 8px 0;
+}

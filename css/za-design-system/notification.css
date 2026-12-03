@@ -1,0 +1,157 @@
+/* ============================================================
+   notification.css — Toast Notification (Figma 981:1372)
+   ------------------------------------------------------------
+   Variants (Property 1):
+     Success · Error · Warning · Default
+
+   Markup:
+
+     <div class="za-notification za-notification--success" role="status">
+       <div class="za-notification__body">
+         <span class="za-notification__icon" aria-hidden="true">…svg…</span>
+         <p class="za-notification__text">Notification message</p>
+       </div>
+       <div class="za-notification__dismiss">
+         <span class="za-notification__rule" aria-hidden="true"></span>
+         <button type="button" class="za-notification__close" aria-label="Dismiss">
+           …x svg…
+         </button>
+       </div>
+     </div>
+   ============================================================ */
+
+.za-notification {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-m);                 /* 8px */
+  min-height: 48px;
+  max-width: 700px;
+  padding: var(--za-pad-s);             /* 12px */
+  border: 1px solid var(--za-notification-success-border);
+  border-radius: var(--za-radius-4xl);  /* 40px — pill */
+  background: var(--za-notification-bg);
+  box-shadow: var(--za-notification-shadow);
+  font-family: var(--za-font-sans);
+}
+
+.za-notification__body {
+  display: flex;
+  align-items: center;
+  gap: var(--za-gap-m);                 /* 8px */
+  min-width: 0;
+}
+
+.za-notification__icon {
+  display: block;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+}
+
+.za-notification__text {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--za-text-md);         /* 14px */
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-notification-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-notification__dismiss {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--za-gap-m);
+  padding-left: var(--za-pad-xs);
+}
+
+.za-notification__rule {
+  display: block;
+  width: 0;
+  height: 14.5px;
+  border-left: 1px solid var(--za-notification-divider);
+}
+
+.za-notification__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--za-text-primary);
+  cursor: pointer;
+}
+
+.za-notification__close svg {
+  display: block;
+  width: 8px;
+  height: 8px;
+}
+
+.za-notification__close:hover { opacity: 0.65; }
+
+/* ── Variants ────────────────────────────────────────────── */
+.za-notification--success {
+  border-color: var(--za-notification-success-border);
+}
+
+.za-notification--error {
+  border-color: var(--za-notification-error-border);
+}
+
+.za-notification--warning {
+  border-color: var(--za-notification-warning-border);
+}
+
+.za-notification--default {
+  border-color: var(--za-notification-default-border);
+}
+
+/* Floating toast host (top of viewport) */
+.za-notification-host {
+  position: fixed;
+  top: var(--za-pad-xs);
+  left: 50%;
+  z-index: var(--za-z-toast, 1300);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-gap-m);
+  width: max-content;
+  max-width: calc(100vw - var(--za-pad-l));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.za-notification-host__item {
+  pointer-events: auto;
+  opacity: 0;
+  transform: translateY(calc(-1 * var(--za-pad-xs)));
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.za-notification-host__item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.za-notification.is-floating {
+  max-width: min(700px, calc(100vw - var(--za-pad-l)));
+}
+
+.za-notification.is-floating .za-notification__text {
+  white-space: normal;
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE
+   ---------------------------------------------------------- */
+.za-input-showcase__row--notification {
+  grid-template-columns: 72px minmax(280px, 1fr);
+}

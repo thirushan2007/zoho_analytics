@@ -1,0 +1,116 @@
+/* ============================================================
+   toggle.css — Toggle Button (Figma component set 2608:5626)
+   ------------------------------------------------------------
+   Variants:
+     ON      — On / Off                (track fill + thumb position)
+     Enable  — On / Off                (Enabled / Disabled)
+     Oder    — Text Button / Button Text (label-before vs label-after)
+
+   Built on a real <input type="checkbox"> so state, keyboard focus,
+   and forms all work without JS. Markup:
+
+     <label class="za-toggle">
+       <input type="checkbox" class="za-toggle__input" checked />
+       <span class="za-toggle__track"><span class="za-toggle__thumb"></span></span>
+       <span class="za-toggle__label">Radio button - on/off - enable/disable</span>
+     </label>
+
+   For the "Text Button" order (label before the switch), swap the
+   label span to the front and add the --reverse modifier:
+
+     <label class="za-toggle za-toggle--reverse">
+       <span class="za-toggle__label">…</span>
+       <input type="checkbox" class="za-toggle__input" />
+       <span class="za-toggle__track"><span class="za-toggle__thumb"></span></span>
+     </label>
+   ============================================================ */
+
+.za-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-s);
+  min-height: 20px;
+  cursor: pointer;
+}
+
+.za-toggle--reverse { flex-direction: row-reverse; }
+
+.za-toggle:has(.za-toggle__input:disabled) { cursor: not-allowed; }
+
+/* Visually hidden but focusable/checkable — the track + thumb are the
+   visible control, styled off the input's checked/disabled state. */
+.za-toggle__input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Track (30×16, pill) ──────────────────────────────────── */
+.za-toggle__track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: 30px;
+  height: 16px;
+  padding: 2px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-color-neutral-t70);   /* Off · Enabled */
+  transition: background 0.15s ease;
+}
+
+.za-toggle__input:checked ~ .za-toggle__track {
+  background: var(--za-brand-primary);       /* On · Enabled  #2C66DD */
+}
+
+.za-toggle__input:disabled ~ .za-toggle__track {
+  background: var(--za-color-neutral-t40);   /* Off · Disabled #A0ADBF */
+}
+
+.za-toggle__input:checked:disabled ~ .za-toggle__track {
+  background: var(--za-color-blue-t50);      /* On · Disabled  #80A3EB */
+}
+
+.za-toggle__input:focus-visible ~ .za-toggle__track {
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Thumb (12px circle) ──────────────────────────────────── */
+.za-toggle__thumb {
+  width: 12px;
+  height: 12px;
+  border-radius: var(--za-radius-full);
+  background: var(--za-color-white);
+  transition: transform 0.15s ease;
+}
+
+.za-toggle__input:checked ~ .za-toggle__track .za-toggle__thumb {
+  transform: translateX(14px);   /* track 30 − thumb 12 − 2×padding 2 */
+}
+
+/* ── Label ────────────────────────────────────────────────── */
+.za-toggle__label {
+  overflow: hidden;
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-md);
+  font-weight: var(--za-weight-regular);
+  line-height: 20px;
+  color: var(--za-text-primary);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.za-toggle:has(.za-toggle__input:disabled) .za-toggle__label {
+  color: var(--za-text-disabled);
+}
+
+/* ----------------------------------------------------------
+   SHOWCASE — narrower grid than the 6-variant input gallery
+   (reuses .za-input-showcase* layout from input.css)
+   ---------------------------------------------------------- */
+.za-input-showcase__row--toggle {
+  grid-template-columns: 72px repeat(2, minmax(140px, 1fr));
+}
+

@@ -1,0 +1,359 @@
+{
+  "ZR-explorer": {
+    "name": "explorer",
+    "label": "Explorer",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "sideNavBarIcons.svg"
+  },
+  "ZR-dashboards": {
+    "name": "dashboards",
+    "label": "Dashboard",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "sideNavBarIcons.svg"
+  },
+  "ZR-reports": {
+    "name": "reports",
+    "label": "Reports",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "sideNavBarIcons.svg"
+  },
+  "ZR-data": {
+    "name": "data",
+    "label": "Data",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "sideNavBarIcons.svg"
+  },
+  "ZR-zia": {
+    "name": "zia",
+    "label": "Zia",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "sideNavBarIcons.svg"
+  },
+  "ZR-dataSocure": {
+    "name": "data-source",
+    "label": "Data Sources",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "sideNavBarIcons.svg"
+  },
+  "ZR-settings": {
+    "name": "settings",
+    "label": "Settings",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "sideNavBarIcons.svg"
+  },
+  "ZR-trash": {
+    "name": "trash",
+    "label": "Trash",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "sideNavBarIcons.svg"
+  },
+  "ZA-codestudioDefault": {
+    "name": "code-studio",
+    "label": "Code Studio",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "navBarIcons.svg"
+  },
+  "ZA-AutoML_nav": {
+    "name": "auto-ml",
+    "label": "Auto ML",
+    "category": "nav",
+    "tier": "lg",
+    "sprite": "commonIcons.svg"
+  },
+  "ZA-Elements": {
+    "name": "elements",
+    "label": "Elements",
+    "category": "action",
+    "tier": "md",
+    "sprite": "baseIcons.svg"
+  },
+  "ZR-widget": {
+    "name": "widgets",
+    "label": "Widgets",
+    "category": "action",
+    "tier": "md",
+    "sprite": "baseIcons.svg"
+  },
+  "ZA-Undo": {
+    "name": "undo",
+    "label": "Undo",
+    "category": "action",
+    "tier": "sm",
+    "sprite": "zaExplorerIcons.svg"
+  },
+  "ZR-fav": {
+    "name": "favorite",
+    "label": "Favorite",
+    "category": "action",
+    "tier": "sm",
+    "sprite": "baseIcons.svg"
+  },
+  "ZR-refresh": {
+    "name": "refresh",
+    "label": "Refresh",
+    "category": "action",
+    "tier": "sm",
+    "sprite": "baseIcons.svg"
+  },
+  "ZA-Save": {
+    "name": "save",
+    "label": "Save",
+    "category": "action",
+    "tier": "sm",
+    "sprite": "baseIcons.svg"
+  },
+  "ZR-more": {
+    "name": "more",
+    "label": "More",
+    "category": "action",
+    "tier": "sm",
+    "sprite": "baseIcons.svg"
+  },
+  "file:images/za-ds/table-help.svg": {
+    "name": "table-help",
+    "label": "Help",
+    "category": "table",
+    "tier": "sm",
+    "file": "images/za-ds/table-help.svg"
+  },
+  "file:images/za-ds/table-expand.svg": {
+    "name": "table-expand",
+    "label": "Expand",
+    "category": "table",
+    "tier": "sm",
+    "file": "images/za-ds/table-expand.svg"
+  },
+  "file:images/za-ds/table-collapse.svg": {
+    "name": "table-collapse",
+    "label": "Collapse",
+    "category": "table",
+    "tier": "sm",
+    "file": "images/za-ds/table-collapse.svg"
+  },
+  "file:images/za-ds/table-copy.svg": {
+    "name": "table-copy",
+    "label": "Copy",
+    "category": "table",
+    "tier": "sm",
+    "file": "images/za-ds/table-copy.svg"
+  },
+  "file:images/za-ds/table-delete.svg": {
+    "name": "table-delete",
+    "label": "Delete",
+    "category": "table",
+    "tier": "sm",
+    "file": "images/za-ds/table-delete.svg"
+  },
+  "file:images/za-ds/table-edit.svg": {
+    "name": "table-edit",
+    "label": "Edit",
+    "category": "table",
+    "tier": "sm",
+    "file": "images/za-ds/table-edit.svg"
+  },
+  "file:images/za-ds/table-options.svg": {
+    "name": "table-options",
+    "label": "Options",
+    "category": "table",
+    "tier": "sm",
+    "file": "images/za-ds/table-options.svg"
+  },
+  "file:images/za-ds/status-check.svg": {
+    "name": "status-check",
+    "label": "Success",
+    "category": "status",
+    "tier": "xs",
+    "file": "images/za-ds/status-check.svg"
+  },
+  "file:images/za-ds/status-lock.svg": {
+    "name": "status-lock",
+    "label": "Locked",
+    "category": "status",
+    "tier": "xs",
+    "file": "images/za-ds/status-lock.svg"
+  },
+  "file:images/za-ds/status-alert.svg": {
+    "name": "status-alert",
+    "label": "Alert",
+    "category": "status",
+    "tier": "xs",
+    "file": "images/za-ds/status-alert.svg"
+  },
+  "file:images/za-ds/status-shield.svg": {
+    "name": "status-shield",
+    "label": "In progress",
+    "category": "status",
+    "tier": "xs",
+    "file": "images/za-ds/status-shield.svg"
+  },
+  "file:images/za-ds/feedback/ask-question.svg": {
+    "name": "ask-question",
+    "label": "Ask question",
+    "category": "feedback",
+    "tier": "sm",
+    "file": "images/za-ds/feedback/ask-question.svg"
+  },
+  "file:images/za-ds/feedback/report-bug.svg": {
+    "name": "report-bug",
+    "label": "Report bug",
+    "category": "feedback",
+    "tier": "sm",
+    "file": "images/za-ds/feedback/report-bug.svg"
+  },
+  "file:images/za-ds/feedback/suggest-feature.svg": {
+    "name": "suggest-feature",
+    "label": "Suggest feature",
+    "category": "feedback",
+    "tier": "sm",
+    "file": "images/za-ds/feedback/suggest-feature.svg"
+  },
+  "file:images/import/facebook-ads.svg": {
+    "name": "facebook-ads",
+    "label": "Facebook Ads",
+    "category": "logo",
+    "tier": "logo",
+    "file": "images/import/facebook-ads.svg"
+  },
+  "file:images/import/linkedin-ads.svg": {
+    "name": "linkedin-ads",
+    "label": "LinkedIn Ads",
+    "category": "logo",
+    "tier": "logo",
+    "file": "images/import/linkedin-ads.svg"
+  },
+  "file:images/import/google-search-console.svg": {
+    "name": "google-search-console",
+    "label": "Google Search Console",
+    "category": "logo",
+    "tier": "logo",
+    "file": "images/import/google-search-console.svg"
+  },
+  "file:images/import/semrush.svg": {
+    "name": "semrush",
+    "label": "SEMRUSH",
+    "category": "logo",
+    "tier": "logo",
+    "file": "images/import/semrush.svg"
+  },
+  "file:images/import/klaviyo.svg": {
+    "name": "klaviyo",
+    "label": "Klaviyo",
+    "category": "logo",
+    "tier": "logo",
+    "file": "images/import/klaviyo.svg"
+  },
+  "file:images/dashboard-editor/dashboard-reports.svg": {
+    "name": "dashboard-reports",
+    "label": "Reports",
+    "category": "action",
+    "tier": "md",
+    "file": "images/dashboard-editor/dashboard-reports.svg"
+  },
+  "file:images/dashboard-editor/dashboard-settings.svg": {
+    "name": "dashboard-settings",
+    "label": "Settings",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-settings.svg"
+  },
+  "file:images/dashboard-editor/dashboard-save.svg": {
+    "name": "dashboard-save",
+    "label": "Save",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-save.svg"
+  },
+  "file:images/dashboard-editor/dashboard-undo.svg": {
+    "name": "dashboard-undo",
+    "label": "Undo",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-undo.svg"
+  },
+  "file:images/dashboard-editor/dashboard-redo.svg": {
+    "name": "dashboard-redo",
+    "label": "Redo",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-redo.svg"
+  },
+  "file:images/dashboard-editor/dashboard-widgets.svg": {
+    "name": "dashboard-widgets",
+    "label": "Widgets",
+    "category": "action",
+    "tier": "md",
+    "file": "images/dashboard-editor/dashboard-widgets.svg"
+  },
+  "file:images/dashboard-editor/dashboard-elements.svg": {
+    "name": "dashboard-elements",
+    "label": "Elements",
+    "category": "action",
+    "tier": "md",
+    "file": "images/dashboard-editor/dashboard-elements.svg"
+  },
+  "file:images/dashboard-editor/dashboard-add-tab.svg": {
+    "name": "dashboard-add-tab",
+    "label": "Add tab",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-add-tab.svg"
+  },
+  "file:images/dashboard-editor/dashboard-drag.svg": {
+    "name": "dashboard-drag",
+    "label": "Drag",
+    "category": "action",
+    "tier": "xs",
+    "file": "images/dashboard-editor/dashboard-drag.svg"
+  },
+  "file:images/dashboard-editor/dashboard-info.svg": {
+    "name": "dashboard-info",
+    "label": "Info",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-info.svg"
+  },
+  "file:images/dashboard-editor/dashboard-more.svg": {
+    "name": "dashboard-more",
+    "label": "More",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-more.svg"
+  },
+  "file:images/dashboard-editor/dashboard-refresh.svg": {
+    "name": "dashboard-refresh",
+    "label": "Refresh",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-refresh.svg"
+  },
+  "file:images/dashboard-editor/dashboard-star.svg": {
+    "name": "dashboard-star",
+    "label": "Favorite",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-star.svg"
+  },
+  "file:images/dashboard-editor/dashboard-device.svg": {
+    "name": "dashboard-device",
+    "label": "Device",
+    "category": "action",
+    "tier": "sm",
+    "file": "images/dashboard-editor/dashboard-device.svg"
+  },
+  "file:images/zia/ask-zia-color.svg": {
+    "name": "ask-zia-color",
+    "label": "Ask Zia",
+    "category": "logo",
+    "tier": "logo",
+    "file": "images/zia/ask-zia-color.svg"
+  }
+}

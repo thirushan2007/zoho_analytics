@@ -1,0 +1,38 @@
+---
+description: Product interaction behaviours — list view, right pane, add rows, popovers, Zia, NLP
+globs: pages/**/*.js,js/pages/**/*.js,js/components/**/*.js,css/pages/**/*.css
+alwaysApply: true
+---
+
+# Component behaviour (hard rule)
+
+Prefer **existing product patterns and DS helpers** over new interaction models. Full skill: `.cursor/skills/component-behaviour/SKILL.md`.
+
+## List view
+
+- **Edit / settings:** open item editing in the **right pane** (`rightPane()` / `createRightPane()`), not a second full-page route unless the module already uses one.
+- **Delete:** hide row delete actions by default; reveal on **row hover** (see `za-table__row:hover` patterns in `table.css`).
+- **Hover actions + text:** row action icons (checkbox, fav, info, more) appear **in-flow** on hover — never `position: absolute` over the label. Text **truncates** with ellipsis; use truncate tooltip for the full string. Pattern: `.za-table__td--hover-actions` + `.za-table__row-lead` / `.za-table__row-trail` in `table.css`.
+- **Design view vs list mode:** only add when the module/use case requires it — **ask the user** before introducing a second view mode.
+
+## Right pane
+
+- **No stacked panes:** never open a second right pane over an existing one. **Replace** pane content with a smooth L→R / R→L transition; use **Back** (`za-right-pane__back` / `showBack` in `right-pane.js`) for deeper steps.
+- **Layout:** keep a consistent field layout (all L→R or all T→B) within a pane; mix only when the flow requires it.
+- **Scroll:** scroll **inside** `.za-right-pane__body` when content overflows; mask long lists and put them in scroll regions inside the pane.
+
+## Add new rows
+
+For repeatable rows (factors, conditions, fields, …): append with **`+ Add new`** as a **`za-link` text action** at the end of the list — not a primary/secondary button.
+
+## Input popover / dropdown
+
+Pickers tied to an input must stay **visually anchored** to the trigger via `createPopupMenu()` / `createDropdownMenu()` (`popup-menu.js`). Preferred gap: **`var(--za-gap-xs)` (2px)** below the field; flip above/left with the same 2px gap when space is tight or the pane resizes.
+
+## Ask Zia
+
+Zia UI must be **responsive** in all contexts (dedicated Zia routes, embedded copilot, supporting chrome on other pages). Reuse `zaZiaCopilot` patterns; do not invent page-local Zia chrome.
+
+## NLP (shared pattern)
+
+**Forecast · Trendline · Clustering · Anomaly / Outlier** must share the same interaction shell (pane flow, add-row link, input anchoring, back navigation). Extend an existing NLP screen before inventing a parallel flow.

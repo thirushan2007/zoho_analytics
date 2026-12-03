@@ -1,0 +1,600 @@
+/* ============================================================
+   field-mapping.css — Field mapping screen layout + theme bridge
+
+   Hosts the zdf field-mapper lib (libs/field-mapper) as-is:
+     · page chrome (header bar, canvas region) — layout only
+     · --zf-* → --za-* token bridge, scoped to .ont-fm, so the
+       lib's var(--zf-*, fallback) usages follow the active theme
+     · token overrides for the lib's hardcoded light-theme hex
+       (dominant surfaces only — nodes, search panels, rows,
+       popups, canvas controls)
+     · .btn-secondary-accent stand-in (zdf DS class the lib uses
+       for the "+" add-model button) — scoped to .ont-fm
+   ============================================================ */
+
+/* ── Page shell ───────────────────────────────────────────── */
+/* Viewport-anchored like .ont-graph — .page-shell is min-height:100%
+   (indefinite), so height:100% chains collapse the lib's canvas. */
+.ont-fm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-pad-m);
+  height: calc(100vh - var(--za-topbar-h) - (var(--za-page-pad-y) * 2));
+  min-height: 480px;
+}
+
+/* "+ Add model" za-link in the lib's models search header */
+.ont-fm__add-link {
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.ont-fm__canvas {
+  flex: 1 1 0%;
+  min-height: 0;
+  position: relative;
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-m);
+  overflow: hidden;
+}
+
+/* ── --zf-* → --za-* bridge (scoped) ──────────────────────── */
+.ont-fm {
+  --zf-bg-canvas: var(--za-bg-canvas);
+  --zf-bg-surface: var(--za-bg-surface);
+  --zf-brand-primary: var(--za-brand-primary);
+  --zf-color-white: var(--za-bg-surface);
+  --zf-text-primary: var(--za-text-primary);
+  --zf-text-base: var(--za-text-base);
+  --zf-weight-medium: var(--za-weight-medium);
+  --zf-radius-md: var(--za-radius-m);
+  --zf-space-2: var(--za-gap-m);
+  --zf-space-3: var(--za-pad-s);
+  --zf-space-4: var(--za-pad-m);
+
+  --zf-color-blue-50: var(--za-color-blue-t100);
+  --zf-color-blue-100: var(--za-color-blue-t90);
+  --zf-color-blue-200: var(--za-color-blue-t80);
+  --zf-color-blue-300: var(--za-color-blue-t50);
+  --zf-color-blue-500: var(--za-color-blue);
+  --zf-color-blue-600: var(--za-color-blue);
+  --zf-color-blue-700: var(--za-color-blue-s10);
+
+  --zf-color-gray-50: var(--za-color-grey-00);
+  --zf-color-gray-200: var(--za-color-grey-10);
+  --zf-color-gray-300: var(--za-color-grey-20);
+  --zf-color-gray-400: var(--za-color-grey-30);
+  --zf-color-gray-500: var(--za-color-grey-40);
+  --zf-color-gray-600: var(--za-color-grey-50);
+  --zf-color-gray-700: var(--za-color-grey-60);
+
+  --zf-color-slate-50: var(--za-color-grey-00);
+  --zf-color-slate-200: var(--za-color-grey-10);
+  --zf-color-slate-300: var(--za-color-grey-20);
+  --zf-color-slate-700: var(--za-color-grey-60);
+
+  --zf-color-red-50: var(--za-color-red-t100);
+  --zf-color-red-200: var(--za-color-red-t50);
+  --zf-color-red-400: var(--za-color-red-t20);
+  --zf-color-red-600: var(--za-color-red);
+
+  --zf-color-amber-50: var(--za-color-yellow-t100);
+  --zf-color-amber-100: var(--za-color-yellow-t50);
+  --zf-color-amber-700: var(--za-color-yellow-s30);
+
+  --zf-color-teal-50: var(--za-color-green-t100);
+  --zf-color-teal-700: var(--za-color-green-s30);
+
+  /* No violet ramp in the za tokens — the AI accents use brand blue. */
+  --zf-color-violet-50: var(--za-color-blue-t100);
+  --zf-color-violet-600: var(--za-color-blue);
+  --zf-color-violet-700: var(--za-color-blue-s10);
+}
+
+/* ── Lib surfaces: hardcoded light hex → tokens ───────────── */
+.ont-fm .zdp_dm_node {
+  background: var(--za-bg-surface);
+  border-color: var(--za-border);
+  box-shadow: var(--za-shadow-s);
+}
+
+.ont-fm .zdp_dm_node_title,
+.ont-fm .zdp_dm_panel_title,
+.ont-fm .zdp_dm_search_title,
+.ont-fm .zdp_dm_column_name,
+.ont-fm .zdp_dm_popup_title {
+  color: var(--za-text-primary);
+}
+
+.ont-fm .zdp_dm_section_title,
+.ont-fm .zdp_dm_collapse_text,
+.ont-fm .zdp_dm_placeholder_text,
+.ont-fm .zdp_dm_popup_label {
+  color: var(--za-text-secondary);
+}
+
+.ont-fm .zdp_dm_search_panel {
+  background: var(--za-bg-surface);
+  box-shadow: var(--za-shadow-m);
+}
+
+.ont-fm .zdp_dm_search_input {
+  background: var(--za-bg-surface);
+  border-color: var(--za-border);
+  color: var(--za-text-primary);
+  box-shadow: none;
+}
+
+.ont-fm .zdp_dm_search_input::placeholder {
+  color: var(--za-text-secondary);
+}
+
+.ont-fm .zdp_dm_search_input:focus {
+  border-color: var(--za-border-focus);
+  box-shadow: var(--za-focus-ring);
+}
+
+.ont-fm .zdp_dm_search_icon {
+  color: var(--za-text-secondary);
+}
+
+.ont-fm .zdp_dm_column_row {
+  background: var(--za-bg-surface);
+  border-color: var(--za-border-light);
+}
+
+.ont-fm .zdp_dm_column_row:hover {
+  background: var(--za-bg-hover);
+}
+
+.ont-fm .zdp_dm_column_row.zdp_dm_column_selected {
+  border-color: var(--za-brand-primary);
+  background: var(--za-brand-primary-soft);
+}
+
+.ont-fm .zdp_dm_mapped_section {
+  background: var(--za-bg-subtle);
+}
+
+.ont-fm .zdp_dm_node_icon,
+.ont-fm .zdp_dm_new_column_icon,
+.ont-fm .zdp_dm_action_icon,
+.ont-fm .zdp_dm_header_action_btn {
+  color: var(--za-text-secondary);
+  background: transparent;
+  border-color: var(--za-border);
+}
+
+.ont-fm .zdp_dm_header_action_btn:hover,
+.ont-fm .zdp_dm_action_icon:hover {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ont-fm .zdp_dm_header_dropdown {
+  background: var(--za-bg-surface);
+  border-color: var(--za-border);
+  box-shadow: var(--za-shadow-m);
+}
+
+.ont-fm .zdp_dm_dropdown_item {
+  color: var(--za-text-primary);
+}
+
+.ont-fm .zdp_dm_dropdown_item:hover {
+  background: var(--za-bg-hover);
+}
+
+.ont-fm .zdp_dm_dropdown_item--danger,
+.ont-fm .zdp_dm_dropdown_item--danger svg {
+  color: var(--za-status-danger);
+}
+
+/* Canvas controls — floating pill (reference toolbar): plain borderless
+   icon buttons (undo/redo/filter), a plain "Reset" text button with a
+   leading ✕, and a blue-outline "AI Map" button with sparkles. */
+.ont-fm .zdp_dm_canvas_controls {
+    gap: var(--za-gap-xs);
+    padding: var(--za-gap-s) calc(2 * var(--za-gap-l));
+    background: var(--za-bg-surface);
+    border: 1px solid var(--za-border);
+    border-radius: 0 0 var(--za-radius-4xl) var(--za-radius-4xl);
+    box-shadow: var(--za-shadow-m);
+}
+
+.ont-fm .zdp_dm_ctrl_icon {
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--za-radius-full);
+  background: transparent;
+  color: var(--za-text-secondary);
+}
+
+.ont-fm .zdp_dm_ctrl_icon:hover:not(:disabled) {
+  background: var(--za-bg-hover);
+  color: var(--za-text-primary);
+}
+
+.ont-fm .zdp_dm_ctrl_icon:disabled {
+  color: var(--za-text-secondary);
+  opacity: 0.4;
+}
+
+.ont-fm .zdp_dm_filter_drop_btn.is-active {
+  background: var(--za-color-blue-t100);
+  color: var(--za-color-blue);
+}
+
+.ont-fm .zdp_dm_ctrl_text {
+  height: 28px;
+  padding: 0 var(--za-pad-s);
+  gap: var(--za-gap-s);
+  border: none;
+  border-radius: var(--za-radius-full);
+  background: transparent;
+  color: var(--za-text-primary);
+}
+
+.ont-fm .zdp_dm_ctrl_text:hover {
+  background: var(--za-bg-hover);
+}
+
+.ont-fm .zdp_dm_ctrl_text .ont-fm__ctrl-ic {
+  display: inline-flex;
+  color: var(--za-text-secondary);
+}
+
+/* "AI Map" — white pill, blue border + blue label + sparkles */
+.ont-fm .zdp_dm_ctrl_primary {
+  height: 28px;
+  padding: 0 var(--za-pad-s);
+  gap: var(--za-gap-s);
+  border: 1px solid var(--za-color-blue);
+  border-radius: var(--za-radius-full);
+  background: var(--za-bg-surface);
+  color: var(--za-color-blue);
+}
+
+.ont-fm .zdp_dm_ctrl_primary:hover {
+  background: var(--za-color-blue-t100);
+}
+
+.ont-fm .zdp_dm_ai_map_ic {
+  width: auto;
+  background: transparent;
+  color: inherit;
+}
+
+.ont-fm .zdp_dm_ctrl_primary:hover .zdp_dm_ai_map_ic {
+  background: transparent;
+}
+
+.ont-fm .zdp_dm_filter_drop_menu {
+  background: var(--za-bg-surface);
+  border-color: var(--za-border);
+  box-shadow: var(--za-shadow-m);
+}
+
+.ont-fm .zdp_dm_filter_drop_opt {
+  color: var(--za-text-primary);
+}
+
+.ont-fm .zdp_dm_filter_drop_opt:hover,
+.ont-fm .zdp_dm_filter_drop_opt.is-selected {
+  background: var(--za-bg-hover);
+}
+
+/* Popups (datatype mismatch, new column, hover cards) */
+.ont-fm .zdp_dm_error_popup,
+.ont-fm .zdp_dm_new_column_popup,
+.ont-fm .zdp_dm_custom_hover_popup,
+.ont-fm .zdp_dm_info_popup_content {
+  background: var(--za-bg-surface);
+  border-color: var(--za-border);
+  color: var(--za-text-primary);
+  box-shadow: var(--za-shadow-m);
+}
+
+.ont-fm .zdp_dm_popup_input,
+.ont-fm .zdp_dm_popup_select {
+  background: var(--za-bg-surface);
+  border-color: var(--za-border);
+  color: var(--za-text-primary);
+}
+
+.ont-fm .zdp_dm_popup_input:focus,
+.ont-fm .zdp_dm_popup_select:focus {
+  border-color: var(--za-border-focus);
+  box-shadow: var(--za-focus-ring);
+}
+
+.ont-fm .zdp_dm_popup_button_create {
+  background: var(--za-button-primary-bg);
+  color: var(--za-button-primary-fg);
+}
+
+.ont-fm .zdp_dm_popup_button_cancel {
+  background: var(--za-button-secondary-bg);
+  border-color: var(--za-button-secondary-border);
+  color: var(--za-button-secondary-fg);
+}
+
+.ont-fm .zdp_dm_model_placeholder {
+  border-color: var(--za-border-2);
+  color: var(--za-text-secondary);
+}
+
+.ont-fm .zdp_dm_placeholder_title {
+  color: var(--za-text-primary);
+}
+
+.ont-fm .zdp_dm_tag_pk {
+  background: var(--za-color-blue-t100);
+  color: var(--za-color-blue-s10);
+}
+
+/* Canonical-model node header icon — table glyph in a blue shade. */
+.ont-fm .ont-fm__model-icon {
+  color: var(--za-color-blue);
+}
+
+/* The lib computes connection endpoints via an offsetParent chain, which
+   leaks 1px per bordered positioned ancestor (row border + node border):
+   lines land ~2px short of / above the anchor dots (visible as a gap on
+   the target side). Nudge the dots into the lib's coordinate space so
+   line ends sit flush; keep the hover scale on top of the nudge. */
+.ont-fm .zdp_dm_drag_indicator {
+  transform: translate(-2px, -2px);
+}
+
+.ont-fm .zdp_dm_drag_indicator:hover {
+  transform: translate(-2px, -2px) scale(1.2);
+}
+
+/* Hover lineage — hovering a column row, a connection line, or the mid
+   icon lights up the whole chain: both endpoint rows, their anchor
+   dots, both path segments, and the mid icon (host-side counterpart of
+   the lib's click lineage; see setupLineageHover in field-mapping.js). */
+.ont-fm .zdp_dm_column_row.ont-fm-lineage {
+  border-color: var(--za-brand-primary);
+  background: var(--za-brand-primary-soft);
+}
+
+.ont-fm .zdp_dm_column_row.ont-fm-lineage .zdp_dm_drag_indicator {
+  background: var(--za-color-blue);
+}
+
+.ont-fm path.ont-fm-lineage {
+  stroke: var(--za-color-blue);
+  stroke-width: 2.5;
+}
+
+.ont-fm .zdp_dm_intermediate_icon.ont-fm-lineage {
+  background: var(--za-color-blue);
+  border-color: transparent;
+}
+
+/* Connector midpoint chip — dark circle so the lib's white chevron
+   stays visible (a light surface swallows it). */
+.ont-fm .zdp_dm_intermediate_icon {
+  background: var(--za-text-secondary);
+  border-color: transparent;
+  color: var(--za-bg-surface);
+}
+
+/* ── Flip adjustments ─────────────────────────────────────── */
+/* "Advanced" is an activation-only flow — hidden here. The source
+   header-actions wrapper holds only that button once "+" moves to
+   the models side, so the wrapper goes too. */
+.ont-fm .zdp_dm_advanced_btn,
+.ont-fm .zdp_dm_source_search .zdp_dm_search_header_actions {
+  display: none;
+}
+
+/* The lib's "+" button (zdf .btn-secondary-accent) — moved into the
+   Canonical models header by the page. Green-accent icon button. */
+.ont-fm .btn-secondary-accent {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--za-gap-xs);
+  height: var(--za-control-h-sm);
+  min-width: var(--za-control-h-sm);
+  padding: 0 var(--za-gap-m);
+  border: 1px solid var(--za-color-green);
+  border-radius: var(--za-radius-s);
+  background: transparent;
+  color: var(--za-color-green);
+  cursor: pointer;
+}
+
+.ont-fm .btn-secondary-accent:hover {
+  background: var(--za-color-green-t100);
+}
+
+.ont-fm .btn-secondary-accent:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+/* ── Source-table selector (injected into the source header) ─ */
+.ont-fm__source-select {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--za-gap-m);
+  margin-left: auto;
+  padding: var(--za-pad-xxs) var(--za-pad-xs);
+  border: 1px solid var(--za-border);
+  border-radius: var(--za-radius-s);
+  background: var(--za-bg-surface);
+  color: var(--za-text-primary);
+  font-family: var(--za-font-sans);
+  font-size: var(--za-text-13);
+  font-weight: var(--za-weight-medium);
+  cursor: pointer;
+}
+
+.ont-fm__source-select:hover {
+  background: var(--za-bg-hover);
+}
+
+/* Wizard step: the table is fixed, so the chip is read-only. */
+.ont-fm__source-select--static {
+  cursor: default;
+  background: var(--za-bg-subtle);
+}
+
+.ont-fm__source-select--static:hover {
+  background: var(--za-bg-subtle);
+}
+
+.ont-fm__source-select:focus-visible {
+  outline: none;
+  box-shadow: var(--za-focus-ring);
+}
+
+.ont-fm__source-select-icon,
+.ont-fm__source-select-caret {
+  color: var(--za-text-secondary);
+  flex-shrink: 0;
+}
+
+.ont-fm__source-select-label {
+  max-width: 180px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── Placeholder (no target models) ───────────────────────── */
+.ont-fm__placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-l);
+  text-align: center;
+}
+
+.ont-fm__placeholder-title {
+  font-size: var(--za-text-base);
+  font-weight: var(--za-weight-semibold);
+  color: var(--za-text-primary);
+}
+
+.ont-fm__placeholder-text {
+  font-size: var(--za-text-sm);
+  color: var(--za-text-secondary);
+}
+
+/* ── Add models pane ──────────────────────────────────────── */
+/* DS right-pane bodies are un-padded slots — inset the content
+   (matches the pane header's 16px / 24px rhythm). */
+.ont-fm-add .za-right-pane__body {
+  padding: var(--za-pad-m) var(--za-pad-l);
+}
+
+.ont-fm-add__search {
+  margin-bottom: var(--za-pad-m);
+}
+
+.ont-fm-add__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ont-fm-add__item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--za-gap-m);
+  padding: var(--za-pad-xs) var(--za-pad-s);
+  border-radius: var(--za-radius-s);
+}
+
+.ont-fm-add__item:hover {
+  background: var(--za-bg-hover);
+}
+
+.ont-fm-add__check {
+  min-width: 0;
+}
+
+.ont-fm-add__src {
+  flex-shrink: 0;
+  font-size: var(--za-text-xs);
+  color: var(--za-text-secondary);
+}
+
+/* ── Create a model (From scratch wizard) ─────────────────── */
+.ont-fm-add__create {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--za-gap-s);
+}
+
+.ont-fm-add__note {
+  font-size: var(--za-text-sm);
+  line-height: 16px;
+  color: var(--za-text-secondary);
+}
+
+.ont-fm-add__create-btn {
+  margin-top: var(--za-gap-s);
+}
+
+.ont-fm-add__reuse {
+  display: flex;
+  flex-direction: column;
+  gap: var(--za-gap-s);
+  margin-top: var(--za-pad-m);
+  padding-top: var(--za-pad-m);
+  border-top: 1px solid var(--za-border);
+}
+
+/* ── Side panel host (activation-style) ─────────────────────
+   Right pane docked to the viewport edge at the same width as
+   zdf activation step 4 (min(70vw, 990px)); the mapper fills its
+   body flush. The nested "Add models" pane stacks one z above. */
+.za-right-pane.ont-fm-pane {
+  width: min(70vw, 990px);
+  min-width: 0;
+  max-width: none;
+}
+
+.ont-fm-pane .za-right-pane__body {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;              /* the lib's canvas scrolls internally */
+  padding: 0;                    /* flush, like activation step 4 */
+}
+
+/* Page-mode .ont-fm is viewport-anchored; inside the pane the
+   body is the definite-height parent, so flex-fill instead. */
+.ont-fm-pane .ont-fm {
+  flex: 1 1 0%;
+  height: auto;
+  min-height: 0;
+}
+
+/* Flush canvas — no card chrome inside the pane. */
+.ont-fm-pane .ont-fm__canvas {
+  border: none;
+  border-radius: 0;
+}
+
+/* Add models pane opens above the host pane. */
+.za-right-pane-backdrop:has(.ont-fm-add) {
+  z-index: calc(var(--za-z-modal) + 1);
+}
+
+/* Wizard host keeps the DS footer (Back / Next / Finish) visible. */
+.ont-fm-pane--wizard .za-right-pane__footer {
+  flex-shrink: 0;
+}
