@@ -10,6 +10,10 @@
    Bare /ai-studio redirects to the Code Studio sub-tab.
    ============================================================ */
 
+   /*
+   sample test
+   */
+
 import { stub } from './stub.js';
 import * as codeStudioPage from './code-studio.js';
 import * as autoMlPage from './auto-ml.js';
