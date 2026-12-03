@@ -11,7 +11,7 @@
   min-width: var(--za-sidebar-w);
   height: 100%;
   background: var(--za-shell-sidebar);
-  border-right: 2px solid var(--za-shell-sidebar-border);
+  border-right: px solid var(--za-shell-sidebar-border);
   color: var(--za-shell-sidebar-text);
   display: flex;
   flex-direction: column;
