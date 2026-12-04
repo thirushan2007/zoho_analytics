@@ -18,6 +18,7 @@ import { createManageOrganizationsDialog } from '../ai-design-components/js/mana
 import { writeActiveOrg } from '../js/components/topbar.js';
 import { enterWorkspace, openTopbarTab } from '../js/components/topbar-tabs.js';
 
+
 /** @type {ReturnType<typeof createManageOrganizationsDialog> | null} */
 let manageDialog = null;
 
@@ -470,13 +471,13 @@ export function render() {
       <div class="home__subnav">
         <div class="home__container home__subnav-inner">
           ${tabs({
-            tier: 'primary',
-            labels: ['Workspaces', 'Dashboards', 'Recent Items'],
-            selected: 0,
-            bottomLine: false,
-            name: 'home-tabs',
-            cls: 'home__tabs',
-          })}
+    tier: 'primary',
+    labels: ['Workspaces', 'Dashboards', 'Recent Items'],
+    selected: 0,
+    bottomLine: false,
+    name: 'home-tabs',
+    cls: 'home__tabs',
+  })}
           <button type="button" class="za-btn za-btn--primary home__import" data-home-import>
             <span class="za-btn__label">Import Your Data</span>
           </button>
@@ -490,12 +491,12 @@ export function render() {
               ${icon('ZR-fav', { size: 16 })}
             </button>
             ${searchField({
-              name: 'home-search',
-              id: 'homeSearch',
-              placeholder: 'Search',
-              label: 'Search',
-              cls: 'home__search',
-            })}
+    name: 'home-search',
+    id: 'homeSearch',
+    placeholder: 'Search',
+    label: 'Search',
+    cls: 'home__search',
+  })}
           </div>
           <div class="home__toolbar-right">
             <button type="button" class="home__icon-btn home__icon-btn--sort" title="Sort" aria-label="Sort">
@@ -562,9 +563,9 @@ function applySearch(root, query) {
   const items = PANELS[index].items;
   const filtered = q
     ? items.filter((item) => {
-        const hay = `${item.title} ${item.description || ''} ${item.created || ''}`.toLowerCase();
-        return hay.includes(q);
-      })
+      const hay = `${item.title} ${item.description || ''} ${item.created || ''}`.toLowerCase();
+      return hay.includes(q);
+    })
     : items;
 
   const grid = panel.querySelector('[data-home-grid]');
@@ -656,13 +657,13 @@ export function init() {
 
   const cardMenu = createActionMenu([
     { label: 'Open', onClick: () => { location.hash = '#/explorer'; } },
-    { label: 'Rename Workspace', onClick: () => {} },
-    { label: 'Make as Default', onClick: () => {} },
+    { label: 'Rename Workspace', onClick: () => { } },
+    { label: 'Make as Default', onClick: () => { } },
     'divider',
-    { label: 'Share', onClick: () => {} },
-    { label: 'Copy Workspace', onClick: () => {} },
+    { label: 'Share', onClick: () => { } },
+    { label: 'Copy Workspace', onClick: () => { } },
     'divider',
-    { label: 'Delete', onClick: () => {} },
+    { label: 'Delete', onClick: () => { } },
   ], {
     inset: true,
     compact: true,

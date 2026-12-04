@@ -17,6 +17,7 @@ const esc = (v) =>
     .replace(/</g, '&lt;')
     .replace(/"/g, '&quot;');
 
+
 function titleIconBtn(iconId, label, { btnId = '', menu = false } = {}) {
   return button({
     id: btnId,
@@ -154,22 +155,22 @@ function headerHtml({ title, description }) {
       <div class="tv-header__right">
         ${button({ label: 'Edit Design', primary: true, cls: 'tv-btn-design' })}
         ${button({
-          id: 'tvCreateBtn',
-          primary: true,
-          label: '',
-          icon: icon('ZR-createNew', { size: 16, cls: 'za-btn__icon' }),
-          ariaLabel: 'Create',
-          ariaHaspopup: 'menu',
-          ariaExpanded: false,
-          cls: 'tv-btn-plus',
-        })}
+    id: 'tvCreateBtn',
+    primary: true,
+    label: '',
+    icon: icon('ZR-createNew', { size: 16, cls: 'za-btn__icon' }),
+    ariaLabel: 'Create',
+    ariaHaspopup: 'menu',
+    ariaExpanded: false,
+    cls: 'tv-btn-plus',
+  })}
         ${button({
-          id: 'tvShareBtn',
-          label: 'Share',
-          primary: false,
-          ariaHaspopup: 'menu',
-          ariaExpanded: false,
-        })}
+    id: 'tvShareBtn',
+    label: 'Share',
+    primary: false,
+    ariaHaspopup: 'menu',
+    ariaExpanded: false,
+  })}
         ${toolbarIconBtn('ZR-export', 'Export', { btnId: 'tvExportBtn' })}
         ${toolbarIconBtn('ZR-discussion', 'Comments', { btnId: 'tvCommentsBtn' })}
         ${toolbarIconBtn('ZA-settings', 'Settings', { btnId: 'tvSettingsBtn' })}
@@ -182,12 +183,12 @@ function toolbarHtml() {
     <div class="tv-toolbar">
       <div class="tv-toolbar__left">
         ${buttonSplit({
-          primary: false,
-          label: 'Filter',
-          icon: false,
-          id: 'tvFilterSplit',
-          toggleAriaLabel: 'Saved filters',
-        })}
+    primary: false,
+    label: 'Filter',
+    icon: false,
+    id: 'tvFilterSplit',
+    toggleAriaLabel: 'Saved filters',
+  })}
         ${toolbarBtn({ id: 'tvSortBtn', label: 'Sort', menu: true })}
         ${toolbarBtn({ id: 'tvAddBtn', label: 'Add', menu: true })}
         ${toolbarBtn({ id: 'tvFormatBtn', label: 'Format', menu: true })}
@@ -196,12 +197,12 @@ function toolbarHtml() {
       </div>
       <div class="tv-toolbar__right">
         ${searchField({
-          id: 'tv-search',
-          name: 'tv-search',
-          placeholder: 'Search Data',
-          label: 'Search Data',
-          cls: 'tv-search',
-        })}
+    id: 'tv-search',
+    name: 'tv-search',
+    placeholder: 'Search Data',
+    label: 'Search Data',
+    cls: 'tv-search',
+  })}
       </div>
     </div>`;
 }
@@ -278,32 +279,32 @@ export function init() {
   const menuOpts = (btnSel) => headerMenuOpts(root, btnSel);
 
   bindStubMenu(root.querySelector('#tvSortBtn'), [
-    { label: 'Sort Ascending', onClick: () => {} },
-    { label: 'Sort Descending', onClick: () => {} },
-    { label: 'Remove Sorting', onClick: () => {} },
+    { label: 'Sort Ascending', onClick: () => { } },
+    { label: 'Sort Descending', onClick: () => { } },
+    { label: 'Remove Sorting', onClick: () => { } },
   ]);
 
   bindStubMenu(root.querySelector('#tvAddBtn'), [
-    { label: 'Add Row', onClick: () => {} },
-    { label: 'Add Column', onClick: () => {} },
+    { label: 'Add Row', onClick: () => { } },
+    { label: 'Add Column', onClick: () => { } },
   ]);
 
   bindStubMenu(root.querySelector('#tvFormatBtn'), [
-    { label: 'Format Column', onClick: () => {} },
-    { label: 'Conditional Formatting', onClick: () => {} },
+    { label: 'Format Column', onClick: () => { } },
+    { label: 'Conditional Formatting', onClick: () => { } },
   ]);
 
   bindStubMenu(root.querySelector('#tvMoreBtn'), [
-    { label: 'Export', onClick: () => {} },
-    { label: 'More Info', onClick: () => {} },
-    { label: 'Dependency Details', onClick: () => {} },
+    { label: 'Export', onClick: () => { } },
+    { label: 'More Info', onClick: () => { } },
+    { label: 'Dependency Details', onClick: () => { } },
   ]);
 
   const filterSplit = root.querySelector('#tvFilterSplit');
   const filterToggle = filterSplit?.querySelector('.za-btn-split__toggle');
   bindStubMenu(filterToggle, [
-    { label: 'Save as New Filter', onClick: () => {} },
-    { label: 'Update Current Filter', onClick: () => {} },
+    { label: 'Save as New Filter', onClick: () => { } },
+    { label: 'Update Current Filter', onClick: () => { } },
   ], {
     align: 'start',
     width: 200,
@@ -321,17 +322,17 @@ export function init() {
   bindViewCreateMenu(root.querySelector('#tvCreateBtn'));
 
   bindStubMenu(root.querySelector('#tvShareBtn'), [
-    { label: 'Share this View', iconId: 'ZR-share', onClick: () => {} },
-    { label: 'Make this View Public', iconId: 'ZR-publicVistor', onClick: () => {} },
-    { label: 'Edit Shared Details', iconId: 'ZR-edit', onClick: () => {} },
+    { label: 'Share this View', iconId: 'ZR-share', onClick: () => { } },
+    { label: 'Make this View Public', iconId: 'ZR-publicVistor', onClick: () => { } },
+    { label: 'Edit Shared Details', iconId: 'ZR-edit', onClick: () => { } },
     'divider',
     {
       label: 'Email',
       iconId: 'ZR-mail',
       arrow: true,
       submenu: [
-        { label: 'Schedule Email', onClick: () => {} },
-        { label: 'Send Now', onClick: () => {} },
+        { label: 'Schedule Email', onClick: () => { } },
+        { label: 'Send Now', onClick: () => { } },
       ],
     },
     'divider',
@@ -341,22 +342,22 @@ export function init() {
       multicolor: true,
       arrow: true,
       submenu: [
-        { label: 'Post to Slack', onClick: () => {} },
-        { label: 'Manage Slack Integration', onClick: () => {} },
+        { label: 'Post to Slack', onClick: () => { } },
+        { label: 'Manage Slack Integration', onClick: () => { } },
       ],
     },
-    { label: 'Embed', iconId: 'ZR-embed', onClick: () => {} },
-    { label: 'URL/Permalink', iconId: 'ZR-link', onClick: () => {} },
+    { label: 'Embed', iconId: 'ZR-embed', onClick: () => { } },
+    { label: 'URL/Permalink', iconId: 'ZR-link', onClick: () => { } },
     'divider',
-    { label: 'Slideshow', iconId: 'ZR-slideshow', onClick: () => {} },
+    { label: 'Slideshow', iconId: 'ZR-slideshow', onClick: () => { } },
     'divider',
-    { label: 'Share to Support', iconId: 'ZR-support', onClick: () => {} },
+    { label: 'Share to Support', iconId: 'ZR-support', onClick: () => { } },
   ], menuOpts('#tvShareBtn'));
 
   bindStubMenu(root.querySelector('#tvTitleMoreBtn'), [
-    { label: 'Save As', onClick: () => {} },
-    { label: 'Delete', onClick: () => {} },
-    { label: 'More Info', onClick: () => {} },
+    { label: 'Save As', onClick: () => { } },
+    { label: 'Delete', onClick: () => { } },
+    { label: 'More Info', onClick: () => { } },
   ]);
 
   const searchInput = root.querySelector('#tv-search');
